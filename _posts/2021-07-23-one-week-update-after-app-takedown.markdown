@@ -2,7 +2,7 @@
 layout: post
 title: One week update after app takedown
 date: 2021-07-23
-description:
+description: A week after Amazon had our iOS app pulled, here is what we learned.
 cover_url: 
 published: true
 permalink: /:year/:month/:day/one-week-update-after-app-takedown

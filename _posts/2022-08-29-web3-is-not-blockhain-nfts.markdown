@@ -2,7 +2,7 @@
 layout: post
 title: Web3 is not Blockchain
 date: 2022-08-29
-description: 
+description: Web3 is not blockchain, NFTs or crypto. It is machine-generated content.
 cover_url: matrix.jpg
 published: true
 permalink: /:year/:month/:day/web3-is-not-blockchain

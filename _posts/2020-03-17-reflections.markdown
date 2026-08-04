@@ -2,7 +2,7 @@
 layout: post
 title: Reflections
 date: 2020-03-17
-description: 
+description: Marcus Aurelius led Rome through a plague that killed a third of the empire. This too shall pass.
 cover_url: post-3.jpg
 published: true
 permalink: /:year/:month/:day/reflections

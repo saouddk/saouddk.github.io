@@ -2,7 +2,7 @@
 layout: post
 title: Revising the Lindy Effect
 date: 2022-04-11
-description: 
+description: The Lindy Effect is missing two variables that decide what actually survives, entropy and trust.
 cover_url: hourglass.jpeg
 published: true
 permalink: /:year/:month/:day/revising-the-lindy-effect

@@ -2,9 +2,9 @@
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
 
   <title>{% if page.title %}{{ page.title | append: " - " | append: site.title | escape }}{% else %}{{ site.title | escape }}{% endif %}</title>
-  <meta name="description" content="{{ page.excerpt | default: site.description | strip_html | normalize_whitespace | truncate: 160 | escape }}">
 
   {% assign v = site.time | date: "%Y%m%d%H%M%S" %}
   <link rel="stylesheet" href="{{ "/assets/styles/core.css?v=" | append: v | relative_url }}">
@@ -22,12 +22,25 @@
   <meta name="application-name" content="Saoud Khalifah - An odyssey of thoughts and meditations">
   <meta name="msapplication-TileColor" content="#000000">
   <meta name="msapplication-config" content="/assets/img/browserconfig.xml">
-  <meta name="theme-color" content="#000000">
+  <meta name="theme-color" content="#0f1115">
 
-  <link rel="canonical" href="{{ page.url | replace:'index.html','' | absolute_url }}">
   <link rel="alternate" type="application/rss+xml" title="{{ site.title | escape }}" href="{{ "/feed.xml" | relative_url }}">
 
-  {% seo %}
+  {%- comment -%}
+  title=false keeps the hand-written <title> above as the only one; the plugin
+  supplies the canonical link, so it is not repeated here either.
+  {%- endcomment -%}
+  {% seo title=false %}
+
+  {%- comment -%}
+  jekyll-seo-tag only reads `image`, but posts declare their cover as `cover_url`.
+  Deriving the social tags here keeps `cover_url` the single field a post has to set.
+  {%- endcomment -%}
+  {% if page.cover_url %}{% assign social_image = page.cover_url | prepend: "/assets/img/" %}{% else %}{% assign social_image = site.logo %}{% endif %}
+  <meta property="og:image" content="{{ social_image | absolute_url }}">
+  <meta name="twitter:image" content="{{ social_image | absolute_url }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@{{ site.twitter_username }}">
 
   {% if page.mathjax or site.mathjax %}
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.0/MathJax.js?config=TeX-AMS-MML_HTMLorMML" type="text/javascript"></script>

@@ -37,7 +37,7 @@ end
 # Performance-booster for watching directories on Windows
 gem "wdm", "~> 0.1.0", :install_if => Gem.win_platform?
 gem 'kramdown', '>= 2.3.0'
-gem 'public_suffix', '~> 4.0.5'
+gem 'public_suffix', '~> 4.0.7'
 gem 'ffi', '>= 1.17.0'
 gem 'addressable', '~> 2.8.0'
 gem 'rexml', '~> 3.2.5'

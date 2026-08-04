@@ -2,7 +2,7 @@
 layout: post
 title: Biased, by design
 date: 2019-08-25
-description: 
+description: We built courts to remove human bias. Now we are building AI that inherits it.
 cover_url: post-2.jpg
 published: true
 permalink: /:year/:month/:day/biased-by-design

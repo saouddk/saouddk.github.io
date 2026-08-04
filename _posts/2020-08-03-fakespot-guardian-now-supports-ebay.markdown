@@ -2,7 +2,7 @@
 layout: post
 title: Fakespot now supports eBay
 date: 2020-08-03
-description: 
+description: Fakespot Guard now flags counterfeit sellers and shipping fraud on eBay.
 cover_url: guard_ebay_counterfeit.gif
 published: true
 permalink: /:year/:month/:day/fakespot-now-supports-ebay-detect-fake-ebay-sellers

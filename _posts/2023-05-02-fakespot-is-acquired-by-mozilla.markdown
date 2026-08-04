@@ -2,7 +2,7 @@
 layout: post
 title: Fakespot is acquired by Mozilla!
 date: 2023-05-02
-description: 
+description: Fakespot is joining Mozilla to bring trust and transparency to the browser itself.
 cover_url: firefox.png
 published: true
 permalink: /:year/:month/:day/fakespot-is-acquired-by-mozilla

@@ -118,7 +118,11 @@ body {
   top: 0;
   z-index: 1000;
 
+  // Without an explicit width this sizes to its content and overflows the nav,
+  // and because kagami sets justify-content: flex-end above, the overflow all
+  // escapes off the left edge.
   .nav-container {
+    width: 100%;
     max-width: 1200px;
     margin: 0 auto;
     padding: 0 2rem;
@@ -151,7 +155,8 @@ body {
 
   .nav-list {
     display: flex;
-    gap: 2rem;
+    flex-wrap: wrap;
+    gap: 0 2rem;
     justify-content: center;
     list-style: none;
     padding: 1rem 0;
@@ -197,6 +202,26 @@ body {
   .site-nav {
     height: auto !important;
     min-height: 50px !important;
+  }
+}
+
+// Between the hamburger breakpoint and ~1025px the six links no longer fit on one
+// row at full spacing, so tighten them up before letting them wrap.
+@media screen and (min-width: 681px) and (max-width: 1025px) {
+  .site-nav {
+    letter-spacing: 0.05em;
+
+    .nav-container {
+      padding: 0 1rem;
+    }
+
+    .nav-list {
+      gap: 0 0.75rem;
+    }
+
+    .nav-item a {
+      padding: 0.5rem;
+    }
   }
 }
 
@@ -252,16 +277,18 @@ body {
 
   .post-thumbnail {
     flex-shrink: 0;
-    width: 160px;
-    height: 120px;
+    width: 200px;
+    height: 125px;
     overflow: hidden;
     border-radius: 6px;
     box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-    
+
+    // Covers range from 0.67 to 3.1 in aspect ratio, so `contain` is the only
+    // fit that never crops title text out of a banner.
     .post-thumbnail-img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
       transition: transform 0.3s ease;
 
       &:hover {
@@ -551,26 +578,50 @@ body {
 
     .post-thumbnail {
       width: 100%;
-      height: 200px;
+      height: auto;
       margin-bottom: 1rem;
+
+      .post-thumbnail-img {
+        height: auto;
+      }
     }
   }
 }
 
-// Fix for post cover image
+// Kagami renders the cover as a full-bleed 100vw strip clipped to 40vh, using a
+// margin/translate pair to break out of the content column. Undo all of it so the
+// banner lines up with the header and nav, and shows at its full height.
 .post-cover {
   margin-top: 2rem;
   position: relative;
   z-index: 10;
-  
+  width: 100%;
+  max-height: none;
+  margin-left: 0;
+  transform: none;
+  overflow: visible;
+
   .post-cover-wrapper {
     width: 100%;
-    
+    max-height: none;
+    transform: none;
+    // Kagami pins `margin: 0 !important` on the image, so centering has to
+    // happen on the wrapper rather than through auto margins.
+    display: flex;
+    justify-content: center;
+
+    // Covers run from ultra-wide banners to portraits. Letting width and height
+    // both stay auto under a max means nothing is ever cropped: wide banners fill
+    // the column, and tall ones cap out and center instead of swallowing the page.
     img {
       display: block;
+      width: auto;
       max-width: 100%;
       height: auto;
+      max-height: 480px;
       margin: 0 auto;
+      border-radius: 6px;
+      transform: none;
     }
   }
   
@@ -579,6 +630,49 @@ body {
     text-align: center;
     font-style: italic;
     color: #666;
+  }
+}
+
+// Links to the neighbouring posts, so a reader who finishes one has somewhere to go
+.post-nav {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin: 3rem 0 1rem;
+
+  .post-nav-link {
+    display: block;
+    padding: 1rem 1.25rem;
+    border: 1px solid #e3e6ea;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+
+    &:hover {
+      transform: translateY(-2px);
+    }
+  }
+
+  .post-nav-label {
+    display: block;
+    font-size: 0.7em;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #888;
+    margin-bottom: 0.35rem;
+  }
+
+  .post-nav-title {
+    display: block;
+    font-size: 0.85em;
+    line-height: 1.4;
+    color: #2c3e50;
+  }
+}
+
+@media screen and (max-width: 680px) {
+  .post-nav {
+    grid-template-columns: 1fr;
   }
 }
 

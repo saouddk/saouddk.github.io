@@ -2,7 +2,7 @@
 layout: post
 title: Who is buying your influence in 2021?
 date: 2021-01-04
-description: 
+description: Money can buy power, comfort and land. It can also buy your influence, and it does.
 cover_url: hp2.png
 published: true
 permalink: /:year/:month/:day/who-is-buying-your-influence-in-2021

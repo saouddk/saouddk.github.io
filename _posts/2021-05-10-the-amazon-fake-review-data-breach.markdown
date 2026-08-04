@@ -2,7 +2,7 @@
 layout: post
 title: Amazon Fake Review Data Breach
 date: 2021-05-10
-description: 
+description: A leak exposed millions of records tying sellers to fake reviews. It surprised no one here.
 cover_url: dt1.png
 published: true
 permalink: /:year/:month/:day/amazon-fake-review-data-breach

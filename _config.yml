@@ -36,7 +36,7 @@ newsletter:
 
 # Build settings
 markdown: kramdown
-color_scheme: autumn
+color_scheme: monokai
 plugins:
   - jekyll-feed
   - jekyll-seo-tag

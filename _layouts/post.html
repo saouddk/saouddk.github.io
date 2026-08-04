@@ -37,6 +37,8 @@ layout: default
     {% endif %}
 </footer>
 
+{% include post-nav.html %}
+
 {% if jekyll.environment == 'production' and site.disqus_shortname and page.comments != false %}
 {% include disqus.html %}
 {% endif %}

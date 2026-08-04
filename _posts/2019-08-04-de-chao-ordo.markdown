@@ -2,7 +2,7 @@
 layout: post
 title: De chao, ordo
 date: 2019-08-04
-description:
+description: What Vitruvius and the Pantheon taught me about building software that lasts.
 cover_url: post-1.jpg
 permalink: /:year/:month/:day//de-chao-ordo
 author: Saoud Khalifah # Add name author (optional)

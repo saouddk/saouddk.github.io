@@ -2,7 +2,7 @@
 layout: post
 title: 1 million active installs!
 date: 2021-12-20
-description: 
+description: One million active installs, and 1.8 billion Fakespot Grades shown in 2021.
 cover_url: onemill.png
 published: true
 permalink: /:year/:month/:day/one-million-installs

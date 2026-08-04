@@ -2,7 +2,7 @@
 layout: post
 title: Favorite Books of 2021
 date: 2021-12-29
-description: 
+description: Five books that changed how I think about culture, war, consciousness, time and prosperity.
 cover_url: birth.png
 published: true
 permalink: /:year/:month/:day/favorite-books-of-2021

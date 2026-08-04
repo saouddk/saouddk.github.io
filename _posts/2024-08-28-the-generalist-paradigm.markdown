@@ -2,7 +2,7 @@
 layout: post
 title: The Generalist Paradigm
 date: 2024-08-28
-description: 
+description: LLMs are permutators of existing data. The advantage goes to those who know their limits.
 cover_url: ace.jpeg
 published: true
 permalink: /:year/:month/:day/the-generalist-paradigm

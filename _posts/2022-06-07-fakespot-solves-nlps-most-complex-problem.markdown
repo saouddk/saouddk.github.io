@@ -2,7 +2,7 @@
 layout: post
 title: Fakespot solves one of NLP's most complex problems
 date: 2022-06-07
-description: 
+description: A generative model that reads the reviews for you and writes the pros and cons.
 cover_url: trustai_pros_cons.jpeg
 published: true
 permalink: /:year/:month/:day/fakespot-solves-nlps-most-complex-problem

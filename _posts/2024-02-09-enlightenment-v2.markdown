@@ -2,7 +2,7 @@
 layout: post
 title: Enlightenment 2.0 - The thesis for and against AI
 date: 2024-02-09
-description: 
+description: True AI will not arrive from scaling alone. It will be a hybrid of the grown and the built.
 cover_url: dm.jpg
 published: true
 permalink: /:year/:month/:day/enlightenment-v2-the-thesis-for-and-against-ai

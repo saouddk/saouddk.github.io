@@ -33,7 +33,7 @@ layout: default
     <div class="post-item-content">
       {% if post.cover_url %}
       <div class="post-thumbnail">
-        <img src="/assets/img/{{ post.cover_url }}" alt="{{ post.title | escape }}" class="post-thumbnail-img">
+        <img src="/assets/img/{{ post.cover_url }}" alt="{{ post.title | escape }}" class="post-thumbnail-img" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}" decoding="async">
       </div>
       {% endif %}
       <div class="post-item-text">

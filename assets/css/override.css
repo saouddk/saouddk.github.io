@@ -1,47 +1,403 @@
-/* Header and Footer Background Override */
+/* ==========================================================================
+   Dark theme
+   Loads after core.css, so these rules win at equal specificity.
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+
+  --bg: #0f1115;
+  --surface: #171b22;
+  --surface-raised: #1d222b;
+  --border: #272d38;
+  --border-strong: #333b48;
+
+  --text: #e6e9ef;
+  --text-muted: #a7b0bd;
+  --text-dim: #7b8494;
+
+  --accent: #5aa9f0;
+  --accent-hover: #8cc5ff;
+}
+
+html,
+body {
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+body {
+  border-top-color: var(--border);
+}
+
+::selection {
+  background: rgba(90, 169, 240, 0.3);
+}
+
+/* ==========================================================================
+   Header
+   ========================================================================== */
+
 .site-header {
-  background-color: #ffffff !important;
-  background: #ffffff !important;
+  background-color: var(--surface) !important;
+  background: var(--surface) !important;
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+.site-header:before {
+  background-color: var(--surface);
 }
 
 .site-header .site-title {
-  color: #333 !important;
+  color: var(--text) !important;
 }
 
 .site-header .site-description {
-  color: #666 !important;
+  color: var(--text-muted) !important;
+}
+
+.site-header .header-content .post-title,
+.post-title {
+  color: var(--text);
 }
 
 .site-header .profile-image img {
-  border: 2px solid #ddd !important;
+  border: 2px solid var(--border-strong) !important;
 }
 
+.site-header .profile-image img:hover {
+  border-color: var(--accent);
+  box-shadow: 0 0 12px rgba(90, 169, 240, 0.25);
+}
+
+/* The wordmark is dark navy on transparency, so it has to be flipped to read
+   against a dark surface. */
+.site-branding .site-logo,
+.footer-logo .footer-logo-img {
+  filter: brightness(0) invert(1);
+  opacity: 0.92;
+}
+
+/* ==========================================================================
+   Navigation
+   ========================================================================== */
+
+.site-nav {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.site-nav .nav-item a {
+  color: var(--text-muted);
+}
+
+.site-nav .nav-item a:hover {
+  color: var(--accent);
+}
+
+.site-nav .nav-item a:after {
+  background: var(--accent);
+}
+
+.site-nav:hover {
+  color: var(--text-dim);
+}
+
+.site-nav:hover .page-link:hover {
+  color: var(--accent);
+}
+
+.site-nav .hamburger-menu .line {
+  background-color: var(--text);
+}
+
+@media (max-width: 680px) {
+  .site-nav .nav-list.active {
+    background: var(--surface);
+  }
+}
+
+/* ==========================================================================
+   Post list
+   ========================================================================== */
+
+.post-list-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+}
+
+.post-list-item:hover {
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+  border-color: var(--border-strong);
+}
+
+/* `contain` leaves letterbox bars, so they need to read as part of the card. */
+.post-list-item .post-thumbnail {
+  background: var(--bg);
+  box-shadow: none;
+  border: 1px solid var(--border);
+}
+
+.post-list-item .post-item-link {
+  color: var(--text);
+}
+
+.post-list-item .post-item-link:hover {
+  color: var(--accent);
+}
+
+.post-list-item .post-description {
+  color: var(--text-muted);
+}
+
+.post-list-item .post-item-meta,
+.post-item-meta {
+  color: var(--text-dim);
+}
+
+/* ==========================================================================
+   Article body
+   ========================================================================== */
+
+article code {
+  color: #f0a8a0;
+  background: rgba(240, 168, 160, 0.1);
+}
+
+article pre {
+  color: var(--text);
+  background: #14181f;
+}
+
+article pre code {
+  color: inherit;
+  background: none;
+}
+
+article hr {
+  border-bottom: 1px solid var(--border-strong);
+}
+
+article blockquote {
+  color: var(--text-muted);
+}
+
+article mark {
+  color: #1a1a1a;
+}
+
+figcaption,
+.cover-meta {
+  color: var(--text-dim);
+}
+
+.post-cover .cover-meta {
+  color: var(--text-muted);
+}
+
+.post-footer {
+  color: var(--text-dim);
+  border-top: 1px solid var(--border);
+  padding-top: 1rem;
+}
+
+.post-footer .post-tags .tag-link:hover {
+  color: var(--accent);
+}
+
+/* Several diagrams are dark line art on a transparent background, which would
+   disappear here. An opaque plate is invisible behind photos and screenshots. */
+.post-content img {
+  background: #ffffff;
+  border-radius: 4px;
+}
+
+/* ==========================================================================
+   Post navigation
+   ========================================================================== */
+
+.post-nav .post-nav-link {
+  border-color: var(--border);
+  background: var(--surface);
+}
+
+.post-nav .post-nav-link:hover {
+  border-color: var(--accent);
+}
+
+.post-nav .post-nav-label {
+  color: var(--text-dim);
+}
+
+.post-nav .post-nav-title {
+  color: var(--text);
+}
+
+.post-nav .post-nav-link:hover .post-nav-title {
+  color: var(--accent);
+}
+
+/* ==========================================================================
+   Subscription forms
+   ========================================================================== */
+
+.subscription-container {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.subscription-container h3 {
+  color: var(--text);
+}
+
+.subscription-container p {
+  color: var(--text-muted);
+}
+
+.subscription-container .form-group input,
+.subscription-container .form-group input[type="email"] {
+  background-color: var(--bg);
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+}
+
+.subscription-container .form-group input::placeholder {
+  color: var(--text-dim);
+}
+
+.subscription-container .form-group input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.subscription-container .form-group button {
+  background-color: var(--accent);
+  color: #0b1017;
+  font-weight: 600;
+}
+
+.subscription-container .form-group button:hover {
+  background-color: var(--accent-hover);
+}
+
+.subscription-container .form-footer {
+  color: var(--text-dim);
+}
+
+.subscribe-button {
+  background-color: var(--accent);
+  color: #0b1017;
+}
+
+.subscribe-button:hover {
+  background-color: var(--accent-hover);
+  color: #0b1017;
+}
+
+/* ==========================================================================
+   Floating subscribe
+   ========================================================================== */
+
+.floating-subscribe {
+  background-color: var(--surface-raised);
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+.floating-subscribe .floating-subscribe-content h4 {
+  color: var(--text);
+}
+
+.floating-subscribe .floating-subscribe-content p {
+  color: var(--text-muted);
+}
+
+.floating-subscribe .floating-subscribe-content .form-group input,
+.floating-subscribe .floating-subscribe-content .form-group input[type="email"] {
+  background-color: var(--bg);
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+}
+
+.floating-subscribe .floating-subscribe-content .form-group input::placeholder {
+  color: var(--text-dim);
+}
+
+.floating-subscribe .floating-subscribe-content .form-group button {
+  background-color: var(--accent);
+  color: #0b1017;
+  font-weight: 600;
+}
+
+.floating-subscribe .floating-subscribe-content .form-group button:hover {
+  background-color: var(--accent-hover);
+}
+
+.floating-subscribe .floating-subscribe-content .close-button {
+  background-color: var(--border-strong);
+  color: var(--text);
+}
+
+.floating-subscribe .floating-subscribe-content .close-button:hover {
+  background-color: var(--accent);
+  color: #0b1017;
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+
 .site-footer {
-  background-color: #ebf5ff !important;
-  background: #ebf5ff !important;
-  color: #333 !important;
+  background-color: #12151b !important;
+  background: #12151b !important;
+  color: var(--text) !important;
+  border-top: 1px solid var(--border);
 }
 
 .site-footer h4,
 .site-footer p,
 .site-footer a {
-  color: #333 !important;
+  color: var(--text) !important;
+}
+
+.site-footer p {
+  color: var(--text-muted) !important;
 }
 
 .site-footer .credits {
-  color: #666 !important;
+  color: var(--text-dim) !important;
 }
 
 .site-footer .social-link {
-  color: #333 !important;
-  background: rgba(0,0,0,0.1) !important;
+  color: var(--text-muted) !important;
+  background: rgba(255, 255, 255, 0.06) !important;
 }
 
-.site-footer .form-group input {
-  border: 1px solid #ccc !important;
-  color: #333 !important;
+.site-footer .social-link:hover {
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: var(--text) !important;
+}
+
+.site-footer .form-group input,
+.site-footer .form-group input[type="email"] {
+  background-color: var(--bg) !important;
+  border: 1px solid var(--border-strong) !important;
+  color: var(--text) !important;
+}
+
+.site-footer .form-group input::placeholder {
+  color: var(--text-dim) !important;
 }
 
 .site-footer .form-group button {
-  background-color: #333 !important;
-} 
+  background-color: var(--accent) !important;
+  color: #0b1017 !important;
+  font-weight: 600;
+}
+
+.site-footer .form-group button:hover {
+  background-color: var(--accent-hover) !important;
+}

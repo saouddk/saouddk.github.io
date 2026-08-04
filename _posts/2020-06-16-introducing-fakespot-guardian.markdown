@@ -2,7 +2,7 @@
 layout: post
 title: Introducing - Fakespot Guardian
 date: 2020-06-15
-description: 
+description: Announcing Fakespot Guardian, detecting the bad sellers behind counterfeits and scams.
 cover_url: guard.gif
 published: true
 permalink: /:year/:month/:day/introducing-fakespot-guardian
