@@ -1,4 +1,118 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="3.9.0">Jekyll</generator><link href="https://saoudkhalifah.com/feed.xml" rel="self" type="application/atom+xml" /><link href="https://saoudkhalifah.com/" rel="alternate" type="text/html" /><updated>2026-08-04T06:20:59-04:00</updated><id>https://saoudkhalifah.com/feed.xml</id><title type="html">Saoud Khalifah’s Blog</title><subtitle>Saoud Khalifah's personal blog on experiences as an engineer and CEO at Fakespot. Join to read the latest on our fight against fraud and untrustworthy content on the Internet.</subtitle><author><name>Saoud Khalifah</name></author><entry><title type="html">Introducing Orpheus: Security for AI Coding Agents</title><link href="https://saoudkhalifah.com/2026/08/04/introducing-orpheus" rel="alternate" type="text/html" title="Introducing Orpheus: Security for AI Coding Agents" /><published>2026-08-04T00:00:00-04:00</published><updated>2026-08-04T00:00:00-04:00</updated><id>https://saoudkhalifah.com/2026/08/04/introducing-orpheus</id><content type="html" xml:base="https://saoudkhalifah.com/2026/08/04/introducing-orpheus">&lt;p&gt;AI agents don’t just write code anymore. They run commands, install packages, and touch production, thousands of times a day.&lt;/p&gt;
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="3.9.0">Jekyll</generator><link href="https://saoudkhalifah.com/feed.xml" rel="self" type="application/atom+xml" /><link href="https://saoudkhalifah.com/" rel="alternate" type="text/html" /><updated>2026-08-10T15:05:48-04:00</updated><id>https://saoudkhalifah.com/feed.xml</id><title type="html">Saoud Khalifah’s Blog</title><subtitle>Saoud Khalifah's personal blog on experiences as an engineer and CEO at Fakespot. Join to read the latest on our fight against fraud and untrustworthy content on the Internet.</subtitle><author><name>Saoud Khalifah</name></author><entry><title type="html">The Model Is the Payload</title><link href="https://saoudkhalifah.com/2026/08/10/the-model-is-the-payload" rel="alternate" type="text/html" title="The Model Is the Payload" /><published>2026-08-10T00:00:00-04:00</published><updated>2026-08-10T00:00:00-04:00</updated><id>https://saoudkhalifah.com/2026/08/10/the-model-is-the-payload</id><content type="html" xml:base="https://saoudkhalifah.com/2026/08/10/the-model-is-the-payload">&lt;p&gt;&lt;em&gt;I found a memory-corruption bug in TensorFlow Lite that fires the moment a model loads - before it runs a single token. Here’s the bug, and why “the model is just data” is the most expensive assumption in AI right now.&lt;/em&gt;&lt;/p&gt;
+
+&lt;hr /&gt;
+
+&lt;p&gt;I still hunt zero-days at night. Not despite running a security company - because of it. You cannot defend what you have never taken apart, and the fastest way to learn where the AI stack actually breaks is to break it yourself.&lt;/p&gt;
+
+&lt;p&gt;So on nights and weekends I point a fuzzer at the parts of the stack the industry has quietly decided to trust. One of them is the code that &lt;em&gt;loads&lt;/em&gt; AI models. This is what it found.&lt;/p&gt;
+
+&lt;h2 id=&quot;the-target-was-the-model-loading-not-the-model-running&quot;&gt;The target was the model loading, not the model running&lt;/h2&gt;
+
+&lt;p&gt;Every on-device AI runtime does the same unglamorous thing before it ever produces a token: it takes a binary file off disk or off the network, parses it, validates it, and lays it out in memory. That parser is written in C++. It runs on bytes you did not write. And almost nobody fuzzes it.&lt;/p&gt;
+
+&lt;p&gt;So I built a harness around TensorFlow Lite’s &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;AllocateTensors()&lt;/code&gt; - the call that turns a parsed model into allocated, wired-up tensors - and fed it a corpus of malformed FlatBuffer models. It didn’t take long before one of them wrote outside its bounds.&lt;/p&gt;
+
+&lt;h2 id=&quot;the-bug-in-one-sentence&quot;&gt;The bug, in one sentence&lt;/h2&gt;
+
+&lt;p&gt;A crafted &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;.tflite&lt;/code&gt; model makes TensorFlow Lite copy 22 attacker-controlled bytes into a buffer that is only 20 bytes long.&lt;/p&gt;
+
+&lt;p&gt;It happens in the reshape operator’s preparation step. And it happens at &lt;strong&gt;load time&lt;/strong&gt; - inside &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;AllocateTensors()&lt;/code&gt;, before any image, audio, or prompt is ever fed in. No inference. No input. Opening the file is the entire attack.&lt;/p&gt;
+
+&lt;figure&gt;
+&lt;video src=&quot;/assets/video/tflite_model_payload.mp4&quot; poster=&quot;/assets/img/tflite_video_poster.png&quot; autoplay=&quot;&quot; loop=&quot;&quot; muted=&quot;&quot; playsinline=&quot;&quot; preload=&quot;metadata&quot; aria-label=&quot;Animated diagram showing the heap overflow firing during AllocateTensors, before inference starts&quot; style=&quot;width: 100%; max-width: 890px; border-radius: 6px;&quot;&gt;&lt;/video&gt;
+  &lt;figcaption&gt;The write lands during AllocateTensors(), before inference ever starts&lt;/figcaption&gt;
+&lt;/figure&gt;
+
+&lt;h2 id=&quot;root-cause-two-allocations-that-disagree&quot;&gt;Root cause: two allocations that disagree&lt;/h2&gt;
+
+&lt;p&gt;When TFLite prepares a reshape, &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;ResizeOutput()&lt;/code&gt; allocates the output tensor’s dimension array - a &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;TfLiteIntArray&lt;/code&gt; - sized to the tensor’s &lt;em&gt;initial&lt;/em&gt; rank. A &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;TfLiteIntArray&lt;/code&gt; is a 4-byte length followed by one 32-bit integer per dimension. For an initial rank of 4, that’s &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;4 + (4 * 4) = 20&lt;/code&gt; bytes.&lt;/p&gt;
+
+&lt;p&gt;Then &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;Prepare()&lt;/code&gt; copies the &lt;em&gt;new&lt;/em&gt; shape’s dimensions into that same array. But the new shape is read straight from the model - and the model gets to lie. When it declares a higher rank than the buffer was allocated for, the &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;memcpy&lt;/code&gt; runs off the end:&lt;/p&gt;
+
+&lt;div class=&quot;language-cpp highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;&lt;span class=&quot;c1&quot;&gt;// reshape.cc - output-&amp;gt;dims was allocated for the initial rank (20 bytes).&lt;/span&gt;
+&lt;span class=&quot;c1&quot;&gt;// new_shape, read from the model, declares a higher rank.&lt;/span&gt;
+&lt;span class=&quot;n&quot;&gt;memcpy&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;output&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;-&amp;gt;&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;dims&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;-&amp;gt;&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;data&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;new_shape_data&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;new_shape_bytes&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;);&lt;/span&gt;
+&lt;span class=&quot;c1&quot;&gt;// new_shape_bytes is 22, so 22 bytes are written into a 20-byte allocation.&lt;/span&gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+
+&lt;p&gt;The bytes that land out of bounds are the shape values themselves - fully attacker-controlled, straight from the FlatBuffer.&lt;/p&gt;
+
+&lt;p&gt;Under AddressSanitizer, on a from-source build, it’s unambiguous:&lt;/p&gt;
+
+&lt;div class=&quot;language-plaintext highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;==ERROR: AddressSanitizer: heap-buffer-overflow
+WRITE of size 22 at 0x...f14 thread T0
+    #0 __asan_memcpy
+    #1 tflite::ops::builtin::reshape::Prepare()  reshape.cc:172
+    #2 tflite::Subgraph::PrepareOpsAndTensors()  subgraph.cc
+    #3 tflite::Subgraph::AllocateTensors()       subgraph.cc
+
+0x...f14 is located 0 bytes after 20-byte region [0x...f00, 0x...f14)
+SUMMARY: AddressSanitizer: heap-buffer-overflow in reshape::Prepare()
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+
+&lt;h2 id=&quot;the-detail-i-find-most-convincing-a-number-that-shows-up-twice&quot;&gt;The detail I find most convincing: a number that shows up twice&lt;/h2&gt;
+
+&lt;p&gt;On a stock Android build, the same model doesn’t silently corrupt anything. A size-consistency check in TFLite’s core catches the mismatch and aborts:&lt;/p&gt;
+
+&lt;div class=&quot;language-plaintext highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;Internal error: Cannot create interpreter:
+required_bytes != bytes (4 != 22)
+Tensor 0 is invalidly specified in schema.
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+
+&lt;p&gt;That &lt;strong&gt;22&lt;/strong&gt; is the same 22 the sanitizer reports as the write size. The Android validator and the sanitizer are describing the same event from two directions: the file tries to write 22 bytes where 4 belong. One build turns that into a clean crash; the other lets the write land.&lt;/p&gt;
+
+&lt;h2 id=&quot;what-i-proved---and-what-i-didnt&quot;&gt;What I proved - and what I didn’t&lt;/h2&gt;
+
+&lt;p&gt;I want to be precise about impact, because precision is the difference between a finding and a headline.&lt;/p&gt;
+
+&lt;p&gt;&lt;strong&gt;What I demonstrated:&lt;/strong&gt; on hardened production builds, the size check turns this into a crash - a denial of service reachable by doing nothing but loading a file. Under sanitizer, a from-source build performs a 22-byte attacker-controlled heap write into the neighboring allocation, which in TFLite’s layout tends to hold another tensor’s metadata.&lt;/p&gt;
+
+&lt;p&gt;&lt;strong&gt;What I did not demonstrate:&lt;/strong&gt; remote code execution. A 22-byte controlled write next to tensor metadata is the kind of primitive real exploits are built from - but I have no control-flow hijack to show you, and I won’t imply one. Call it what it is: a &lt;strong&gt;high-severity, load-time memory-safety bug&lt;/strong&gt;. If it escalates, that’s a separate piece of work.&lt;/p&gt;
+
+&lt;p&gt;I reported it to Google through their OSS vulnerability program, and they cleared me to disclose it publicly.&lt;/p&gt;
+
+&lt;h2 id=&quot;why-this-matters-more-than-one-bug&quot;&gt;Why this matters more than one bug&lt;/h2&gt;
+
+&lt;p&gt;We have spent two years building a security industry around what AI &lt;em&gt;says&lt;/em&gt;. Prompt injection. Jailbreaks. Output filters. Guardrails. Every one of those defenses has one thing in common: it runs &lt;em&gt;after&lt;/em&gt; the model is already loaded into memory. They are all downstream of the moment this bug fires.&lt;/p&gt;
+
+&lt;p&gt;A model file is not a document. It is dense binary input to tens of thousands of lines of memory-unsafe C and C++ that execute before the model does anything at all. That is the exact shape of every image, font, and PDF vulnerability of the last twenty years - except this “file” is downloaded millions of times a day off public model hubs, and fetched automatically by apps over the network.&lt;/p&gt;
+
+&lt;p&gt;I reported my first memory-corruption bugs as a teenager, in Microsoft PowerPoint and Adobe Reader - software everyone treated as a harmless viewer until a “document” turned out to be a program in disguise. Same class of bug. New file type.&lt;/p&gt;
+
+&lt;h2 id=&quot;and-it-isnt-new&quot;&gt;And it isn’t new&lt;/h2&gt;
+
+&lt;p&gt;This isn’t the first time TFLite’s model loader has done this. There’s a long lineage of CVEs for exactly this pattern - a crafted &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;.tflite&lt;/code&gt; triggering a heap overflow in one kernel or another - and maintainers are still patching it, operator by operator. In early 2026, a batch of fixes landed for integer-overflow bugs across roughly a dozen kernels. Reshape wasn’t in that batch, and this isn’t an integer overflow - it’s a rank mismatch - but it’s the same underlying story: &lt;strong&gt;the loader trusts a number the model was allowed to choose.&lt;/strong&gt;&lt;/p&gt;
+
+&lt;h2 id=&quot;the-bigger-picture&quot;&gt;The bigger picture&lt;/h2&gt;
+
+&lt;p&gt;It doesn’t stop at models, either. The entire AI stack runs on downloaded artifacts, and almost all of them are binary blobs parsed by memory-unsafe code before anything verifies them: weights, embeddings, vector indexes, tokenizers, LoRA adapters, checkpoints. Millions of downloads a day. Rarely signed. Almost never inspected.&lt;/p&gt;
+
+&lt;p&gt;Some of those formats are worse than this bug by design. Pickle-based weights execute arbitrary code as a &lt;em&gt;feature&lt;/em&gt; - researchers have already found live malware on public hubs using exactly that. But the formats we call &lt;em&gt;safe&lt;/em&gt;, like TFLite’s FlatBuffer, still get handed to a C++ parser first. That’s where this bug lives, and it’s why “it’s just data” is the assumption an attacker is counting on.&lt;/p&gt;
+
+&lt;p&gt;The AI supply chain today looks like npm did around 2015: enormous reach, near-zero verification, everyone assuming someone else is checking.&lt;/p&gt;
+
+&lt;h2 id=&quot;if-you-ship-on-device-ml&quot;&gt;If you ship on-device ML&lt;/h2&gt;
+
+&lt;p&gt;A few things are worth doing today:&lt;/p&gt;
+
+&lt;ol&gt;
+  &lt;li&gt;&lt;strong&gt;Treat an untrusted &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;.tflite&lt;/code&gt; like untrusted native code&lt;/strong&gt; - because that’s what it effectively becomes the moment you load it.&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;Isolate model loading.&lt;/strong&gt; Parse and allocate in a sandbox or a separate process, not in your main address space.&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;Pin and verify sources.&lt;/strong&gt; Sign your artifacts, check signatures before load, and don’t auto-fetch weights from anywhere you wouldn’t run a binary from.&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;Fuzz your own loaders.&lt;/strong&gt; &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;AllocateTensors()&lt;/code&gt; and its equivalents are attack surface. Point a harness at them before someone else does.&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;h2 id=&quot;we-secured-the-conversation-and-forgot-the-file&quot;&gt;We secured the conversation, and forgot the file&lt;/h2&gt;
+
+&lt;p&gt;Every defense the AI industry shipped in the last two years assumes the model is already running. Prompt injection filters, jailbreak detection, output guardrails: this bug fires before any of them have anything to read.&lt;/p&gt;
+
+&lt;p&gt;We verify what a model says, and we take the file it came from on faith. That file is the part that executes first, against a C++ parser, and the part almost nobody signs. We built Ciphero to verify AI - what agents do, what models return. The artifact they came from belongs inside that same perimeter.&lt;/p&gt;
+
+&lt;p&gt;If you ship models you did not build, on devices you do not control, &lt;a href=&quot;https://ciphero.ai&quot;&gt;get in touch&lt;/a&gt;. I would rather hear about your loader before someone else points a fuzzer at it.&lt;/p&gt;
+
+&lt;hr /&gt;
+
+&lt;p&gt;&lt;em&gt;Reported to the TensorFlow / LiteRT maintainers via Google’s OSS vulnerability program and cleared for public disclosure. Technical details, proof-of-concept, and suggested fix: &lt;a href=&quot;https://github.com/tensorflow/tensorflow/issues/124982&quot;&gt;tensorflow/tensorflow#124982&lt;/a&gt;.&lt;/em&gt;&lt;/p&gt;</content><author><name>Saoud Khalifah</name></author><summary type="html">I found a memory-corruption bug in TensorFlow Lite that fires the moment a model loads - before it runs a single token. Here’s the bug, and why “the model is just data” is the most expensive assumption in AI right now.</summary></entry><entry><title type="html">Introducing Orpheus: Security for AI Coding Agents</title><link href="https://saoudkhalifah.com/2026/08/04/introducing-orpheus" rel="alternate" type="text/html" title="Introducing Orpheus: Security for AI Coding Agents" /><published>2026-08-04T00:00:00-04:00</published><updated>2026-08-04T00:00:00-04:00</updated><id>https://saoudkhalifah.com/2026/08/04/introducing-orpheus</id><content type="html" xml:base="https://saoudkhalifah.com/2026/08/04/introducing-orpheus">&lt;p&gt;AI agents don’t just write code anymore. They run commands, install packages, and touch production, thousands of times a day.&lt;/p&gt;
 
 &lt;p&gt;Today, I am incredibly excited to announce and unleash our first public offering, &lt;a href=&quot;https://ciphero.ai/platform/orpheus&quot;&gt;Orpheus&lt;/a&gt; - the security platform for AI coding agents!&lt;/p&gt;
 
@@ -237,122 +351,4 @@
 
 &lt;p&gt;The relationship between entropy and trust is evident and it seems like they move in lockstep with each other. The more chaos there is in a technology, platform or system, we can posit that the trust will start to erode and deteriorate. Once it’s gone, it’s hard to regain it. Users of that technology will start to look for alternatives unless there is a monopoly which means there are no alternatives which can lead to the enablement of inferior products and technologies with the containment of dissatisfied users.&lt;/p&gt;
 
-&lt;p&gt;This is exactly the place where innovation can occur since lack of trust and high entropy is a huge opportunity for new entrants bringing a new chapter truly to the Innovator’s Dilemma. When a new solution presents itself when there is lack of trust and high entropy, people will flock to that solution and &lt;strong&gt;the cycle of Lindy’s effect is at play, once again&lt;/strong&gt;.&lt;/p&gt;</content><author><name>Saoud Khalifah</name></author><summary type="html">The Lindy Effect is an interesting phenomenon in the sphere of the intangible that is technology. The longer an idea or technology survives through utility or other actions then it is highly probable that the remaining life expectancy is extended. This increased life expectancy may be due to economies of scale, resilience to change, competitiveness, usefulness and much more. As such, the concept describes the link between the age of some non-perishable items and its future life expectancy with the acknowledgement that it mathematically follows the Pareto 80/20 distribution.</summary></entry><entry><title type="html">Favorite Books of 2021</title><link href="https://saoudkhalifah.com/2021/12/29/favorite-books-of-2021" rel="alternate" type="text/html" title="Favorite Books of 2021" /><published>2021-12-29T00:00:00-05:00</published><updated>2021-12-29T00:00:00-05:00</updated><id>https://saoudkhalifah.com/2021/12/29/favorite-books-of-2021</id><content type="html" xml:base="https://saoudkhalifah.com/2021/12/29/favorite-books-of-2021">&lt;p&gt;Below I dive into books that I read/listened to this year that changed my perspectives and understandings in a variety of topics. Each entry will be accompanied by a brief summary of the book and notes.&lt;/p&gt;
-
-&lt;p&gt;Books (in no particular order):&lt;/p&gt;
-
-&lt;p&gt;&lt;strong&gt;1. What You Do Is Who You Are: How to Create Your Business Culture by Ben Horowitz&lt;/strong&gt;&lt;/p&gt;
-
-&lt;p&gt;&lt;img src=&quot;/assets/img/wyd.png&quot; alt=&quot;What You Do Is Who You Are: How to Create Your Business Culture&quot; style=&quot;width: 300px;&quot; /&gt;&lt;/p&gt;
-
-&lt;p&gt;A truly relevant book to me as it addresses the culture that you embed within the company you are building. This book by Ben Horowitz, who is a legend in this industry, enumerates characteristics of different cultures via stories from personal experience or history. There are many learning lessons in this book and it is targeting specifically the building blocks of a sustainable and enduring company culture, one of the cornerstones of a successful business.&lt;/p&gt;
-
-&lt;p&gt;Notes:&lt;/p&gt;
-&lt;ul&gt;
-  &lt;li&gt;Japanese culture has an unscrupulous attention to detail due to the awareness of mortality. This reminded me of Steve Job’s mantra (who self-admittedly was heavily inspired by Bushido) in waking up everyday as if thinking it is your last day. That’s how you produce your best work.&lt;/li&gt;
-  &lt;li&gt;Your personal virtues are what what the culture will ultimately end up valuing&lt;/li&gt;
-  &lt;li&gt;Meaningful relationships between team members and team leads is how loyalty is formed. A nice example from Stripe is included in the book.&lt;/li&gt;
-  &lt;li&gt;Ben’s experience at Opsware: pivoting the whole company required a lot of maneuvering and leadership jiu jitsu that rested on the cultural values he evoked.&lt;/li&gt;
-  &lt;li&gt;Interesting take on wartime CEOs like Larry Page, Steve Jobs versus peacetime CEOs ala Tim Cook, Dara Khosrowshahi&lt;/li&gt;
-  &lt;li&gt;“Disagree but commit” in the old days of Netscape resulted in the imperfect (but usable and much needed) Javascript and other tech the Internet is built on today. Nothing built will be perfect and it is more important to start building rather than endlessly debating.&lt;/li&gt;
-  &lt;li&gt;Very interesting example involving Genghis Khan and his straying away from the status quo due to diversity and inclusiveness that was anathema to the rule of the day. Valued meritocracy versus aristocracy because of his own upbringing and personal experiences.&lt;/li&gt;
-  &lt;li&gt;Coaching, and not management, was crucial for Fairchild Semiconductor. It can be argued it was the progenitor to the general SV culture today.&lt;/li&gt;
-&lt;/ul&gt;
-
-&lt;p&gt;&lt;strong&gt;2. History Of The Peloponnesian War by Thucydides&lt;/strong&gt;&lt;/p&gt;
-
-&lt;p&gt;&lt;img src=&quot;/assets/img/hist.png&quot; alt=&quot;History Of The Peloponnesian War&quot; style=&quot;width: 300px;&quot; /&gt;&lt;/p&gt;
-
-&lt;p&gt;I have read this book previously in excerpts during high school (as some of you probably have) but never gave it a thorough examination from start to finish that it deserved. It’s a good thing I did.&lt;/p&gt;
-
-&lt;p&gt;The book has been quoted by Winston Churchill and many other preeminent leaders of our times due to its highly influential portrayal of human ideology, desire and spirit. The key lesson here is: Humans and their behaviors have remained unchanged even over 2,400 years later.&lt;/p&gt;
-
-&lt;p&gt;Notes:&lt;/p&gt;
-&lt;ul&gt;
-  &lt;li&gt;Pericles’ Funeral Oration was beautiful. I was quite surprised by how Pericles could simulate other peoples behaviors and interpretations of statements he was making so as to prevent any consequential actions.&lt;/li&gt;
-  &lt;li&gt;Pericles headed the radical democracy that powered Athens in the early years of the Peloponnesian War. Unfortunately, when he passed and without his leadership, everything started to deteriorate. Was that a true democracy then if it rested on the shoulders of one individual?&lt;/li&gt;
-  &lt;li&gt;Impossibilities that are probable are more useful than possibilities that are improbable - Aristotle (from Poetics)&lt;/li&gt;
-  &lt;li&gt;Sometimes death is not the ultimate deterrent because poverty drives necessity of action&lt;/li&gt;
-  &lt;li&gt;Desire and hope, one leads and one wants.&lt;/li&gt;
-  &lt;li&gt;The descriptions of plague and massacres are horrific and are almost parallel to recent events in human history. One particular example of the massacre of a school at Mykalessos by barbaric Thracian mercenaries show cased how humanity can evaporate in an instant.&lt;/li&gt;
-  &lt;li&gt;Intense rivalry between Cleon and Nicias. One a war mongerer and the other a self-interested peace keeper (Nicias owned vast tracts of land).&lt;/li&gt;
-  &lt;li&gt;Conclusion: The true enemy of Athens was Athens itself.&lt;/li&gt;
-&lt;/ul&gt;
-
-&lt;p&gt;&lt;strong&gt;3. Being You by Anil Seth&lt;/strong&gt;&lt;/p&gt;
-
-&lt;p&gt;&lt;img src=&quot;/assets/img/being.png&quot; alt=&quot;Being You&quot; style=&quot;width: 300px;&quot; /&gt;&lt;/p&gt;
-
-&lt;p&gt;Consciousness has always been a topic that intrigued me. Especially after years of developing artificial intelligence systems, I have always wondered what kind of a task it would be to emulate or even create consciousness with AI.&lt;/p&gt;
-
-&lt;p&gt;This book unpacks a lot of material from the neuroscience world introducing readers to concepts that may or may not have been evident before.&lt;/p&gt;
-
-&lt;p&gt;Notes:&lt;/p&gt;
-&lt;ul&gt;
-  &lt;li&gt;A very interesting use of the Lempel-Ziv-Welch (LZW) lossless data compression algorithm to calculate the randomness and entropy rate of electrophysiological brain data. Using LZW, an algorithm that is used for example in .gif files, is such an intriguing concept. It makes sense that the higher the randomness of data, the harder it will be to compress and the less random the data, the higher the compression rate. This results in a measure of algorithmic complexity of our brains (wow!). Super interesting stuff and the utility of an algorithm that is from a completely different domain with completely different target use cases was mind-blowing.&lt;/li&gt;
-  &lt;li&gt;Order = integration, disorder = information in the sense of neuroscience.&lt;/li&gt;
-  &lt;li&gt;Integrated information theory basically posits that the system or the whole (integration) is greater than the sum of its parts.&lt;/li&gt;
-  &lt;li&gt;Panpsychism theory brings forth the idea that even atoms experience consciousness.&lt;/li&gt;
-  &lt;li&gt;Being alive != conscious&lt;/li&gt;
-  &lt;li&gt;Is consciousness stemmed from information from our senses combined with memories, reflexes and learnings resulting in the final integration in the form of consciousness?&lt;/li&gt;
-  &lt;li&gt;Interesting take on Bayesian inference and the feedback loop of: a priori -&amp;gt; likelihoods -&amp;gt; a posteriori. Reliability of information is critical here.&lt;/li&gt;
-  &lt;li&gt;Humans are incredibly bad at measuring or judging time.&lt;/li&gt;
-  &lt;li&gt;Teletrasportation paradox brings incredible ethical and legal questions that require a deep understanding of consciousness.&lt;/li&gt;
-  &lt;li&gt;Free energy principle posits that all life is “programmed” to reduce free energy and thus reduce entropy to get to an equilibrium state. It states that the brain is essentially an inference engine that tries to determine the states to do reduce free energy.&lt;/li&gt;
-  &lt;li&gt;Interesting use of allostasis in the sense of change of the body.&lt;/li&gt;
-  &lt;li&gt;Technology is already working majorly on our consciousness.&lt;/li&gt;
-  &lt;li&gt;Cerebral organoids look to be super interesting.&lt;/li&gt;
-&lt;/ul&gt;
-
-&lt;p&gt;&lt;strong&gt;4. The Order of Time by Carlo Rovelli&lt;/strong&gt;&lt;/p&gt;
-
-&lt;p&gt;&lt;img src=&quot;/assets/img/order.png&quot; alt=&quot;The Order of Time&quot; style=&quot;width: 300px;&quot; /&gt;&lt;/p&gt;
-
-&lt;p&gt;Written by the physicist Carlo Rovelli, this is a really fascinating take on explaining one of the hardest aspects of our reality.&lt;/p&gt;
-
-&lt;p&gt;The use of Horace verses at the start of every chapter is interesting, almost poignant, as there are interspersed hints that even our ancient forefathers were thinking deeply on the questions of time and mortality.&lt;/p&gt;
-
-&lt;p&gt;Notes:&lt;/p&gt;
-&lt;ul&gt;
-  &lt;li&gt;Our language is inadequate in explaining hard concepts including time.&lt;/li&gt;
-  &lt;li&gt;Time describes events, change and relations.&lt;/li&gt;
-  &lt;li&gt;Interesting interpretation of time by Aristotle where a perspective of relativity is evident and the measure of change.&lt;/li&gt;
-  &lt;li&gt;Time evolves from a world without time&lt;/li&gt;
-  &lt;li&gt;The universe stats in a state of low entropy and change increases entropy, therefore in its inextricably linked with time.&lt;/li&gt;
-  &lt;li&gt;2nd law of thermodynamics is used to explain that entropy can never go below 0 and in a way imitates time as it goes in one direction.&lt;/li&gt;
-  &lt;li&gt;Is entropy relative?&lt;/li&gt;
-  &lt;li&gt;We get low entropy in form of photons from the Sun, close to the pure form of low entropy from the beginnings of the universe.&lt;/li&gt;
-  &lt;li&gt;The movement of particles results in heat and is ultimately the change we experience that then becomes an event&lt;/li&gt;
-  &lt;li&gt;Our brains adapted to the concept of time using terms like past, present and future for survival but these terms do not make sense in the universe itself.&lt;/li&gt;
-  &lt;li&gt;Music can synchronize humans&lt;/li&gt;
-  &lt;li&gt;The concept of durations is an artifact of the human brain even though there is no such thing as the present&lt;/li&gt;
-&lt;/ul&gt;
-
-&lt;p&gt;&lt;strong&gt;5. The Birth of Plenty: How the Prosperity of the Modern World Was Created by William J. Bernstein&lt;/strong&gt;&lt;/p&gt;
-
-&lt;p&gt;&lt;img src=&quot;/assets/img/birth.png&quot; alt=&quot;The Birth of Plenty: How the Prosperity of the Modern World Was Created&quot; style=&quot;width: 300px;&quot; /&gt;&lt;/p&gt;
-
-&lt;p&gt;This book explains how we go to where we are today where entrepreneurs are able to create, innovate and generate value for modern societies. The book provides a great socioeconomic thesis of the times we live in and the developments from history that allowed us to get to this point by identifying 4 critical pillars: Property/Intellectual Rights, Scientific Method and Rationale, Free Flowing Capital Markets and Transportation/Communication.&lt;/p&gt;
-
-&lt;p&gt;If a society lacks even one of these pillars or conditions, it will end up being less prosperous and inefficient with regards to economic growth.&lt;/p&gt;
-
-&lt;p&gt;Notes:&lt;/p&gt;
-&lt;ul&gt;
-  &lt;li&gt;Athens (and the communities surrounding it) evolved to become democracies due the society’s agrarian nature and roots. There needed to be a way in splitting up lots for farming and agriculture and as such democracy was formed to power such decisions by vote.&lt;/li&gt;
-  &lt;li&gt;Along with democracy, Athens also had a concept of property rights intertwined within their governance. However, they lacked the 3 other pillars and therefore the polity was not effective and efficient.&lt;/li&gt;
-  &lt;li&gt;Macedon and Sparta were anti-democratic and oligarchic in nature due to their environments situated in valleys or coasts, resulting in slavery and no property rights except for the people in power.&lt;/li&gt;
-  &lt;li&gt;The Dark Ages resulted in a completely collapse of all developments achieved by the ancients however was slowly rediscovered.&lt;/li&gt;
-  &lt;li&gt;Magna Carta was the pivotal event for English common law in diluting the monarchy’s powers and spreading it to the barons and clergy&lt;/li&gt;
-  &lt;li&gt;The freeing up of the resources and major religious movements such as the English Reformation lead to the Scientific Method championed by Francis Bacon and Isaac Newton.&lt;/li&gt;
-  &lt;li&gt;With the Scientific Method, society moved away from Aristotelian Natural Philosophy, empirical testing now allowed for rapid advancement in science&lt;/li&gt;
-  &lt;li&gt;Low interest rates allowed for capital to flow to inventors and to fund their experiments powered by the Scientific Method&lt;/li&gt;
-  &lt;li&gt;Before free flowing capital markets, property rights and the scientific method, people had no incentive to pursue innovation due to the feudal system that basically provided no reward or protection for inventors.&lt;/li&gt;
-  &lt;li&gt;Free capital flow of markets were achieved in the Netherlands and then imitated by Great Britain achieving the lowest interest rates in Europe. It isn’t a coincidence that both of these empires relied heavily on intercontinental maritime trade that reduced dependence on agriculture.&lt;/li&gt;
-  &lt;li&gt;High interest rates in other countries was due to the the seasonal aspects of harvests resulting in interest rates around or more than 30% (!) as loans were tied to crop outputs. Innovation cannot happen at these high level of interest rates.&lt;/li&gt;
-  &lt;li&gt;Investment banking and limited liability partnerships reduced liabilities for Dutch and British trade and was initiated by the need to mitigate and distribute risk among many investors versus only a couple, which could alleviate the disastrous effects for investors, in a time when vessels and ships would sink often.&lt;/li&gt;
-  &lt;li&gt;Transportation and communication effectiveness progressed rapidly after the Industrial revolution with the advent of the steam engine, telegraphs, cars. With an effective transportation and communication system, inventors can distribute their products effectively to customers.&lt;/li&gt;
-&lt;/ul&gt;
-
-&lt;hr /&gt;
-
-&lt;p&gt;&lt;strong&gt;Final notes: If you are looking for a good read, you can’t go wrong with any of the books on this list. The pursuit of knowledge is what makes us truly exceptional.&lt;/strong&gt;&lt;/p&gt;</content><author><name>Saoud Khalifah</name></author><summary type="html">Below I dive into books that I read/listened to this year that changed my perspectives and understandings in a variety of topics. Each entry will be accompanied by a brief summary of the book and notes.</summary></entry></feed>
+&lt;p&gt;This is exactly the place where innovation can occur since lack of trust and high entropy is a huge opportunity for new entrants bringing a new chapter truly to the Innovator’s Dilemma. When a new solution presents itself when there is lack of trust and high entropy, people will flock to that solution and &lt;strong&gt;the cycle of Lindy’s effect is at play, once again&lt;/strong&gt;.&lt;/p&gt;</content><author><name>Saoud Khalifah</name></author><summary type="html">The Lindy Effect is an interesting phenomenon in the sphere of the intangible that is technology. The longer an idea or technology survives through utility or other actions then it is highly probable that the remaining life expectancy is extended. This increased life expectancy may be due to economies of scale, resilience to change, competitiveness, usefulness and much more. As such, the concept describes the link between the age of some non-perishable items and its future life expectancy with the acknowledgement that it mathematically follows the Pareto 80/20 distribution.</summary></entry></feed>

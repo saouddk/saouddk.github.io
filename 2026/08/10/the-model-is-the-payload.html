@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+
+  <title>The Model Is the Payload - Saoud Khalifah&#39;s Blog</title>
+
+  
+  <link rel="stylesheet" href="/assets/styles/core.css?v=20260810150548">
+  <link rel="stylesheet" href="/assets/css/override.css?v=20260810150548">
+  <link rel="stylesheet" href="/assets/styles/fontello.css?v=20260810150548">
+  <link rel="stylesheet" href="/assets/styles/highlighting/monokai.css?v=20260810150548">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon-16x16.png">
+  <link rel="manifest" href="/assets/img/site.webmanifest">
+  <link rel="mask-icon" href="/assets/img/safari-pinned-tab.svg" color="#5bbad5">
+  <link rel="shortcut icon" href="/assets/img/favicon.ico">
+  <meta name="apple-mobile-web-app-title" content="Saoud Khalifah - An odyssey of thoughts and meditations">
+  <meta name="application-name" content="Saoud Khalifah - An odyssey of thoughts and meditations">
+  <meta name="msapplication-TileColor" content="#000000">
+  <meta name="msapplication-config" content="/assets/img/browserconfig.xml">
+  <meta name="theme-color" content="#0f1115">
+
+  <link rel="alternate" type="application/rss+xml" title="Saoud Khalifah&#39;s Blog" href="/feed.xml"><!-- Begin Jekyll SEO tag v2.6.1 -->
+<meta name="generator" content="Jekyll v3.9.0" />
+<meta property="og:title" content="The Model Is the Payload" />
+<meta name="author" content="Saoud Khalifah" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="A crafted .tflite model corrupts memory before a single token is generated." />
+<meta property="og:description" content="A crafted .tflite model corrupts memory before a single token is generated." />
+<link rel="canonical" href="https://saoudkhalifah.com/2026/08/10/the-model-is-the-payload" />
+<meta property="og:url" content="https://saoudkhalifah.com/2026/08/10/the-model-is-the-payload" />
+<meta property="og:site_name" content="Saoud Khalifah’s Blog" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-08-10T00:00:00-04:00" />
+<script type="application/ld+json">
+{"@type":"BlogPosting","mainEntityOfPage":{"@type":"WebPage","@id":"https://saoudkhalifah.com/2026/08/10/the-model-is-the-payload"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://saoudkhalifah.com/assets/img/post-2.jpg"},"name":"Saoud Khalifah"},"author":{"@type":"Person","name":"Saoud Khalifah"},"headline":"The Model Is the Payload","description":"A crafted .tflite model corrupts memory before a single token is generated.","dateModified":"2026-08-10T00:00:00-04:00","url":"https://saoudkhalifah.com/2026/08/10/the-model-is-the-payload","datePublished":"2026-08-10T00:00:00-04:00","@context":"https://schema.org"}</script>
+<!-- End Jekyll SEO tag -->
+
+  <meta property="og:image" content="https://saoudkhalifah.com/assets/img/tflite_banner.png">
+  <meta name="twitter:image" content="https://saoudkhalifah.com/assets/img/tflite_banner.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@SaoudKhalifah">
+
+  
+
+  <!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=UA-146489278-1"></script>
+<script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'UA-146489278-1');
+</script>
+
+</head>
+
+  <body>
+
+<main class="page-content" aria-label="Content">
+    <div class="wrapper" style="max-width: 1150px">
+        <header class="site-header">
+  <div class="header-container">
+    <div class="header-content">
+      <div class="site-branding">
+        <a href="/">
+          <img src="/assets/img/sklogo.png" alt="SK Logo" class="site-logo" />
+        </a>
+      </div>
+      
+      <h1 class="post-title baseline-fix" itemprop="name headline">The Model Is the Payload</h1>
+      
+    </div>
+    <div class="profile-image">
+      <a href="/about">
+        <img src="/assets/img/sk.jpeg" alt="Saoud Khalifah" />
+      </a>
+    </div>
+  </div>
+</header>
+
+<nav class="site-nav">
+  <div class="nav-container">
+    <button class="hamburger-menu">
+      <span class="line"></span>
+      <span class="line"></span>
+      <span class="line"></span>
+    </button>
+    
+    <ul class="nav-list">
+      <li class="nav-item"><a class="page-link" href="/">Home</a></li>
+      
+      
+      <li class="nav-item"><a class="page-link" href="/about">about</a></li>
+      
+      <li class="nav-item"><a class="page-link" href="/press">press</a></li>
+      
+      <li class="nav-item"><a class="page-link" href="/music">music</a></li>
+      
+      <li class="nav-item"><a class="page-link" href="/subscribe">subscribe</a></li>
+      
+      <li class="nav-item"><a class="page-link" href="https://github.com/saouddk">Code</a></li>
+    </ul>
+  </div>
+</nav>
+
+
+<article class="post" lang="en" itemscope itemtype="http://schema.org/BlogPosting" >
+
+
+<div class="post-cover" aria-label="Cover">
+    <div class="post-cover-wrapper">
+        <img src="/assets/img/tflite_banner.png" alt="" />
+    </div>
+    <div class="cover-meta">
+</div>
+</div>
+
+
+<div class="post-content" itemprop="articleBody">
+    <p><em>I found a memory-corruption bug in TensorFlow Lite that fires the moment a model loads - before it runs a single token. Here’s the bug, and why “the model is just data” is the most expensive assumption in AI right now.</em></p>
+
+<hr />
+
+<p>I still hunt zero-days at night. Not despite running a security company - because of it. You cannot defend what you have never taken apart, and the fastest way to learn where the AI stack actually breaks is to break it yourself.</p>
+
+<p>So on nights and weekends I point a fuzzer at the parts of the stack the industry has quietly decided to trust. One of them is the code that <em>loads</em> AI models. This is what it found.</p>
+
+<h2 id="the-target-was-the-model-loading-not-the-model-running">The target was the model loading, not the model running</h2>
+
+<p>Every on-device AI runtime does the same unglamorous thing before it ever produces a token: it takes a binary file off disk or off the network, parses it, validates it, and lays it out in memory. That parser is written in C++. It runs on bytes you did not write. And almost nobody fuzzes it.</p>
+
+<p>So I built a harness around TensorFlow Lite’s <code class="language-plaintext highlighter-rouge">AllocateTensors()</code> - the call that turns a parsed model into allocated, wired-up tensors - and fed it a corpus of malformed FlatBuffer models. It didn’t take long before one of them wrote outside its bounds.</p>
+
+<h2 id="the-bug-in-one-sentence">The bug, in one sentence</h2>
+
+<p>A crafted <code class="language-plaintext highlighter-rouge">.tflite</code> model makes TensorFlow Lite copy 22 attacker-controlled bytes into a buffer that is only 20 bytes long.</p>
+
+<p>It happens in the reshape operator’s preparation step. And it happens at <strong>load time</strong> - inside <code class="language-plaintext highlighter-rouge">AllocateTensors()</code>, before any image, audio, or prompt is ever fed in. No inference. No input. Opening the file is the entire attack.</p>
+
+<figure>
+<video src="/assets/video/tflite_model_payload.mp4" poster="/assets/img/tflite_video_poster.png" autoplay="" loop="" muted="" playsinline="" preload="metadata" aria-label="Animated diagram showing the heap overflow firing during AllocateTensors, before inference starts" style="width: 100%; max-width: 890px; border-radius: 6px;"></video>
+  <figcaption>The write lands during AllocateTensors(), before inference ever starts</figcaption>
+</figure>
+
+<h2 id="root-cause-two-allocations-that-disagree">Root cause: two allocations that disagree</h2>
+
+<p>When TFLite prepares a reshape, <code class="language-plaintext highlighter-rouge">ResizeOutput()</code> allocates the output tensor’s dimension array - a <code class="language-plaintext highlighter-rouge">TfLiteIntArray</code> - sized to the tensor’s <em>initial</em> rank. A <code class="language-plaintext highlighter-rouge">TfLiteIntArray</code> is a 4-byte length followed by one 32-bit integer per dimension. For an initial rank of 4, that’s <code class="language-plaintext highlighter-rouge">4 + (4 * 4) = 20</code> bytes.</p>
+
+<p>Then <code class="language-plaintext highlighter-rouge">Prepare()</code> copies the <em>new</em> shape’s dimensions into that same array. But the new shape is read straight from the model - and the model gets to lie. When it declares a higher rank than the buffer was allocated for, the <code class="language-plaintext highlighter-rouge">memcpy</code> runs off the end:</p>
+
+<div class="language-cpp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">// reshape.cc - output-&gt;dims was allocated for the initial rank (20 bytes).</span>
+<span class="c1">// new_shape, read from the model, declares a higher rank.</span>
+<span class="n">memcpy</span><span class="p">(</span><span class="n">output</span><span class="o">-&gt;</span><span class="n">dims</span><span class="o">-&gt;</span><span class="n">data</span><span class="p">,</span> <span class="n">new_shape_data</span><span class="p">,</span> <span class="n">new_shape_bytes</span><span class="p">);</span>
+<span class="c1">// new_shape_bytes is 22, so 22 bytes are written into a 20-byte allocation.</span>
+</code></pre></div></div>
+
+<p>The bytes that land out of bounds are the shape values themselves - fully attacker-controlled, straight from the FlatBuffer.</p>
+
+<p>Under AddressSanitizer, on a from-source build, it’s unambiguous:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>==ERROR: AddressSanitizer: heap-buffer-overflow
+WRITE of size 22 at 0x...f14 thread T0
+    #0 __asan_memcpy
+    #1 tflite::ops::builtin::reshape::Prepare()  reshape.cc:172
+    #2 tflite::Subgraph::PrepareOpsAndTensors()  subgraph.cc
+    #3 tflite::Subgraph::AllocateTensors()       subgraph.cc
+
+0x...f14 is located 0 bytes after 20-byte region [0x...f00, 0x...f14)
+SUMMARY: AddressSanitizer: heap-buffer-overflow in reshape::Prepare()
+</code></pre></div></div>
+
+<h2 id="the-detail-i-find-most-convincing-a-number-that-shows-up-twice">The detail I find most convincing: a number that shows up twice</h2>
+
+<p>On a stock Android build, the same model doesn’t silently corrupt anything. A size-consistency check in TFLite’s core catches the mismatch and aborts:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Internal error: Cannot create interpreter:
+required_bytes != bytes (4 != 22)
+Tensor 0 is invalidly specified in schema.
+</code></pre></div></div>
+
+<p>That <strong>22</strong> is the same 22 the sanitizer reports as the write size. The Android validator and the sanitizer are describing the same event from two directions: the file tries to write 22 bytes where 4 belong. One build turns that into a clean crash; the other lets the write land.</p>
+
+<h2 id="what-i-proved---and-what-i-didnt">What I proved - and what I didn’t</h2>
+
+<p>I want to be precise about impact, because precision is the difference between a finding and a headline.</p>
+
+<p><strong>What I demonstrated:</strong> on hardened production builds, the size check turns this into a crash - a denial of service reachable by doing nothing but loading a file. Under sanitizer, a from-source build performs a 22-byte attacker-controlled heap write into the neighboring allocation, which in TFLite’s layout tends to hold another tensor’s metadata.</p>
+
+<p><strong>What I did not demonstrate:</strong> remote code execution. A 22-byte controlled write next to tensor metadata is the kind of primitive real exploits are built from - but I have no control-flow hijack to show you, and I won’t imply one. Call it what it is: a <strong>high-severity, load-time memory-safety bug</strong>. If it escalates, that’s a separate piece of work.</p>
+
+<p>I reported it to Google through their OSS vulnerability program, and they cleared me to disclose it publicly.</p>
+
+<h2 id="why-this-matters-more-than-one-bug">Why this matters more than one bug</h2>
+
+<p>We have spent two years building a security industry around what AI <em>says</em>. Prompt injection. Jailbreaks. Output filters. Guardrails. Every one of those defenses has one thing in common: it runs <em>after</em> the model is already loaded into memory. They are all downstream of the moment this bug fires.</p>
+
+<p>A model file is not a document. It is dense binary input to tens of thousands of lines of memory-unsafe C and C++ that execute before the model does anything at all. That is the exact shape of every image, font, and PDF vulnerability of the last twenty years - except this “file” is downloaded millions of times a day off public model hubs, and fetched automatically by apps over the network.</p>
+
+<p>I reported my first memory-corruption bugs as a teenager, in Microsoft PowerPoint and Adobe Reader - software everyone treated as a harmless viewer until a “document” turned out to be a program in disguise. Same class of bug. New file type.</p>
+
+<h2 id="and-it-isnt-new">And it isn’t new</h2>
+
+<p>This isn’t the first time TFLite’s model loader has done this. There’s a long lineage of CVEs for exactly this pattern - a crafted <code class="language-plaintext highlighter-rouge">.tflite</code> triggering a heap overflow in one kernel or another - and maintainers are still patching it, operator by operator. In early 2026, a batch of fixes landed for integer-overflow bugs across roughly a dozen kernels. Reshape wasn’t in that batch, and this isn’t an integer overflow - it’s a rank mismatch - but it’s the same underlying story: <strong>the loader trusts a number the model was allowed to choose.</strong></p>
+
+<h2 id="the-bigger-picture">The bigger picture</h2>
+
+<p>It doesn’t stop at models, either. The entire AI stack runs on downloaded artifacts, and almost all of them are binary blobs parsed by memory-unsafe code before anything verifies them: weights, embeddings, vector indexes, tokenizers, LoRA adapters, checkpoints. Millions of downloads a day. Rarely signed. Almost never inspected.</p>
+
+<p>Some of those formats are worse than this bug by design. Pickle-based weights execute arbitrary code as a <em>feature</em> - researchers have already found live malware on public hubs using exactly that. But the formats we call <em>safe</em>, like TFLite’s FlatBuffer, still get handed to a C++ parser first. That’s where this bug lives, and it’s why “it’s just data” is the assumption an attacker is counting on.</p>
+
+<p>The AI supply chain today looks like npm did around 2015: enormous reach, near-zero verification, everyone assuming someone else is checking.</p>
+
+<h2 id="if-you-ship-on-device-ml">If you ship on-device ML</h2>
+
+<p>A few things are worth doing today:</p>
+
+<ol>
+  <li><strong>Treat an untrusted <code class="language-plaintext highlighter-rouge">.tflite</code> like untrusted native code</strong> - because that’s what it effectively becomes the moment you load it.</li>
+  <li><strong>Isolate model loading.</strong> Parse and allocate in a sandbox or a separate process, not in your main address space.</li>
+  <li><strong>Pin and verify sources.</strong> Sign your artifacts, check signatures before load, and don’t auto-fetch weights from anywhere you wouldn’t run a binary from.</li>
+  <li><strong>Fuzz your own loaders.</strong> <code class="language-plaintext highlighter-rouge">AllocateTensors()</code> and its equivalents are attack surface. Point a harness at them before someone else does.</li>
+</ol>
+
+<h2 id="we-secured-the-conversation-and-forgot-the-file">We secured the conversation, and forgot the file</h2>
+
+<p>Every defense the AI industry shipped in the last two years assumes the model is already running. Prompt injection filters, jailbreak detection, output guardrails: this bug fires before any of them have anything to read.</p>
+
+<p>We verify what a model says, and we take the file it came from on faith. That file is the part that executes first, against a C++ parser, and the part almost nobody signs. We built Ciphero to verify AI - what agents do, what models return. The artifact they came from belongs inside that same perimeter.</p>
+
+<p>If you ship models you did not build, on devices you do not control, <a href="https://ciphero.ai">get in touch</a>. I would rather hear about your loader before someone else points a fuzzer at it.</p>
+
+<hr />
+
+<p><em>Reported to the TensorFlow / LiteRT maintainers via Google’s OSS vulnerability program and cleared for public disclosure. Technical details, proof-of-concept, and suggested fix: <a href="https://github.com/tensorflow/tensorflow/issues/124982">tensorflow/tensorflow#124982</a>.</em></p>
+
+</div>
+
+<!-- Add subscription form -->
+<!-- Email Subscription Form -->
+
+<div class="subscription-container">
+  <h3>Subscribe to my blog</h3>
+  <p>Get new posts delivered directly to your inbox.</p>
+  
+  
+  <!-- Standard form for other providers -->
+  <form action="https://saoudkhalifah.substack.com/api/v1/free?nojs=true" method="post" target="_blank">
+    
+    <input type="hidden" name="first_url" value="https://saoudkhalifah.com">
+    <input type="hidden" name="current_url" value="https://saoudkhalifah.com">
+    <input type="hidden" name="source" value="embed">
+    
+    <div class="form-group">
+      <input type="email" name="email" placeholder="Your email address" required>
+      <button type="submit">Subscribe</button>
+    </div>
+    <p class="form-footer">No spam. Unsubscribe anytime.</p>
+  </form>
+  
+</div>
+ 
+
+<footer class="post-footer">
+    <div class="post-meta">
+         <time datetime="2026-08-10T00:00:00-04:00" itemprop="datePublished">Aug 10, 2026</time> 
+         by <span itemprop="author" itemscope itemtype="http://schema.org/Person"><span itemprop="name">Saoud Khalifah</span></span> 
+    </div>
+
+    
+</footer>
+
+
+<nav class="post-nav" aria-label="More posts">
+  
+  
+  <a class="post-nav-link" href="/2026/08/04/introducing-orpheus">
+    <span class="post-nav-label">Older post</span>
+    <span class="post-nav-title">Introducing Orpheus: Security for AI Coding Agents</span>
+  </a>
+  
+</nav>
+
+
+
+
+</article>
+
+<!-- Add floating subscription box -->
+
+<div id="floating-subscribe" class="floating-subscribe">
+  <div class="floating-subscribe-content">
+    <button class="close-button" onclick="closeSubscribeBox()">&times;</button>
+    <h4>Enjoy this post?</h4>
+    <p>Subscribe to get new content in your inbox.</p>
+    
+    
+    <!-- Standard form for other providers -->
+    <form action="https://saoudkhalifah.substack.com/api/v1/free?nojs=true" method="post" target="_blank">
+      
+      <input type="hidden" name="first_url" value="https://saoudkhalifah.com">
+      <input type="hidden" name="current_url" value="https://saoudkhalifah.com">
+      <input type="hidden" name="source" value="embed">
+      
+      <div class="form-group">
+        <input type="email" name="email" placeholder="Your email address" required>
+        <button type="submit">Subscribe</button>
+      </div>
+    </form>
+    
+  </div>
+</div>
+
+<script>
+  // Check if the subscribe box has been closed before
+  function isSubscribeBoxClosed() {
+    return document.cookie.indexOf('subscribeBoxClosed=true') !== -1;
+  }
+
+  // Show the floating subscribe box after scrolling 60% of the page
+  window.addEventListener('scroll', function() {
+    // Only proceed if the user hasn't closed the box before
+    if (!isSubscribeBoxClosed()) {
+      var scrollPosition = window.scrollY;
+      var pageHeight = document.body.scrollHeight;
+      var windowHeight = window.innerHeight;
+      var scrollPercentage = (scrollPosition / (pageHeight - windowHeight)) * 100;
+      
+      if (scrollPercentage > 60) {
+        document.getElementById('floating-subscribe').classList.add('visible');
+      }
+    }
+  });
+  
+  // Function to close the subscribe box
+  function closeSubscribeBox() {
+    document.getElementById('floating-subscribe').classList.remove('visible');
+    // Set a cookie to remember that the user closed the box
+    document.cookie = "subscribeBoxClosed=true; max-age=604800"; // 7 days
+  }
+  
+  // Check if the user has previously closed the box
+  window.addEventListener('load', function() {
+    if (isSubscribeBoxClosed()) {
+      document.getElementById('floating-subscribe').style.display = 'none';
+    }
+  });
+</script>
+ 
+
+    </div>
+    <script type="text/javascript">
+    (function () {
+        var resize = function () {
+            this.width = 0.5 * (this.naturalWidth || this.width);
+        }
+        Array.prototype.forEach.call(document.querySelectorAll(".half-size, .retina2x"), function(el) {
+            if (el.naturalWidth) {
+                resize.call(el);
+            } else {
+                el.onload = resize;
+            }
+        });
+    })();
+</script>
+
+</main>
+
+<footer class="site-footer">
+    <div class="wrapper">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <img src="/assets/img/sklogo.png" alt="SK Logo" class="footer-logo-img" />
+            </div>
+            
+            
+            <div class="footer-subscribe">
+                <h4>Stay Updated</h4>
+                <p>Subscribe to get the latest posts and updates.</p>
+                <form action="https://saoudkhalifah.substack.com/api/v1/free?nojs=true" method="post" target="_blank">
+                    
+                    <input type="hidden" name="first_url" value="https://saoudkhalifah.com">
+                    <input type="hidden" name="current_url" value="https://saoudkhalifah.com">
+                    <input type="hidden" name="source" value="footer">
+                    
+                    <div class="form-group">
+                        <input type="email" name="email" placeholder="Your email address" required>
+                        <button type="submit">Subscribe</button>
+                    </div>
+                </form>
+            </div>
+            
+            
+            <div class="social-links">
+                <a class="social-link" href="https://www.linkedin.com/in/saoud-khalifah/" aria-label="LinkedIn">
+                    <i class="icon-linkedin"></i>
+                </a>
+                <a class="social-link" href="https://www.twitter.com/SaoudKhalifah" aria-label="Twitter">
+                    <i class="icon-twitter"></i>
+                </a>
+                <a class="social-link social-rss" href="/feed.xml" target="_blank" aria-label="RSS Feed">
+                    <i class="icon-rss"></i>
+                </a>
+            </div>
+            
+            <div class="credits">
+                2026 © Saoud Khalifah
+            </div>
+        </div>
+    </div>
+</footer>
+
+
+<script>
+    (function(elements) {
+        var elements = Array.prototype.slice.call(document.getElementsByClassName('baseline-fix'));
+        for (var i = 0; i != elements.length; i++) {
+            var el = elements[i];
+            el.innerHTML = el.innerHTML.replace(/[\u2000-\u206e⸀-\u2e7e⺀-\u2efe⼀-\u2fde⿰-\u2ffe\u3000-〾\u3040-ゞ゠-ヾ\u3100-\u312e\u3130-ㆎ㆐-㆞ㆠ-\u31be㇀-\u31eeㇰ-ㇾ㈀-㋾㌀-㏾㐀-\u4dbe一-\u9ffe\ua960-\ua97e가-\ud7ae\ud7b0-\ud7fe豈-\ufafe︰-﹎\uff00-￮]|[\ud840-\ud868\ud86a-\ud86c][\udc00-\udfff]|\ud82c[\udc00-\udcfe]|\ud869[\udc00-\udede\udf00-\udfff]|\ud86d[\udc00-\udf3e\udf40-\udfff]|\ud86e[\udc00-\udc1e]|\ud87e[\udc00-\ude1e]/g, function (ch) {
+                return '<span class="baseline-fix-block">' + ch + '<' + '/span>';
+            });
+            el.classList.remove('baseline-fix');
+        }
+    })(Array.prototype.slice.call(document.getElementsByClassName('baseline-fix')));
+</script>
+
+
+<script src="/assets/js/main.js"></script>
+
+</body>
+
+</html>
