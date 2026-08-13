@@ -9,10 +9,10 @@
   <title>Favorite Books of 2021 - Saoud Khalifah&#39;s Blog</title>
 
   
-  <link rel="stylesheet" href="/assets/styles/core.css?v=20260810150548">
-  <link rel="stylesheet" href="/assets/css/override.css?v=20260810150548">
-  <link rel="stylesheet" href="/assets/styles/fontello.css?v=20260810150548">
-  <link rel="stylesheet" href="/assets/styles/highlighting/monokai.css?v=20260810150548">
+  <link rel="stylesheet" href="/assets/styles/core.css?v=20260813080816">
+  <link rel="stylesheet" href="/assets/css/override.css?v=20260813080816">
+  <link rel="stylesheet" href="/assets/styles/fontello.css?v=20260813080816">
+  <link rel="stylesheet" href="/assets/styles/highlighting/monokai.css?v=20260813080816">
 
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32x32.png">
@@ -85,15 +85,15 @@
   </div>
 </header>
 
-<nav class="site-nav">
+<nav class="site-nav" aria-label="Main">
   <div class="nav-container">
-    <button class="hamburger-menu">
+    <button class="hamburger-menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-menu">
       <span class="line"></span>
       <span class="line"></span>
       <span class="line"></span>
     </button>
-    
-    <ul class="nav-list">
+
+    <ul class="nav-list" id="site-menu">
       <li class="nav-item"><a class="page-link" href="/">Home</a></li>
       
       
@@ -277,6 +277,14 @@
          by <span itemprop="author" itemscope itemtype="http://schema.org/Person"><span itemprop="name">Saoud Khalifah</span></span> 
     </div>
 
+    
+    <ul class="post-tags" aria-label="TagList">
+        
+        <li><a class="tag-link" href="/tags#books">books</a></li>
+        
+        <li><a class="tag-link" href="/tags#philosophy">philosophy</a></li>
+        
+    </ul>
     
 </footer>
 

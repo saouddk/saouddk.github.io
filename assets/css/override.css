@@ -158,6 +158,21 @@ body {
   color: var(--text-dim);
 }
 
+.post-list-item .post-item-tag {
+  border-color: var(--border);
+  color: var(--text-dim);
+}
+
+.post-list-item .post-item-tag:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.post-badge {
+  background: var(--accent);
+  color: #0b1017;
+}
+
 /* ==========================================================================
    Article body
    ========================================================================== */
@@ -204,7 +219,13 @@ figcaption,
   padding-top: 1rem;
 }
 
+.post-footer .post-tags .tag-link {
+  border-color: var(--border);
+  color: var(--text-dim);
+}
+
 .post-footer .post-tags .tag-link:hover {
+  border-color: var(--accent);
   color: var(--accent);
 }
 
@@ -213,6 +234,69 @@ figcaption,
 .post-content img {
   background: #ffffff;
   border-radius: 4px;
+}
+
+/* ==========================================================================
+   404
+   ========================================================================== */
+
+.not-found .not-found-list li {
+  border-bottom-color: var(--border);
+}
+
+.not-found .not-found-list a {
+  color: var(--text);
+}
+
+.not-found .not-found-list a:hover {
+  color: var(--accent);
+}
+
+.not-found .not-found-date {
+  color: var(--text-dim);
+}
+
+.not-found .not-found-desc {
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Topic index
+   ========================================================================== */
+
+.tag-index .tag-cloud-link {
+  border-color: var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+}
+
+.tag-index .tag-cloud-link:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.tag-index .tag-group h2 {
+  color: var(--text);
+}
+
+.tag-index .tag-post-list li {
+  border-bottom-color: var(--border);
+}
+
+.tag-index .tag-post-list a {
+  color: var(--text);
+}
+
+.tag-index .tag-post-list a:hover {
+  color: var(--accent);
+}
+
+.tag-index .tag-post-date {
+  color: var(--text-dim);
+}
+
+.tag-index .tag-post-desc {
+  color: var(--text-muted);
 }
 
 /* ==========================================================================
