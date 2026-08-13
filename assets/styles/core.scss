@@ -131,29 +131,6 @@ body {
     position: relative;
   }
 
-  // 44x44 touch target. The bars stay visually small; the padding does the work.
-  .hamburger-menu {
-    display: none;
-    flex-direction: column;
-    justify-content: space-between;
-    width: 44px;
-    height: 44px;
-    padding: 13px 9px;
-    background: transparent;
-    border: none;
-    cursor: pointer;
-    position: absolute;
-    right: 1.5rem;
-    z-index: 1001;
-
-    .line {
-      width: 100%;
-      height: 2px;
-      background-color: #2c3e50;
-      transition: all 0.3s ease;
-    }
-  }
-
   .nav-list {
     display: flex;
     flex-wrap: wrap;
@@ -195,6 +172,28 @@ body {
         width: 80%;
       }
     }
+  }
+}
+
+// Lives in the header markup so that on mobile it can share a row with the logo.
+// Hidden on desktop, where the nav bar shows every link. 44x44 touch target, with
+// padding rather than size doing the work so the bars stay visually small.
+.hamburger-menu {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 44px;
+  height: 44px;
+  padding: 13px 9px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+
+  .line {
+    width: 100%;
+    height: 2px;
+    background-color: #2c3e50;
+    transition: all 0.3s ease;
   }
 }
 
@@ -435,68 +434,59 @@ body {
   }
 }
 
-// Enhanced mobile responsiveness for header and nav
+// Mobile header: logo on the left, hamburger on the right, nothing else on that
+// row. The avatar is dropped and the heading sits underneath, left aligned.
 @media (max-width: 680px) {
   .site-header {
-    padding: 1.5rem 0;
-    text-align: center;
+    padding: 0.75rem 0;
+    text-align: left;
 
     .header-container {
-      flex-direction: column;
       padding: 0 1rem;
+      align-items: flex-start;
     }
 
     .header-content {
-      width: 100%;
-      text-align: center;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .site-branding .site-logo {
+      height: 30px;
     }
 
     .profile-image {
-      margin: 1rem 0 0 0;
+      display: none;
     }
 
-    .site-title {
-      font-size: 2.2rem;
-
-      &:after {
-        left: 50%;
-        transform: translateX(-50%);
-      }
+    .post-title {
+      margin: 0.85rem 0 0;
+      font-size: 1.5rem;
+      line-height: 1.25;
     }
 
     .site-description {
-      font-size: 1rem;
-      margin-left: auto;
-      margin-right: auto;
+      margin: 0.75rem 0 0;
+      font-size: 0.95rem;
+    }
+  }
+
+  .hamburger-menu {
+    display: flex;
+    flex-shrink: 0;
+    margin: -0.35rem -0.6rem 0 0.5rem;
+
+    &.active .line {
+      &:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+      &:nth-child(2) { opacity: 0; }
+      &:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
     }
   }
 
   .site-nav {
     height: auto !important;
-
-    .hamburger-menu {
-      display: flex;
-      position: relative;
-      right: auto;
-      z-index: 1002;
-      margin: 0.5rem 0.5rem 0.5rem auto;
-
-      &.active {
-        .line {
-          &:nth-child(1) {
-            transform: translateY(8px) rotate(45deg);
-          }
-
-          &:nth-child(2) {
-            opacity: 0;
-          }
-
-          &:nth-child(3) {
-            transform: translateY(-8px) rotate(-45deg);
-          }
-        }
-      }
-    }
+    min-height: 0 !important;
+    box-shadow: none;
 
     .nav-container {
       padding: 0;
@@ -505,7 +495,7 @@ body {
 
     .nav-list {
       flex-direction: column;
-      align-items: center;
+      align-items: stretch;
       gap: 0;
       padding: 0;
       max-height: 0;

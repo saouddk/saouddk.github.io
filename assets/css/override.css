@@ -109,7 +109,7 @@ body {
   color: var(--accent);
 }
 
-.site-nav .hamburger-menu .line {
+.hamburger-menu .line {
   background-color: var(--text);
 }
 
