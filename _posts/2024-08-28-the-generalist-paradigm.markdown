@@ -7,6 +7,7 @@ cover_url: ace.jpeg
 published: true
 permalink: /:year/:month/:day/the-generalist-paradigm
 author: Saoud Khalifah # Add name author (optional)
+tags: [ai]
 ---
 AI agents and large language models (LLMs) are increasingly being used to enhance productivity and time efficiencies. Whether you’re a software developer, accountant, lawyer, author, or from countless other professions, there are benefits from using them for work. In a [2024 survey](https://amperly.com/llm-survey-generative-ai-adoption-statistics/), about a third of participants use LLMs everyday with close to half using them more than once a week.
 

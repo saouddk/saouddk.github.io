@@ -7,6 +7,7 @@ cover_url: w.png
 published: true
 permalink: /:year/:month/:day/the-information-asymmetry-platforms
 author: Saoud Khalifah # Add name author (optional)
+tags: [fake-reviews, philosophy]
 ---
 
 One of my favorite pastimes is etymology, the study of the origin of words, that usually leads me to a Latin and historical rabbit-hole that I enjoy. *Caveat emptor* is a phrase you've probably heard or read before. Latin for **"Let the buyer beware/be wary"**, an Ancient Roman concept and maxim that is part of modern law and economic contract principles.

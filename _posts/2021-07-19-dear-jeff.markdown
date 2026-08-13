@@ -7,6 +7,7 @@ cover_url:
 published: true
 permalink: /:year/:month/:day/dear-jeff
 author: Saoud Khalifah # Add name author (optional)
+tags: [fakespot, fake-reviews]
 ---
 
 As you embark on your trip into space, you leave behind a company that claims to be the most customer-obsessed company on Earth.

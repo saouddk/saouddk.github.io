@@ -7,6 +7,7 @@ cover_url: north_star.jpg
 published: true
 permalink: /:year/:month/:day/the-truth-behind-the-stars
 author: Saoud Khalifah # Add name author (optional)
+tags: [fake-reviews]
 ---
 
 There is one indisputable and ubiquitous feature of eCommerce platforms that powers a huge chunk of sales and conversions. That is the **ratings (or reviews) system**.

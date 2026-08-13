@@ -7,6 +7,7 @@ cover_url: trustai_pros_cons.jpeg
 published: true
 permalink: /:year/:month/:day/fakespot-solves-nlps-most-complex-problem
 author: Saoud Khalifah # Add name author (optional)
+tags: [fakespot, ai]
 ---
 Natural Language Processing is one of the most exciting fields in computing; making the machine understand text just like a human brain would. 
 

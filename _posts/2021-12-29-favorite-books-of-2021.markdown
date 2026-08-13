@@ -7,6 +7,7 @@ cover_url: birth.png
 published: true
 permalink: /:year/:month/:day/favorite-books-of-2021
 author: Saoud Khalifah # Add name author (optional)
+tags: [books, philosophy]
 ---
 Below I dive into books that I read/listened to this year that changed my perspectives and understandings in a variety of topics. Each entry will be accompanied by a brief summary of the book and notes.
 

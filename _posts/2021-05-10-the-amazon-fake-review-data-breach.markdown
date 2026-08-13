@@ -7,6 +7,7 @@ cover_url: dt1.png
 published: true
 permalink: /:year/:month/:day/amazon-fake-review-data-breach
 author: Saoud Khalifah # Add name author (optional)
+tags: [fake-reviews]
 ---
 
 The recent [data leak report](https://www.safetydetectives.com/blog/amazon-reviews-leak-report/) exposing millions of records incriminating professional reviewers and sellers engaging in fake review fraud did not surprise us at all at Fakespot. 

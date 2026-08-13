@@ -7,6 +7,7 @@ cover_url: orpheus_cover_post.png
 published: true
 permalink: /:year/:month/:day/introducing-orpheus
 author: Saoud Khalifah # Add name author (optional)
+tags: [ai, security]
 ---
 AI agents don't just write code anymore. They run commands, install packages, and touch production, thousands of times a day.
 

@@ -3,7 +3,9 @@ layout: page
 lang: en
 navlevel: header
 navtitle: press
+title: Press
 permalink: /press
+description: Interviews and appearances on Good Morning America, CNBC, BBC One and the Financial Times.
 ---
 
 <u>Good Morning America (ABC) - Fake vaccine cards</u>

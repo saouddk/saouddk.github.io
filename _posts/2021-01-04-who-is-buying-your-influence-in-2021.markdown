@@ -7,6 +7,7 @@ cover_url: hp2.png
 published: true
 permalink: /:year/:month/:day/who-is-buying-your-influence-in-2021
 author: Saoud Khalifah # Add name author (optional)
+tags: [fake-reviews]
 ---
 
 **What can money buy?**

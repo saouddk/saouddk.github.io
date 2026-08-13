@@ -6,6 +6,13 @@ layout: default
 
 {% include header.html %}
 
+{% comment %}
+Covers are full-size and some are multi-megabyte animated GIFs, so the list uses
+static thumbnails from assets/img/thumbs, produced by generate-thumbnails.sh. Any
+cover without a generated thumbnail falls back to the full image.
+{% endcomment %}
+{% assign static_paths = site.static_files | map: "path" | join: "," %}
+
 <ul class="post-list">
   {% for rule in page.filter %}
   {% assign posts = site.posts %}
@@ -29,14 +36,19 @@ layout: default
   {% assign posts = site.posts %}
   {% endif %}
   {% for post in posts %}
-  <li class="post-list-item" data-tags="{{ post.tags | join: " " }}">
+  <li class="post-list-item{% if forloop.first %} post-list-item--featured{% endif %}" data-tags="{{ post.tags | join: " " }}">
     <div class="post-item-content">
       {% if post.cover_url %}
+      {% assign thumb_path = post.cover_url | split: "." | first | prepend: "/assets/img/thumbs/" | append: ".jpg" %}
+      {% unless static_paths contains thumb_path %}
+      {% assign thumb_path = post.cover_url | prepend: "/assets/img/" %}
+      {% endunless %}
       <div class="post-thumbnail">
-        <img src="/assets/img/{{ post.cover_url }}" alt="{{ post.title | escape }}" class="post-thumbnail-img" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}" decoding="async">
+        <img src="{{ thumb_path }}" alt="{{ post.title | escape }}" class="post-thumbnail-img" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}" decoding="async">
       </div>
       {% endif %}
       <div class="post-item-text">
+        {% if forloop.first %}<span class="post-badge">Latest</span>{% endif %}
         <a class="post-item-link" href="{{ post.url | relative_url }}" data-date="{{ post.date | date: "%m-%d"  }}">
           {{ post.title | escape }}
         </a>
@@ -56,6 +68,13 @@ layout: default
           {{ words | plus: 250 | divided_by: 250 | append: " minute read"  }}
           {% endunless %}
         </div>
+        {% if post.tags.size > 0 %}
+        <div class="post-item-tags">
+          {% for tag in post.tags %}
+          <a class="post-item-tag" href="{{ tag | slugify | prepend: "/tags#" | relative_url }}">{{ tag | escape }}</a>
+          {% endfor %}
+        </div>
+        {% endif %}
       </div>
     </div>
   </li>

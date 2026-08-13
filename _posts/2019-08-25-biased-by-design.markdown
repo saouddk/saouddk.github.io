@@ -7,6 +7,7 @@ cover_url: post-2.jpg
 published: true
 permalink: /:year/:month/:day/biased-by-design
 author: Saoud Khalifah # Add name author (optional)
+tags: [ai, philosophy]
 ---
 
 *Artificial intelligence has resulted in a revolution of thought. Its immense innovation brings about self-reflection on our own imperfections as humans and the inversion, the transcendent perfection that a computer can bring from the uncharted territories of simulating the human brain.*

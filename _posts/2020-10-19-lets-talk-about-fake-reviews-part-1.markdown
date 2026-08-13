@@ -7,6 +7,7 @@ cover_url: fakespot_avg_graph.png
 published: true
 permalink: /:year/:month/:day/lets-talk-about-fake-reviews-part-1
 author: Saoud Khalifah # Add name author (optional)
+tags: [fake-reviews]
 ---
 
 Fake reviews garner much attention and controversy worldwide. It is *the* primary reason Fakespot was created. Fakespot was launched after I was scammed on Amazon with a product that had hundreds of fake reviews.

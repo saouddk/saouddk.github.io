@@ -7,6 +7,7 @@ cover_url: guard_ebay_counterfeit.gif
 published: true
 permalink: /:year/:month/:day/fakespot-now-supports-ebay-detect-fake-ebay-sellers
 author: Saoud Khalifah # Add name author (optional)
+tags: [fakespot]
 ---
 
 I am excited to announce that our Fakespot Chrome extension is now able to detect fraudulent, bot, fake and counterfeit sellers on all the English based eBay websites. 

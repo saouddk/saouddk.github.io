@@ -72,7 +72,8 @@
 }
 
 @mixin font-monospace($font-family-fallback: monospace) {
-  font-family: Courier, Monaco, $font-family-fallback;
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+               "Liberation Mono", $font-family-fallback;
 }
 
 @function font-size($factor: 1.0) {

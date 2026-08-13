@@ -7,6 +7,7 @@ cover_url: openclaw_cover_post.jpg
 published: true
 permalink: /:year/:month/:day/the-new-botnet-powered-by-your-personal-ai-assistants
 author: Saoud Khalifah # Add name author (optional)
+tags: [ai, security]
 ---
 The recent excitement around the release of [OpenClaw](https://openclaw.ai) (formerly Clawdbot, then Moltbot) has resulted in a surge of Mac Mini purchases to host personal AI assistants that interface with powerful models like Claude by Anthropic. These tools introduce powerful local integrations at the personal computer level integrating and interfacing with local machine actions to do things like sending payments, using Signal/Whatsapp, and many other what we'd consider the "future is here" actions.
 

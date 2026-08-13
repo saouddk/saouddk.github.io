@@ -7,6 +7,7 @@ cover_url: matrix.jpg
 published: true
 permalink: /:year/:month/:day/web3-is-not-blockchain
 author: Saoud Khalifah # Add name author (optional)
+tags: [ai]
 ---
 Marketing + hype forge significant powers in influencing trends and narratives. No one really knows the future and yet bets can be made on hypotheticals powered by billions of dollars in advertising. Sometimes those trends can become reality but if the technology and users are not ready, it will fail.
 

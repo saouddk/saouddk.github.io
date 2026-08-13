@@ -3,7 +3,10 @@ layout: page
 lang: en
 navlevel: header
 navtitle: about
+title: About
 permalink: /about
+description: Engineer and founder. Co-Founder and CEO at Ciphero, previously founder of Fakespot, acquired by Mozilla.
+cover_url: sk.jpeg
 ---
 
 Welcome to my blog, where I share my thoughts as a tech entrepreneur and software creator.

@@ -7,6 +7,7 @@ cover_url: fakespot_highlights.gif
 published: true
 permalink: /:year/:month/:day/fakespot-highlights-ai-powered-summaries
 author: Saoud Khalifah # Add name author (optional)
+tags: [fakespot, ai]
 ---
 
 Super excited to announce that we've just released, **Fakespot Highlights**, a powerful AI generated addition to our analysis reports on Fakespot.com that consists of direct summaries of reviews that you *have* to know about before purchasing a product.

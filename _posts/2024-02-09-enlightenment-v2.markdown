@@ -7,6 +7,7 @@ cover_url: dm.jpg
 published: true
 permalink: /:year/:month/:day/enlightenment-v2-the-thesis-for-and-against-ai
 author: Saoud Khalifah # Add name author (optional)
+tags: [ai, philosophy]
 ---
 *Electricity (generation/distribution)*, *telephone*, *vacuum tubes*, *integrated circuits*, *personal computer*, *software*, *internet*, *smartphones* and *artificial intelligence*.
 

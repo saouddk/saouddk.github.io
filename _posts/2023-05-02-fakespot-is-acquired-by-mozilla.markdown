@@ -7,6 +7,7 @@ cover_url: firefox.png
 published: true
 permalink: /:year/:month/:day/fakespot-is-acquired-by-mozilla
 author: Saoud Khalifah # Add name author (optional)
+tags: [fakespot]
 ---
 I have exciting news to share, Fakespot has been acquired by Mozilla!
 

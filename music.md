@@ -3,7 +3,9 @@ layout: page
 lang: en
 navlevel: header
 navtitle: music
+title: Music
 permalink: /music
+description: Electronic music released as Mazani on Monstercat Silk, plus acoustic guitar and vocal work.
 ---
 
 I have been writing and composing music since 2004. I will be adding on this page various releases of my music ranging from electronic music, soundtrack to acoustic guitar and vocals.

@@ -3,10 +3,10 @@ layout: page
 lang: en
 navlevel: header
 navtitle: subscribe
+title: Subscribe
 permalink: /subscribe
+description: New posts on software, AI, security and philosophy, delivered to your inbox.
 ---
-
-# Stay Updated
 
 Subscribe to receive new posts and updates directly in your inbox. I write about software engineering, AI, leadership, and my experiences in the tech industry.
 

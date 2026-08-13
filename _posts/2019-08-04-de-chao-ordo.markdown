@@ -6,6 +6,7 @@ description: What Vitruvius and the Pantheon taught me about building software t
 cover_url: post-1.jpg
 permalink: /:year/:month/:day//de-chao-ordo
 author: Saoud Khalifah # Add name author (optional)
+tags: [philosophy, engineering]
 ---
 
 *We’ve been bestowed with a consciousness to interpret reality, we’ve been bestowed with the order of things that surrounds us at every moment. However, the origins of the universe were and still are engorged in mists of chaos. Out of that chaos, order came to be, at least on our planet. How is that possible? Was it by chance? Was it the divine element that stirred the pot and nudged it the “right” way?*

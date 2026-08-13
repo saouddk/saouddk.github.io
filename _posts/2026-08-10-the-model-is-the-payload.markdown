@@ -7,6 +7,7 @@ cover_url: tflite_banner.png
 published: true
 permalink: /:year/:month/:day/the-model-is-the-payload
 author: Saoud Khalifah # Add name author (optional)
+tags: [ai, security, engineering]
 ---
 *I found a memory-corruption bug in TensorFlow Lite that fires the moment a model loads - before it runs a single token. Here's the bug, and why "the model is just data" is the most expensive assumption in AI right now.*
 

@@ -7,6 +7,7 @@ cover_url:
 published: true
 permalink: /:year/:month/:day/one-week-update-after-app-takedown
 author: Saoud Khalifah # Add name author (optional)
+tags: [fakespot]
 ---
 
 It's been a week since the Fakespot iOS app was taken down. 

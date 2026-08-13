@@ -7,6 +7,7 @@ cover_url: sk_socrates.png
 published: true
 permalink: /:year/:month/:day/dialectic-philosophy-and-ai
 author: Saoud Khalifah # Add name author (optional)
+tags: [ai, philosophy]
 ---
 In my recent re-reading of Plato's *The Republic*, the metaphor of a bridge spanning the visible world of sense perceptions, as governed by space and time, and the invisible world of perfect forms felt particularly resonant. It offers a clear analogy to how we might improve AI systems in the pursuit of what could be called "true" intelligence.
 

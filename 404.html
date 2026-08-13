@@ -1,24 +1,32 @@
 ---
 layout: default
+permalink: /404.html
+title: Page not found
+description: That page could not be found.
+sitemap: false
 ---
 
-<style type="text/css" media="screen">
-  .container {
-    margin: 10px auto;
-    max-width: 600px;
-    text-align: center;
-  }
-  h1 {
-    margin: 30px 0;
-    font-size: 4em;
-    line-height: 1;
-    letter-spacing: -1px;
-  }
-</style>
+{% include header.html %}
+{% include site-nav.html %}
 
-<div class="container">
-  <h1>404</h1>
+<article class="page not-found">
+  <p class="not-found-code">404</p>
+  <p class="not-found-lead">That page could not be found.</p>
+  <p>It may have moved, or the link may be wrong. Here is what is worth reading instead.</p>
 
-  <p><strong>Page not found :(</strong></p>
-  <p>The requested page could not be found.</p>
-</div>
+  <ul class="not-found-list">
+    {% for post in site.posts limit: 5 %}
+    <li>
+      <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+      <span class="not-found-date">{{ post.date | date: "%b %Y" }}</span>
+      {% if post.description %}<span class="not-found-desc">{{ post.description | escape }}</span>{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+
+  <p class="not-found-links">
+    <a href="{{ "/" | relative_url }}">All posts</a> &middot;
+    <a href="{{ "/tags" | relative_url }}">Browse by topic</a> &middot;
+    <a href="{{ "/about" | relative_url }}">About</a>
+  </p>
+</article>

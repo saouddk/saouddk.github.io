@@ -7,6 +7,7 @@ cover_url: onemill.png
 published: true
 permalink: /:year/:month/:day/one-million-installs
 author: Saoud Khalifah # Add name author (optional)
+tags: [fakespot]
 ---
 Super thrilled to announce that we have officially crossed 1 million active installs at Fakespot 🎉!
 

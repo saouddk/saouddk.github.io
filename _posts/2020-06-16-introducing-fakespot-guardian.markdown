@@ -7,6 +7,7 @@ cover_url: guard.gif
 published: true
 permalink: /:year/:month/:day/introducing-fakespot-guardian
 author: Saoud Khalifah # Add name author (optional)
+tags: [fakespot]
 ---
 
 Fakespot is always exploring new ways to protect consumers from fraud using our proprietary technology that we have developed over the last couple of years. Our mission has never changed: use state of the art technology to protect our users and *bring back trust and transparency*.

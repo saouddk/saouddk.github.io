@@ -7,6 +7,7 @@ cover_url: post-3.jpg
 published: true
 permalink: /:year/:month/:day/reflections
 author: Saoud Khalifah # Add name author (optional)
+tags: [philosophy]
 ---
 
 Most of us wouldn't have predicted that in 2020, in the year of the rat, the animal that brought the bubonic plague to medieval Europe hundreds of years ago, would start this way. A virus sweeping the world, the silent killer that causes market crashes, your favorite actor to test positive and an apocalypse looming over the horizon.
