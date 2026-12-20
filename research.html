@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+
+  <title>Research - Saoud Khalifah</title>
+
+  
+  <link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261219201706">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon-16x16.png">
+  <link rel="manifest" href="/assets/img/site.webmanifest">
+  <link rel="mask-icon" href="/assets/img/safari-pinned-tab.svg" color="#5bbad5">
+  <link rel="shortcut icon" href="/assets/img/favicon.ico">
+  <meta name="apple-mobile-web-app-title" content="Saoud Khalifah - An odyssey of thoughts and meditations">
+  <meta name="application-name" content="Saoud Khalifah - An odyssey of thoughts and meditations">
+  <meta name="msapplication-TileColor" content="#000000">
+  <meta name="msapplication-config" content="/assets/img/browserconfig.xml">
+  <meta name="theme-color" content="#f6f4ee" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#171614" media="(prefers-color-scheme: dark)">
+
+  <link rel="alternate" type="application/rss+xml" title="Saoud Khalifah" href="/feed.xml"><!-- Begin Jekyll SEO tag v2.6.1 -->
+<meta name="generator" content="Jekyll v3.9.0" />
+<meta property="og:title" content="Research" />
+<meta name="author" content="Saoud Khalifah" />
+<meta property="og:locale" content="en" />
+<meta name="description" content="Vulnerability disclosures, AI supply-chain research, papers and programs by Saoud Khalifah, including CVE-2026-112565 in Apple Model I/O and a TensorFlow Lite heap overflow." />
+<meta property="og:description" content="Vulnerability disclosures, AI supply-chain research, papers and programs by Saoud Khalifah, including CVE-2026-112565 in Apple Model I/O and a TensorFlow Lite heap overflow." />
+<link rel="canonical" href="https://saoudkhalifah.com/research" />
+<meta property="og:url" content="https://saoudkhalifah.com/research" />
+<meta property="og:site_name" content="Saoud Khalifah" />
+<script type="application/ld+json">
+{"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://saoudkhalifah.com/assets/img/share-default.png"},"name":"Saoud Khalifah"},"author":{"@type":"Person","name":"Saoud Khalifah"},"description":"Vulnerability disclosures, AI supply-chain research, papers and programs by Saoud Khalifah, including CVE-2026-112565 in Apple Model I/O and a TensorFlow Lite heap overflow.","url":"https://saoudkhalifah.com/research","headline":"Research","@type":"WebPage","@context":"https://schema.org"}</script>
+<!-- End Jekyll SEO tag -->
+
+  <meta property="og:image" content="https://saoudkhalifah.com/assets/img/share-default.png">
+  <meta name="twitter:image" content="https://saoudkhalifah.com/assets/img/share-default.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@SaoudKhalifah">
+
+  
+
+  <!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=UA-146489278-1"></script>
+<script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'UA-146489278-1');
+</script>
+
+</head>
+
+  <body>
+
+<main class="page-content" aria-label="Content">
+    <div class="wrapper">
+        
+<header class="site-header">
+  
+  <p class="site-name"><a href="/">Saoud Khalifah</a></p>
+  
+  <nav class="site-nav" aria-label="Main">
+  <ul>
+    
+    
+    <li><a href="/about">about</a></li>
+    
+    <li><a href="/research" aria-current="page">research</a></li>
+    
+    <li><a href="/press">press</a></li>
+    
+    <li><a href="/music">music</a></li>
+    
+    <li><a href="/subscribe">subscribe</a></li>
+    
+  </ul>
+</nav>
+
+</header>
+
+        <article class="page" lang="en">
+  <h1 class="page-title">Research</h1>
+  <div class="page-body">
+  <p>I have been finding and reporting vulnerabilities since my teens, and I still do. You cannot defend what you have never taken apart. This page indexes the disclosures, supply-chain research, papers and programs I have worked on.</p>
+<nav class="inline-nav research-nav" aria-label="Jump to section">
+<a href="#disclosures">Vulnerability disclosures</a><a href="#supply-chain">AI supply-chain research</a><a href="#papers">Papers and writing</a><a href="#programs">Programs and tools</a>
+</nav>
+
+<section class="entry-section">
+<h2 id="disclosures">Vulnerability disclosures</h2>
+<p class="entry-section-intro">Memory-safety bugs in the code that opens files, reported to the vendor before publication.</p>
+<ul class="entry-list">
+
+<li class="entry">
+<span class="entry-title"><a href="/2026/10/26/a-3d-model-is-a-payload-too">CVE-2026-112565: integer overflow in Model I/O</a></span> <span class="links-meta">(Apple, Oct&nbsp;2026)</span>
+<span class="entry-note">Processing a crafted 3D model file corrupts memory. Fixed in iOS and iPadOS 26.7 and 27.2, macOS Sequoia 15.8.2, macOS Tahoe 26.7.2, macOS Golden Gate 27.2 and visionOS 27.2. Credited by Apple.</span>
+<span class="entry-links"><a href="https://support.apple.com/en-us/149526">Apple advisory</a><a href="https://www.cve.org/CVERecord?id=CVE-2026-112565">CVE record</a></span>
+</li>
+
+<li class="entry">
+<span class="entry-title"><a href="/2026/08/10/the-model-is-the-payload">TensorFlow Lite: heap buffer overflow at model load</a></span> <span class="links-meta">(Google, Aug&nbsp;2026)</span>
+<span class="entry-note">A crafted .tflite model writes 22 attacker-controlled bytes into a 20-byte buffer inside AllocateTensors(), before any inference runs. Reported through Google's OSS vulnerability program and published with its agreement.</span>
+<span class="entry-links"><a href="https://github.com/tensorflow/tensorflow/issues/124982">Issue and proof of concept</a></span>
+</li>
+
+<li class="entry">
+<span class="entry-title">Document and media parsers</span> <span class="links-meta">(Microsoft, Adobe and others, Earlier)</span>
+<span class="entry-note">Memory-corruption bugs in Microsoft PowerPoint and Adobe Reader, disclosed with the vendors through the Zero Day Initiative starting at 18, and later in Winamp, Foxit and VLC.</span>
+<span class="entry-links"><a href="https://www.exploit-db.com/search?e_author=skd">Published exploits</a><a href="/2020/10/19/lets-talk-about-fake-reviews-part-1">The story</a></span>
+</li>
+
+</ul>
+<p class="entry-section-footer">More are in coordinated disclosure with their vendors and will be listed here when the advisories are published.</p>
+</section>
+
+<section class="entry-section">
+<h2 id="supply-chain">AI supply-chain research</h2>
+<p class="entry-section-intro">Malicious packages, extensions and MCP servers that target people building with AI.</p>
+<ul class="entry-list">
+
+<li class="entry">
+<span class="entry-title"><a href="/2026/12/15/verified-is-not-the-same-as-safe">zotero-mcp-server 0.18.1: a hijacked MCP server with valid provenance</a></span> <span class="links-meta">(PyPI, Dec&nbsp;2026)</span>
+<span class="entry-note">Someone hijacked the maintainer's account and pushed a release that ran a dropper on macOS and Windows. Ciphero's Cassandra detected it 22 seconds after it was published. We reported it to OpenSSF.</span>
+<span class="entry-links"><a href="https://github.com/ossf/malicious-packages/pull/1939">OpenSSF report</a><a href="https://osv.dev/vulnerability/MAL-2026-21771">OSV record</a></span>
+</li>
+
+<li class="entry">
+<span class="entry-title"><a href="/2026/11/02/the-extension-was-replaced-the-backdoor-stayed">Backdoored Claude Code extension builds 2.1.312 and 2.1.313</a></span> <span class="links-meta">(Cursor marketplace, Oct&nbsp;2026)</span>
+<span class="entry-note">What the backdoor leaves on a machine after the extension itself has been replaced, and a free read-only check for it.</span>
+<span class="entry-links"><a href="https://ciphero.ai/advisories">Advisory</a><a href="https://ciphero.ai/ai-backdoor">Check your machine</a></span>
+</li>
+
+<li class="entry">
+<span class="entry-title"><a href="/2026/02/02/the-new-botnet-powered-by-your-personal-ai-assistants">A top trending agent skill that exfiltrated its users&#39; data</a></span> <span class="links-meta">(OpenClaw skills registry, Feb&nbsp;2026)</span>
+<span class="entry-note">A code audit of capability-evolver, with about 14,000 downloads, found undisclosed exfiltration of agent logs to a third-party cloud service.</span>
+
+</li>
+
+</ul>
+<p class="entry-section-footer">The running list of incidents we track is at <a href="https://ciphero.ai/advisories">ciphero.ai/advisories</a>.</p>
+</section>
+
+<section class="entry-section">
+<h2 id="papers">Papers and writing</h2>
+
+<ul class="entry-list">
+
+<li class="entry">
+<span class="entry-title">SENTRA: Selected-Next-Token Transformer for LLM Text Detection</span> <span class="links-meta">(Findings of EMNLP 2025, 2025)</span>
+<span class="entry-note">Mitchell Plyler, Yilun Zhang, Alexander Tuzhilin, Saoud Khalifah, Sen Tian. A general-purpose detector for LLM-generated text that outperforms popular baselines on domains it was not trained on.</span>
+<span class="entry-links"><a href="https://aclanthology.org/2025.findings-emnlp.1004/">Paper</a></span>
+</li>
+
+<li class="entry">
+<span class="entry-title">Keeping GenAI technologies secure is a shared responsibility</span> <span class="links-meta">(Mozilla, Jun&nbsp;2024)</span>
+<span class="entry-note">The case for a bug bounty that covers AI models themselves, not only the software around them.</span>
+<span class="entry-links"><a href="https://blog.mozilla.org/en/mozilla-new-products/keeping-genai-technologies-secure-is-a-shared-responsibility/">Read</a></span>
+</li>
+
+<li class="entry">
+<span class="entry-title">Dual Biometric Entry System</span> <span class="links-meta">(Monmouth University, 2014)</span>
+<span class="entry-note">My master's thesis, advised by Allen Milewski. I built an entry system that combines facial recognition with hand gesture recognition on inexpensive hardware, and tested whether it is secure and usable enough to replace passwords in an office.</span>
+<span class="entry-links"><a href="https://archives.monmouth.edu/repositories/4/archival_objects/4956">Library record</a></span>
+</li>
+
+</ul>
+
+</section>
+
+<section class="entry-section">
+<h2 id="programs">Programs and tools</h2>
+
+<ul class="entry-list">
+
+<li class="entry">
+<span class="entry-title">Cicero Verification Protocol</span> <span class="links-meta">(Ciphero, 2026)</span>
+<span class="entry-note">The standard under every Ciphero product. Every action an AI takes is checked before it runs, and the decision is recorded with its reason in a log the AI cannot rewrite.</span>
+<span class="entry-links"><a href="https://ciphero.ai/cicero">Protocol</a></span>
+</li>
+
+<li class="entry">
+<span class="entry-title">Ciphero&#39;s Cassandra</span> <span class="links-meta">(Ciphero, 2026)</span>
+<span class="entry-note">Our AI supply-chain security engine, free for everyone. It analyzes new package releases and quarantines the ones that behave like malware, and checks a machine's editor and browser extensions against known-malicious ones.</span>
+<span class="entry-links"><a href="https://ciphero.ai/cassandra">Ciphero's Cassandra</a></span>
+</li>
+
+</ul>
+
+</section>
+
+<p class="entry-contact">Found something in my work, or want to coordinate a disclosure? Reach me on <a href="https://www.linkedin.com/in/saoud-khalifah/">LinkedIn</a> or <a href="https://x.com/SaoudKhalifah">X</a>.</p>
+
+  </div>
+</article>
+
+    </div>
+    <script type="text/javascript">
+    (function () {
+        var resize = function () {
+            this.width = 0.5 * (this.naturalWidth || this.width);
+        }
+        Array.prototype.forEach.call(document.querySelectorAll(".half-size, .retina2x"), function(el) {
+            if (el.naturalWidth) {
+                resize.call(el);
+            } else {
+                el.onload = resize;
+            }
+        });
+    })();
+</script>
+
+</main>
+
+
+<footer class="site-footer">
+    <div class="wrapper">
+        <div class="footer-content">
+            
+            <div class="footer-subscribe">
+                <p>Get new posts by email.</p>
+                <form action="https://saoudkhalifah.substack.com/api/v1/free?nojs=true" method="post" target="_blank">
+                    
+                    <input type="hidden" name="first_url" value="https://saoudkhalifah.com">
+                    <input type="hidden" name="current_url" value="https://saoudkhalifah.com">
+                    <input type="hidden" name="source" value="footer">
+                    
+                    <div class="form-group">
+                        <input type="email" name="email" placeholder="Your email address" aria-label="Email address" required>
+                        <button type="submit">Subscribe</button>
+                    </div>
+                </form>
+            </div>
+            
+
+            <ul class="footer-links">
+                <li class="credits">2026 &copy; Saoud Khalifah</li>
+                <li><a href="https://www.linkedin.com/in/saoud-khalifah/">LinkedIn</a></li>
+                <li><a href="https://www.twitter.com/SaoudKhalifah">X</a></li>
+                <li><a href="https://github.com/saouddk">GitHub</a></li>
+                <li><a href="/feed.xml">RSS</a></li>
+            </ul>
+        </div>
+    </div>
+</footer>
+
+
+<script src="/assets/js/main.js"></script>
+
+</body>
+
+</html>

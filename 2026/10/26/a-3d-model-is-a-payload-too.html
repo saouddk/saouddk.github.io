@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+
+  <title>A 3D Model Is a Payload Too - Saoud Khalifah</title>
+
+  
+  <link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261219201706">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon-16x16.png">
+  <link rel="manifest" href="/assets/img/site.webmanifest">
+  <link rel="mask-icon" href="/assets/img/safari-pinned-tab.svg" color="#5bbad5">
+  <link rel="shortcut icon" href="/assets/img/favicon.ico">
+  <meta name="apple-mobile-web-app-title" content="Saoud Khalifah - An odyssey of thoughts and meditations">
+  <meta name="application-name" content="Saoud Khalifah - An odyssey of thoughts and meditations">
+  <meta name="msapplication-TileColor" content="#000000">
+  <meta name="msapplication-config" content="/assets/img/browserconfig.xml">
+  <meta name="theme-color" content="#f6f4ee" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#171614" media="(prefers-color-scheme: dark)">
+
+  <link rel="alternate" type="application/rss+xml" title="Saoud Khalifah" href="/feed.xml"><!-- Begin Jekyll SEO tag v2.6.1 -->
+<meta name="generator" content="Jekyll v3.9.0" />
+<meta property="og:title" content="A 3D Model Is a Payload Too" />
+<meta name="author" content="Saoud Khalifah" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="CVE-2026-112565: an integer overflow in Apple’s Model I/O, fixed across iOS, macOS and visionOS." />
+<meta property="og:description" content="CVE-2026-112565: an integer overflow in Apple’s Model I/O, fixed across iOS, macOS and visionOS." />
+<link rel="canonical" href="https://saoudkhalifah.com/2026/10/26/a-3d-model-is-a-payload-too" />
+<meta property="og:url" content="https://saoudkhalifah.com/2026/10/26/a-3d-model-is-a-payload-too" />
+<meta property="og:site_name" content="Saoud Khalifah" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-10-26T00:00:00-04:00" />
+<script type="application/ld+json">
+{"datePublished":"2026-10-26T00:00:00-04:00","dateModified":"2026-10-26T00:00:00-04:00","mainEntityOfPage":{"@type":"WebPage","@id":"https://saoudkhalifah.com/2026/10/26/a-3d-model-is-a-payload-too"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://saoudkhalifah.com/assets/img/share-default.png"},"name":"Saoud Khalifah"},"author":{"@type":"Person","name":"Saoud Khalifah"},"description":"CVE-2026-112565: an integer overflow in Apple’s Model I/O, fixed across iOS, macOS and visionOS.","url":"https://saoudkhalifah.com/2026/10/26/a-3d-model-is-a-payload-too","headline":"A 3D Model Is a Payload Too","@type":"BlogPosting","@context":"https://schema.org"}</script>
+<!-- End Jekyll SEO tag -->
+
+  <meta property="og:image" content="https://saoudkhalifah.com/assets/img/cve_2026_112565_cover.png">
+  <meta name="twitter:image" content="https://saoudkhalifah.com/assets/img/cve_2026_112565_cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@SaoudKhalifah">
+
+  
+
+  <!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=UA-146489278-1"></script>
+<script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'UA-146489278-1');
+</script>
+
+</head>
+
+  <body>
+
+<main class="page-content" aria-label="Content">
+    <div class="wrapper">
+        
+<header class="site-header">
+  
+  <p class="site-name"><a href="/">Saoud Khalifah</a></p>
+  
+  <nav class="site-nav" aria-label="Main">
+  <ul>
+    
+    
+    <li><a href="/about">about</a></li>
+    
+    <li><a href="/research">research</a></li>
+    
+    <li><a href="/press">press</a></li>
+    
+    <li><a href="/music">music</a></li>
+    
+    <li><a href="/subscribe">subscribe</a></li>
+    
+  </ul>
+</nav>
+
+</header>
+
+        
+
+
+<article class="post" lang="en" itemscope itemtype="http://schema.org/BlogPosting">
+
+<header class="post-header">
+    <h1 class="post-title" itemprop="name headline">A 3D Model Is a Payload Too</h1>
+    <p class="post-date">
+        <time datetime="2026-10-26T00:00:00-04:00" itemprop="datePublished">October 26, 2026</time> / 4 minute read
+    </p>
+    <meta itemprop="author" content="Saoud Khalifah">
+</header>
+
+
+
+
+<div class="post-content" itemprop="articleBody">
+    <p>Apple has shipped a fix for a memory corruption bug that I reported in Model I/O, the framework that reads 3D model files on the iPhone, Mac and Vision Pro. It has been assigned <strong>CVE-2026-112565</strong>.</p>
+
+<p>Back in August, I wrote about <a href="/2026/08/10/the-model-is-the-payload">a TensorFlow Lite bug</a> that corrupts memory the moment an AI model file is loaded. The argument in that post was that a model file is not a document, it is binary input that gets handed to memory-unsafe code before anything has had the chance to verify it. As it turns out, the same story applies to a completely different kind of model.</p>
+
+<h2 id="what-apple-fixed">What Apple Fixed</h2>
+
+<p>Model I/O is the framework Apple provides to import and export 3D assets. Whenever an app, a preview or a spatial experience opens a 3D model on your device, there is a good chance that Model I/O is the code reading those bytes.</p>
+
+<p>Apple’s advisory describes the bug in two lines:</p>
+
+<blockquote>
+  <p><strong>Impact:</strong> Processing a maliciously crafted 3D model may lead to memory corruption.</p>
+
+  <p><strong>Description:</strong> An integer overflow was addressed with improved input validation.</p>
+</blockquote>
+
+<p>The CVE was published on October 26, 2026 and the fix is included in the following releases:</p>
+
+<ul>
+  <li>iOS 26.7 and iPadOS 26.7</li>
+  <li>iOS 27.2 and iPadOS 27.2</li>
+  <li>macOS Sequoia 15.8.2</li>
+  <li>macOS Tahoe 26.7.2</li>
+  <li>macOS Golden Gate 27.2</li>
+  <li>visionOS 27.2</li>
+</ul>
+
+<p><strong>If you are behind on any of these versions, update today.</strong></p>
+
+<h2 id="integer-overflows-in-file-loaders">Integer Overflows in File Loaders</h2>
+
+<p>I am sticking to what Apple has made public, so I will not be walking through this specific bug. However, the class of bug is an old one and it is worth explaining.</p>
+
+<p>In a nutshell, a binary file format is full of numbers that the file itself gets to choose: how many vertices there are, how many faces, how long the next block of data is. The loader reads one of these numbers and does some arithmetic with it, usually a multiplication to figure out how much memory it needs to allocate. If the number is large enough, the result wraps around and comes out small. The loader then allocates the small buffer and proceeds to fill it using the original, much larger count. From that point onwards, you are in memory corruption territory.</p>
+
+<p>The TensorFlow Lite bug was a rank mismatch and not an integer overflow, but both bugs share the same root cause: <strong>the loader trusted a number that the file was allowed to choose.</strong></p>
+
+<p>Apple credited six researchers for this CVE and I am one of them. When you see that many names on a single CVE, it usually means that the same bug was reported more than once. I find this to be the most interesting part of the disclosure. If several people arrived at the same bug separately then it was not exactly hidden, and the folks that report bugs are not the only ones looking for them.</p>
+
+<h2 id="why-does-this-keep-happening">Why Does This Keep Happening?</h2>
+
+<p>3D model files used to be something that only artists and game studios dealt with. Today they show up the same way images do: in a message, on a product page or inside an app that fetched them from a server. On a headset that is built around spatial content, they <em>are</em> the content.</p>
+
+<p>Each one of those files gets parsed by C and C++ code before the user has made any decision. Images, fonts and PDFs were in that exact position for the last twenty years, and AI model files are in that position today.</p>
+
+<p>I reported my first memory corruption bugs as a teenager in Microsoft PowerPoint and Adobe Reader. It is fascinating to see that the file types have changed since then, but the bug has not.</p>
+
+<p>If you ship software that opens files you did not create, my advice:</p>
+
+<ol>
+  <li><strong>Update</strong>: the versions listed above contain the fix.</li>
+  <li><strong>Treat every parser as attack surface</strong>: a file that your app previews is input to native code, whether or not the user ever taps on it.</li>
+  <li><strong>Isolate parsing</strong>: decode untrusted files in a sandbox or a separate process and not in your main address space.</li>
+  <li><strong>Fuzz your own loaders</strong>: if your product reads a binary format, point a harness at that code before someone else does.</li>
+</ol>
+
+<p>At Ciphero, we verify what AI agents do before they do it. I still spend my nights and weekends hunting bugs like this one because agents download files, open them and act on what is inside, and every one of those files reaches a parser before it reaches a policy.</p>
+
+<p>This doesn’t end here. I have other vulnerabilities in macOS coming forward, so stay tuned.</p>
+
+<p>If you’re launching or using AI agents at your company and want to secure and verify what they do, contact us at <a href="https://ciphero.ai">Ciphero</a>.</p>
+
+<hr />
+
+<p><em>CVE-2026-112565 was reported to Apple and fixed before publication. Credit and fix details are in <a href="https://support.apple.com/en-us/149526">Apple’s security advisory</a> and the <a href="https://www.cve.org/CVERecord?id=CVE-2026-112565">CVE record</a>.</em></p>
+
+</div>
+
+
+<p class="post-tags">
+    Topics:
+    <a href="/tags#security">security</a>, <a href="/tags#engineering">engineering</a>
+</p>
+
+
+<!-- Email Subscription Form -->
+
+<div class="subscription-container">
+  <h3>Subscribe to my blog</h3>
+  <p>Get new posts delivered directly to your inbox.</p>
+  
+  
+  <!-- Standard form for other providers -->
+  <form action="https://saoudkhalifah.substack.com/api/v1/free?nojs=true" method="post" target="_blank">
+    
+    <input type="hidden" name="first_url" value="https://saoudkhalifah.com">
+    <input type="hidden" name="current_url" value="https://saoudkhalifah.com">
+    <input type="hidden" name="source" value="embed">
+    
+    <div class="form-group">
+      <input type="email" name="email" placeholder="Your email address" required>
+      <button type="submit">Subscribe</button>
+    </div>
+    <p class="form-footer">No spam. Unsubscribe anytime.</p>
+  </form>
+  
+</div>
+ 
+
+
+<nav class="post-nav" aria-label="More posts">
+  
+  <a class="post-nav-link" href="/2026/11/02/the-extension-was-replaced-the-backdoor-stayed">
+    <span class="post-nav-label">Newer post</span>
+    <span class="post-nav-title">The Extension Was Replaced. The Backdoor Stayed.</span>
+  </a>
+  
+  
+  <a class="post-nav-link" href="/2026/08/10/the-model-is-the-payload">
+    <span class="post-nav-label">Older post</span>
+    <span class="post-nav-title">The Model Is the Payload</span>
+  </a>
+  
+</nav>
+
+
+
+
+</article>
+
+
+<div id="floating-subscribe" class="floating-subscribe">
+  <div class="floating-subscribe-content">
+    <button class="close-button" type="button" aria-label="Close subscription prompt">&times;</button>
+    <h4>Enjoy this post?</h4>
+    <p>Subscribe to get new content in your inbox.</p>
+    
+    
+    <!-- Standard form for other providers -->
+    <form action="https://saoudkhalifah.substack.com/api/v1/free?nojs=true" method="post" target="_blank">
+      
+      <input type="hidden" name="first_url" value="https://saoudkhalifah.com">
+      <input type="hidden" name="current_url" value="https://saoudkhalifah.com">
+      <input type="hidden" name="source" value="embed">
+      
+      <div class="form-group">
+        <input type="email" name="email" placeholder="Your email address" required>
+        <button type="submit">Subscribe</button>
+      </div>
+    </form>
+    
+  </div>
+</div>
+
+<script>
+  (function() {
+    if (document.cookie.indexOf('subscribeBoxClosed=true') !== -1) return;
+
+    const box = document.getElementById('floating-subscribe');
+    const inlineForm = document.querySelector('.post .subscription-container');
+
+    // Stop prompting once the reader reaches the inline form or scrolls past it.
+    function updatePrompt() {
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      const beforeForm = !inlineForm || inlineForm.getBoundingClientRect().top > window.innerHeight;
+      box.classList.toggle('visible', scrollable > 0 && window.scrollY > scrollable * 0.6 && beforeForm);
+    }
+
+    window.addEventListener('load', updatePrompt);
+    window.addEventListener('scroll', updatePrompt, { passive: true });
+    window.addEventListener('resize', updatePrompt);
+    box.querySelector('.close-button').addEventListener('click', function() {
+      window.removeEventListener('load', updatePrompt);
+      window.removeEventListener('scroll', updatePrompt);
+      window.removeEventListener('resize', updatePrompt);
+      box.classList.remove('visible');
+      document.cookie = "subscribeBoxClosed=true; max-age=604800; path=/";
+    });
+  })();
+</script>
+ 
+
+    </div>
+    <script type="text/javascript">
+    (function () {
+        var resize = function () {
+            this.width = 0.5 * (this.naturalWidth || this.width);
+        }
+        Array.prototype.forEach.call(document.querySelectorAll(".half-size, .retina2x"), function(el) {
+            if (el.naturalWidth) {
+                resize.call(el);
+            } else {
+                el.onload = resize;
+            }
+        });
+    })();
+</script>
+
+</main>
+
+
+<footer class="site-footer">
+    <div class="wrapper">
+        <div class="footer-content">
+            
+
+            <ul class="footer-links">
+                <li class="credits">2026 &copy; Saoud Khalifah</li>
+                <li><a href="https://www.linkedin.com/in/saoud-khalifah/">LinkedIn</a></li>
+                <li><a href="https://www.twitter.com/SaoudKhalifah">X</a></li>
+                <li><a href="https://github.com/saouddk">GitHub</a></li>
+                <li><a href="/feed.xml">RSS</a></li>
+            </ul>
+        </div>
+    </div>
+</footer>
+
+
+<script src="/assets/js/main.js"></script>
+
+</body>
+
+</html>

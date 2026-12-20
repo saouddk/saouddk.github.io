@@ -4,15 +4,13 @@
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="dark">
+  <meta name="color-scheme" content="light dark">
 
-  <title>Saoud Khalifah&#39;s Blog</title>
+  <title>Saoud Khalifah - AI security, vulnerability research and writing</title>
 
   
-  <link rel="stylesheet" href="/assets/styles/core.css?v=20260813115510">
-  <link rel="stylesheet" href="/assets/css/override.css?v=20260813115510">
-  <link rel="stylesheet" href="/assets/styles/fontello.css?v=20260813115510">
-  <link rel="stylesheet" href="/assets/styles/highlighting/monokai.css?v=20260813115510">
+  <link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261219201706">
 
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32x32.png">
@@ -24,24 +22,25 @@
   <meta name="application-name" content="Saoud Khalifah - An odyssey of thoughts and meditations">
   <meta name="msapplication-TileColor" content="#000000">
   <meta name="msapplication-config" content="/assets/img/browserconfig.xml">
-  <meta name="theme-color" content="#0f1115">
+  <meta name="theme-color" content="#f6f4ee" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#171614" media="(prefers-color-scheme: dark)">
 
-  <link rel="alternate" type="application/rss+xml" title="Saoud Khalifah&#39;s Blog" href="/feed.xml"><!-- Begin Jekyll SEO tag v2.6.1 -->
+  <link rel="alternate" type="application/rss+xml" title="Saoud Khalifah" href="/feed.xml"><!-- Begin Jekyll SEO tag v2.6.1 -->
 <meta name="generator" content="Jekyll v3.9.0" />
-<meta property="og:title" content="Saoud Khalifah’s Blog" />
+<meta property="og:title" content="Saoud Khalifah" />
 <meta name="author" content="Saoud Khalifah" />
 <meta property="og:locale" content="en_US" />
-<meta name="description" content="Saoud Khalifah’s personal blog on experiences as an engineer and CEO at Fakespot. Join to read the latest on our fight against fraud and untrustworthy content on the Internet." />
-<meta property="og:description" content="Saoud Khalifah’s personal blog on experiences as an engineer and CEO at Fakespot. Join to read the latest on our fight against fraud and untrustworthy content on the Internet." />
+<meta name="description" content="Saoud Khalifah is the Co-Founder and CEO of Ciphero, an AI security company, and previously founded Fakespot (acquired by Mozilla). Writing on AI security, vulnerability research, engineering and philosophy." />
+<meta property="og:description" content="Saoud Khalifah is the Co-Founder and CEO of Ciphero, an AI security company, and previously founded Fakespot (acquired by Mozilla). Writing on AI security, vulnerability research, engineering and philosophy." />
 <link rel="canonical" href="https://saoudkhalifah.com/" />
 <meta property="og:url" content="https://saoudkhalifah.com/" />
-<meta property="og:site_name" content="Saoud Khalifah’s Blog" />
+<meta property="og:site_name" content="Saoud Khalifah" />
 <script type="application/ld+json">
-{"@type":"WebSite","publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://saoudkhalifah.com/assets/img/post-2.jpg"},"name":"Saoud Khalifah"},"author":{"@type":"Person","name":"Saoud Khalifah"},"headline":"Saoud Khalifah’s Blog","description":"Saoud Khalifah’s personal blog on experiences as an engineer and CEO at Fakespot. Join to read the latest on our fight against fraud and untrustworthy content on the Internet.","url":"https://saoudkhalifah.com/","name":"Saoud Khalifah’s Blog","@context":"https://schema.org"}</script>
+{"name":"Saoud Khalifah","publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://saoudkhalifah.com/assets/img/share-default.png"},"name":"Saoud Khalifah"},"author":{"@type":"Person","name":"Saoud Khalifah"},"description":"Saoud Khalifah is the Co-Founder and CEO of Ciphero, an AI security company, and previously founded Fakespot (acquired by Mozilla). Writing on AI security, vulnerability research, engineering and philosophy.","url":"https://saoudkhalifah.com/","headline":"Saoud Khalifah","@type":"WebSite","@context":"https://schema.org"}</script>
 <!-- End Jekyll SEO tag -->
 
-  <meta property="og:image" content="https://saoudkhalifah.com/assets/img/post-2.jpg">
-  <meta name="twitter:image" content="https://saoudkhalifah.com/assets/img/post-2.jpg">
+  <meta property="og:image" content="https://saoudkhalifah.com/assets/img/share-default.png">
+  <meta name="twitter:image" content="https://saoudkhalifah.com/assets/img/share-default.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@SaoudKhalifah">
 
@@ -62,1009 +61,107 @@
   <body>
 
 <main class="page-content" aria-label="Content">
-    <div class="wrapper" style="max-width: 1150px">
-        <nav class="site-nav" aria-label="Main">
-  <div class="nav-container">
-    <ul class="nav-list" id="site-menu">
-      <li class="nav-item"><a class="page-link" href="/">Home</a></li>
-      
-      
-      <li class="nav-item"><a class="page-link" href="/about">about</a></li>
-      
-      <li class="nav-item"><a class="page-link" href="/press">press</a></li>
-      
-      <li class="nav-item"><a class="page-link" href="/music">music</a></li>
-      
-      <li class="nav-item"><a class="page-link" href="/subscribe">subscribe</a></li>
-      
-      <li class="nav-item"><a class="page-link" href="https://github.com/saouddk">Code</a></li>
-    </ul>
-  </div>
+    <div class="wrapper">
+        
+<header class="site-header">
+  
+  <h1 class="site-name"><a href="/">Saoud Khalifah</a></h1>
+  
+  <nav class="site-nav" aria-label="Main">
+  <ul>
+    
+    
+    <li><a href="/about">about</a></li>
+    
+    <li><a href="/research">research</a></li>
+    
+    <li><a href="/press">press</a></li>
+    
+    <li><a href="/music">music</a></li>
+    
+    <li><a href="/subscribe">subscribe</a></li>
+    
+  </ul>
 </nav>
 
-
-<header class="site-header">
-  <div class="header-container">
-    <div class="header-content">
-      <div class="site-branding">
-        <a href="/">
-          <img src="/assets/img/sklogo.png" alt="SK Logo" class="site-logo" />
-        </a>
-      </div>
-      
-      <p class="site-description">Thoughts on AI, security, philosophy, and more</p>
-      
-    </div>
-    <div class="profile-image">
-      <a href="/about">
-        <img src="/assets/img/sk.jpeg" alt="Saoud Khalifah" />
-      </a>
-    </div>
-
-    
-    <button class="hamburger-menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-menu">
-      <span class="line"></span>
-      <span class="line"></span>
-      <span class="line"></span>
-    </button>
-  </div>
 </header>
 
+        
 
 
 
 
-<ul class="post-list">
-  
-  
-  
-  <li class="post-list-item post-list-item--featured" data-tags="ai security engineering">
-    <div class="post-item-content">
-      
-      
-      
-      <div class="post-thumbnail">
-        <img src="/assets/img/thumbs/tflite_banner.jpg" alt="The Model Is the Payload" class="post-thumbnail-img" loading="eager" decoding="async">
-      </div>
-      
-      <div class="post-item-text">
-        <span class="post-badge">Latest</span>
-        <a class="post-item-link" href="/2026/08/10/the-model-is-the-payload" data-date="08-10">
-          The Model Is the Payload
-        </a>
-        
-        <p class="post-description">A crafted .tflite model corrupts memory before a single token is generated.</p>
-        
-        <div class="post-item-meta">
-          August 10, 2026
-          /
-          
-          
-          
-          6 minute read
-          
-        </div>
-        
-        <div class="post-item-tags">
-          
-          <a class="post-item-tag" href="/tags#ai">ai</a>
-          
-          <a class="post-item-tag" href="/tags#security">security</a>
-          
-          <a class="post-item-tag" href="/tags#engineering">engineering</a>
-          
-        </div>
-        
-      </div>
-    </div>
-  </li>
-  
-  <li class="post-list-item" data-tags="ai security">
-    <div class="post-item-content">
-      
-      
-      
-      <div class="post-thumbnail">
-        <img src="/assets/img/thumbs/orpheus_cover_post.jpg" alt="Introducing Orpheus: Security for AI Coding Agents" class="post-thumbnail-img" loading="lazy" decoding="async">
-      </div>
-      
-      <div class="post-item-text">
-        
-        <a class="post-item-link" href="/2026/08/04/introducing-orpheus" data-date="08-04">
-          Introducing Orpheus: Security for AI Coding Agents
-        </a>
-        
-        <p class="post-description">Making the non-deterministic, deterministic.</p>
-        
-        <div class="post-item-meta">
-          August 4, 2026
-          /
-          
-          
-          
-          3 minute read
-          
-        </div>
-        
-        <div class="post-item-tags">
-          
-          <a class="post-item-tag" href="/tags#ai">ai</a>
-          
-          <a class="post-item-tag" href="/tags#security">security</a>
-          
-        </div>
-        
-      </div>
-    </div>
-  </li>
-  
-  <li class="post-list-item" data-tags="ai security">
-    <div class="post-item-content">
-      
-      
-      
-      <div class="post-thumbnail">
-        <img src="/assets/img/thumbs/openclaw_cover_post.jpg" alt="The New Botnet: Powered by Your Personal AI Assistants" class="post-thumbnail-img" loading="lazy" decoding="async">
-      </div>
-      
-      <div class="post-item-text">
-        
-        <a class="post-item-link" href="/2026/02/02/the-new-botnet-powered-by-your-personal-ai-assistants" data-date="02-02">
-          The New Botnet: Powered by Your Personal AI Assistants
-        </a>
-        
-        <p class="post-description">The AI era is being built with an "implement first, security last" methodology.</p>
-        
-        <div class="post-item-meta">
-          February 2, 2026
-          /
-          
-          
-          
-          3 minute read
-          
-        </div>
-        
-        <div class="post-item-tags">
-          
-          <a class="post-item-tag" href="/tags#ai">ai</a>
-          
-          <a class="post-item-tag" href="/tags#security">security</a>
-          
-        </div>
-        
-      </div>
-    </div>
-  </li>
-  
-  <li class="post-list-item" data-tags="ai philosophy">
-    <div class="post-item-content">
-      
-      
-      
-      <div class="post-thumbnail">
-        <img src="/assets/img/thumbs/sk_socrates.jpg" alt="Dialectic, Philosophy and AI" class="post-thumbnail-img" loading="lazy" decoding="async">
-      </div>
-      
-      <div class="post-item-text">
-        
-        <a class="post-item-link" href="/2025/05/19/dialectic-philosophy-and-ai" data-date="05-19">
-          Dialectic, Philosophy and AI
-        </a>
-        
-        <p class="post-description">What if the future of AI lies in the past?</p>
-        
-        <div class="post-item-meta">
-          May 19, 2025
-          /
-          
-          
-          
-          2 minute read
-          
-        </div>
-        
-        <div class="post-item-tags">
-          
-          <a class="post-item-tag" href="/tags#ai">ai</a>
-          
-          <a class="post-item-tag" href="/tags#philosophy">philosophy</a>
-          
-        </div>
-        
-      </div>
-    </div>
-  </li>
-  
-  <li class="post-list-item" data-tags="ai">
-    <div class="post-item-content">
-      
-      
-      
-      <div class="post-thumbnail">
-        <img src="/assets/img/thumbs/ace.jpg" alt="The Generalist Paradigm" class="post-thumbnail-img" loading="lazy" decoding="async">
-      </div>
-      
-      <div class="post-item-text">
-        
-        <a class="post-item-link" href="/2024/08/28/the-generalist-paradigm" data-date="08-28">
-          The Generalist Paradigm
-        </a>
-        
-        <p class="post-description">LLMs are permutators of existing data. The advantage goes to those who know their limits.</p>
-        
-        <div class="post-item-meta">
-          August 28, 2024
-          /
-          
-          
-          
-          4 minute read
-          
-        </div>
-        
-        <div class="post-item-tags">
-          
-          <a class="post-item-tag" href="/tags#ai">ai</a>
-          
-        </div>
-        
-      </div>
-    </div>
-  </li>
-  
-  <li class="post-list-item" data-tags="ai philosophy">
-    <div class="post-item-content">
-      
-      
-      
-      <div class="post-thumbnail">
-        <img src="/assets/img/thumbs/dm.jpg" alt="Enlightenment 2.0 - The thesis for and against AI" class="post-thumbnail-img" loading="lazy" decoding="async">
-      </div>
-      
-      <div class="post-item-text">
-        
-        <a class="post-item-link" href="/2024/02/09/enlightenment-v2-the-thesis-for-and-against-ai" data-date="02-09">
-          Enlightenment 2.0 - The thesis for and against AI
-        </a>
-        
-        <p class="post-description">True AI will not arrive from scaling alone. It will be a hybrid of the grown and the built.</p>
-        
-        <div class="post-item-meta">
-          February 9, 2024
-          /
-          
-          
-          
-          3 minute read
-          
-        </div>
-        
-        <div class="post-item-tags">
-          
-          <a class="post-item-tag" href="/tags#ai">ai</a>
-          
-          <a class="post-item-tag" href="/tags#philosophy">philosophy</a>
-          
-        </div>
-        
-      </div>
-    </div>
-  </li>
-  
-  <li class="post-list-item" data-tags="fakespot">
-    <div class="post-item-content">
-      
-      
-      
-      <div class="post-thumbnail">
-        <img src="/assets/img/thumbs/firefox.jpg" alt="Fakespot is acquired by Mozilla!" class="post-thumbnail-img" loading="lazy" decoding="async">
-      </div>
-      
-      <div class="post-item-text">
-        
-        <a class="post-item-link" href="/2023/05/02/fakespot-is-acquired-by-mozilla" data-date="05-02">
-          Fakespot is acquired by Mozilla!
-        </a>
-        
-        <p class="post-description">Fakespot is joining Mozilla to bring trust and transparency to the browser itself.</p>
-        
-        <div class="post-item-meta">
-          May 2, 2023
-          /
-          
-          
-          
-          1 minute read
-          
-        </div>
-        
-        <div class="post-item-tags">
-          
-          <a class="post-item-tag" href="/tags#fakespot">fakespot</a>
-          
-        </div>
-        
-      </div>
-    </div>
-  </li>
-  
-  <li class="post-list-item" data-tags="ai">
-    <div class="post-item-content">
-      
-      
-      
-      <div class="post-thumbnail">
-        <img src="/assets/img/thumbs/matrix.jpg" alt="Web3 is not Blockchain" class="post-thumbnail-img" loading="lazy" decoding="async">
-      </div>
-      
-      <div class="post-item-text">
-        
-        <a class="post-item-link" href="/2022/08/29/web3-is-not-blockchain" data-date="08-29">
-          Web3 is not Blockchain
-        </a>
-        
-        <p class="post-description">Web3 is not blockchain, NFTs or crypto. It is machine-generated content.</p>
-        
-        <div class="post-item-meta">
-          August 29, 2022
-          /
-          
-          
-          
-          2 minute read
-          
-        </div>
-        
-        <div class="post-item-tags">
-          
-          <a class="post-item-tag" href="/tags#ai">ai</a>
-          
-        </div>
-        
-      </div>
-    </div>
-  </li>
-  
-  <li class="post-list-item" data-tags="fakespot ai">
-    <div class="post-item-content">
-      
-      
-      
-      <div class="post-thumbnail">
-        <img src="/assets/img/thumbs/trustai_pros_cons.jpg" alt="Fakespot solves one of NLP&#39;s most complex problems" class="post-thumbnail-img" loading="lazy" decoding="async">
-      </div>
-      
-      <div class="post-item-text">
-        
-        <a class="post-item-link" href="/2022/06/07/fakespot-solves-nlps-most-complex-problem" data-date="06-07">
-          Fakespot solves one of NLP&#39;s most complex problems
-        </a>
-        
-        <p class="post-description">A generative model that reads the reviews for you and writes the pros and cons.</p>
-        
-        <div class="post-item-meta">
-          June 7, 2022
-          /
-          
-          
-          
-          2 minute read
-          
-        </div>
-        
-        <div class="post-item-tags">
-          
-          <a class="post-item-tag" href="/tags#fakespot">fakespot</a>
-          
-          <a class="post-item-tag" href="/tags#ai">ai</a>
-          
-        </div>
-        
-      </div>
-    </div>
-  </li>
-  
-  <li class="post-list-item" data-tags="philosophy engineering">
-    <div class="post-item-content">
-      
-      
-      
-      <div class="post-thumbnail">
-        <img src="/assets/img/thumbs/hourglass.jpg" alt="Revising the Lindy Effect" class="post-thumbnail-img" loading="lazy" decoding="async">
-      </div>
-      
-      <div class="post-item-text">
-        
-        <a class="post-item-link" href="/2022/04/11/revising-the-lindy-effect" data-date="04-11">
-          Revising the Lindy Effect
-        </a>
-        
-        <p class="post-description">The Lindy Effect is missing two variables that decide what actually survives, entropy and trust.</p>
-        
-        <div class="post-item-meta">
-          April 11, 2022
-          /
-          
-          
-          
-          3 minute read
-          
-        </div>
-        
-        <div class="post-item-tags">
-          
-          <a class="post-item-tag" href="/tags#philosophy">philosophy</a>
-          
-          <a class="post-item-tag" href="/tags#engineering">engineering</a>
-          
-        </div>
-        
-      </div>
-    </div>
-  </li>
-  
-  <li class="post-list-item" data-tags="books philosophy">
-    <div class="post-item-content">
-      
-      
-      
-      <div class="post-thumbnail">
-        <img src="/assets/img/thumbs/birth.jpg" alt="Favorite Books of 2021" class="post-thumbnail-img" loading="lazy" decoding="async">
-      </div>
-      
-      <div class="post-item-text">
-        
-        <a class="post-item-link" href="/2021/12/29/favorite-books-of-2021" data-date="12-29">
-          Favorite Books of 2021
-        </a>
-        
-        <p class="post-description">Five books that changed how I think about culture, war, consciousness, time and prosperity.</p>
-        
-        <div class="post-item-meta">
-          December 29, 2021
-          /
-          
-          
-          
-          8 minute read
-          
-        </div>
-        
-        <div class="post-item-tags">
-          
-          <a class="post-item-tag" href="/tags#books">books</a>
-          
-          <a class="post-item-tag" href="/tags#philosophy">philosophy</a>
-          
-        </div>
-        
-      </div>
-    </div>
-  </li>
-  
-  <li class="post-list-item" data-tags="fakespot">
-    <div class="post-item-content">
-      
-      
-      
-      <div class="post-thumbnail">
-        <img src="/assets/img/thumbs/onemill.jpg" alt="1 million active installs!" class="post-thumbnail-img" loading="lazy" decoding="async">
-      </div>
-      
-      <div class="post-item-text">
-        
-        <a class="post-item-link" href="/2021/12/20/one-million-installs" data-date="12-20">
-          1 million active installs!
-        </a>
-        
-        <p class="post-description">One million active installs, and 1.8 billion Fakespot Grades shown in 2021.</p>
-        
-        <div class="post-item-meta">
-          December 20, 2021
-          /
-          
-          
-          
-          1 minute read
-          
-        </div>
-        
-        <div class="post-item-tags">
-          
-          <a class="post-item-tag" href="/tags#fakespot">fakespot</a>
-          
-        </div>
-        
-      </div>
-    </div>
-  </li>
-  
-  <li class="post-list-item" data-tags="fake-reviews">
-    <div class="post-item-content">
-      
-      
-      
-      <div class="post-thumbnail">
-        <img src="/assets/img/thumbs/north_star.jpg" alt="The Truth Behind the Stars" class="post-thumbnail-img" loading="lazy" decoding="async">
-      </div>
-      
-      <div class="post-item-text">
-        
-        <a class="post-item-link" href="/2021/08/24/the-truth-behind-the-stars" data-date="08-24">
-          The Truth Behind the Stars
-        </a>
-        
-        <p class="post-description">Are those stars trustworthy?</p>
-        
-        <div class="post-item-meta">
-          August 24, 2021
-          /
-          
-          
-          
-          4 minute read
-          
-        </div>
-        
-        <div class="post-item-tags">
-          
-          <a class="post-item-tag" href="/tags#fake-reviews">fake-reviews</a>
-          
-        </div>
-        
-      </div>
-    </div>
-  </li>
-  
-  <li class="post-list-item" data-tags="fakespot">
-    <div class="post-item-content">
-      
-      <div class="post-item-text">
-        
-        <a class="post-item-link" href="/2021/07/23/one-week-update-after-app-takedown" data-date="07-23">
-          One week update after app takedown
-        </a>
-        
-        <p class="post-description">A week after Amazon had our iOS app pulled, here is what we learned.</p>
-        
-        <div class="post-item-meta">
-          July 23, 2021
-          /
-          
-          
-          
-          1 minute read
-          
-        </div>
-        
-        <div class="post-item-tags">
-          
-          <a class="post-item-tag" href="/tags#fakespot">fakespot</a>
-          
-        </div>
-        
-      </div>
-    </div>
-  </li>
-  
-  <li class="post-list-item" data-tags="fakespot fake-reviews">
-    <div class="post-item-content">
-      
-      <div class="post-item-text">
-        
-        <a class="post-item-link" href="/2021/07/19/dear-jeff" data-date="07-19">
-          Dear Jeff,
-        </a>
-        
-        <p class="post-description">An open letter to Jeff Bezos.</p>
-        
-        <div class="post-item-meta">
-          July 19, 2021
-          /
-          
-          
-          
-          3 minute read
-          
-        </div>
-        
-        <div class="post-item-tags">
-          
-          <a class="post-item-tag" href="/tags#fakespot">fakespot</a>
-          
-          <a class="post-item-tag" href="/tags#fake-reviews">fake-reviews</a>
-          
-        </div>
-        
-      </div>
-    </div>
-  </li>
-  
-  <li class="post-list-item" data-tags="fake-reviews philosophy">
-    <div class="post-item-content">
-      
-      
-      
-      <div class="post-thumbnail">
-        <img src="/assets/img/thumbs/w.jpg" alt="The Information Asymmetry platforms" class="post-thumbnail-img" loading="lazy" decoding="async">
-      </div>
-      
-      <div class="post-item-text">
-        
-        <a class="post-item-link" href="/2021/07/06/the-information-asymmetry-platforms" data-date="07-06">
-          The Information Asymmetry platforms
-        </a>
-        
-        <p class="post-description">Platforms like Amazon have caused information asymmetry to dramatically shift for the consumer. Read more to find out why.</p>
-        
-        <div class="post-item-meta">
-          July 6, 2021
-          /
-          
-          
-          
-          4 minute read
-          
-        </div>
-        
-        <div class="post-item-tags">
-          
-          <a class="post-item-tag" href="/tags#fake-reviews">fake-reviews</a>
-          
-          <a class="post-item-tag" href="/tags#philosophy">philosophy</a>
-          
-        </div>
-        
-      </div>
-    </div>
-  </li>
-  
-  <li class="post-list-item" data-tags="fake-reviews">
-    <div class="post-item-content">
-      
-      
-      
-      <div class="post-thumbnail">
-        <img src="/assets/img/thumbs/dt1.jpg" alt="Amazon Fake Review Data Breach" class="post-thumbnail-img" loading="lazy" decoding="async">
-      </div>
-      
-      <div class="post-item-text">
-        
-        <a class="post-item-link" href="/2021/05/10/amazon-fake-review-data-breach" data-date="05-10">
-          Amazon Fake Review Data Breach
-        </a>
-        
-        <p class="post-description">A leak exposed millions of records tying sellers to fake reviews. It surprised no one here.</p>
-        
-        <div class="post-item-meta">
-          May 10, 2021
-          /
-          
-          
-          
-          3 minute read
-          
-        </div>
-        
-        <div class="post-item-tags">
-          
-          <a class="post-item-tag" href="/tags#fake-reviews">fake-reviews</a>
-          
-        </div>
-        
-      </div>
-    </div>
-  </li>
-  
-  <li class="post-list-item" data-tags="fake-reviews">
-    <div class="post-item-content">
-      
-      
-      
-      <div class="post-thumbnail">
-        <img src="/assets/img/thumbs/hp2.jpg" alt="Who is buying your influence in 2021?" class="post-thumbnail-img" loading="lazy" decoding="async">
-      </div>
-      
-      <div class="post-item-text">
-        
-        <a class="post-item-link" href="/2021/01/04/who-is-buying-your-influence-in-2021" data-date="01-04">
-          Who is buying your influence in 2021?
-        </a>
-        
-        <p class="post-description">Money can buy power, comfort and land. It can also buy your influence, and it does.</p>
-        
-        <div class="post-item-meta">
-          January 4, 2021
-          /
-          
-          
-          
-          2 minute read
-          
-        </div>
-        
-        <div class="post-item-tags">
-          
-          <a class="post-item-tag" href="/tags#fake-reviews">fake-reviews</a>
-          
-        </div>
-        
-      </div>
-    </div>
-  </li>
-  
-  <li class="post-list-item" data-tags="fake-reviews">
-    <div class="post-item-content">
-      
-      
-      
-      <div class="post-thumbnail">
-        <img src="/assets/img/thumbs/fakespot_avg_graph.jpg" alt="Let&#39;s talk about fake reviews - part 1" class="post-thumbnail-img" loading="lazy" decoding="async">
-      </div>
-      
-      <div class="post-item-text">
-        
-        <a class="post-item-link" href="/2020/10/19/lets-talk-about-fake-reviews-part-1" data-date="10-19">
-          Let&#39;s talk about fake reviews - part 1
-        </a>
-        
-        <p class="post-description">The state of fake reviews and eCommerce fraud after 5 years of analysis at Fakespot</p>
-        
-        <div class="post-item-meta">
-          October 19, 2020
-          /
-          
-          
-          
-          4 minute read
-          
-        </div>
-        
-        <div class="post-item-tags">
-          
-          <a class="post-item-tag" href="/tags#fake-reviews">fake-reviews</a>
-          
-        </div>
-        
-      </div>
-    </div>
-  </li>
-  
-  <li class="post-list-item" data-tags="fakespot ai">
-    <div class="post-item-content">
-      
-      
-      
-      <div class="post-thumbnail">
-        <img src="/assets/img/thumbs/fakespot_highlights.jpg" alt="Fakespot Highlights - AI powered summaries" class="post-thumbnail-img" loading="lazy" decoding="async">
-      </div>
-      
-      <div class="post-item-text">
-        
-        <a class="post-item-link" href="/2020/09/29/fakespot-highlights-ai-powered-summaries" data-date="09-29">
-          Fakespot Highlights - AI powered summaries
-        </a>
-        
-        <p class="post-description">Fakespot Highlights, now released on Fakespot.com, uses state of the art machine learning and NLP to summarize important points about a product</p>
-        
-        <div class="post-item-meta">
-          September 29, 2020
-          /
-          
-          
-          
-          2 minute read
-          
-        </div>
-        
-        <div class="post-item-tags">
-          
-          <a class="post-item-tag" href="/tags#fakespot">fakespot</a>
-          
-          <a class="post-item-tag" href="/tags#ai">ai</a>
-          
-        </div>
-        
-      </div>
-    </div>
-  </li>
-  
-  <li class="post-list-item" data-tags="fakespot">
-    <div class="post-item-content">
-      
-      
-      
-      <div class="post-thumbnail">
-        <img src="/assets/img/thumbs/guard_ebay_counterfeit.jpg" alt="Fakespot now supports eBay" class="post-thumbnail-img" loading="lazy" decoding="async">
-      </div>
-      
-      <div class="post-item-text">
-        
-        <a class="post-item-link" href="/2020/08/03/fakespot-now-supports-ebay-detect-fake-ebay-sellers" data-date="08-03">
-          Fakespot now supports eBay
-        </a>
-        
-        <p class="post-description">Fakespot Guard now flags counterfeit sellers and shipping fraud on eBay.</p>
-        
-        <div class="post-item-meta">
-          August 3, 2020
-          /
-          
-          
-          
-          1 minute read
-          
-        </div>
-        
-        <div class="post-item-tags">
-          
-          <a class="post-item-tag" href="/tags#fakespot">fakespot</a>
-          
-        </div>
-        
-      </div>
-    </div>
-  </li>
-  
-  <li class="post-list-item" data-tags="fakespot">
-    <div class="post-item-content">
-      
-      
-      
-      <div class="post-thumbnail">
-        <img src="/assets/img/thumbs/guard.jpg" alt="Introducing - Fakespot Guardian" class="post-thumbnail-img" loading="lazy" decoding="async">
-      </div>
-      
-      <div class="post-item-text">
-        
-        <a class="post-item-link" href="/2020/06/15/introducing-fakespot-guardian" data-date="06-15">
-          Introducing - Fakespot Guardian
-        </a>
-        
-        <p class="post-description">Announcing Fakespot Guardian, detecting the bad sellers behind counterfeits and scams.</p>
-        
-        <div class="post-item-meta">
-          June 15, 2020
-          /
-          
-          
-          
-          1 minute read
-          
-        </div>
-        
-        <div class="post-item-tags">
-          
-          <a class="post-item-tag" href="/tags#fakespot">fakespot</a>
-          
-        </div>
-        
-      </div>
-    </div>
-  </li>
-  
-  <li class="post-list-item" data-tags="philosophy">
-    <div class="post-item-content">
-      
-      
-      
-      <div class="post-thumbnail">
-        <img src="/assets/img/thumbs/post-3.jpg" alt="Reflections" class="post-thumbnail-img" loading="lazy" decoding="async">
-      </div>
-      
-      <div class="post-item-text">
-        
-        <a class="post-item-link" href="/2020/03/17/reflections" data-date="03-17">
-          Reflections
-        </a>
-        
-        <p class="post-description">Marcus Aurelius led Rome through a plague that killed a third of the empire. This too shall pass.</p>
-        
-        <div class="post-item-meta">
-          March 17, 2020
-          /
-          
-          
-          
-          2 minute read
-          
-        </div>
-        
-        <div class="post-item-tags">
-          
-          <a class="post-item-tag" href="/tags#philosophy">philosophy</a>
-          
-        </div>
-        
-      </div>
-    </div>
-  </li>
-  
-  <li class="post-list-item" data-tags="ai philosophy">
-    <div class="post-item-content">
-      
-      
-      
-      <div class="post-thumbnail">
-        <img src="/assets/img/thumbs/post-2.jpg" alt="Biased, by design" class="post-thumbnail-img" loading="lazy" decoding="async">
-      </div>
-      
-      <div class="post-item-text">
-        
-        <a class="post-item-link" href="/2019/08/25/biased-by-design" data-date="08-25">
-          Biased, by design
-        </a>
-        
-        <p class="post-description">We built courts to remove human bias. Now we are building AI that inherits it.</p>
-        
-        <div class="post-item-meta">
-          August 25, 2019
-          /
-          
-          
-          
-          4 minute read
-          
-        </div>
-        
-        <div class="post-item-tags">
-          
-          <a class="post-item-tag" href="/tags#ai">ai</a>
-          
-          <a class="post-item-tag" href="/tags#philosophy">philosophy</a>
-          
-        </div>
-        
-      </div>
-    </div>
-  </li>
-  
-  <li class="post-list-item" data-tags="philosophy engineering">
-    <div class="post-item-content">
-      
-      
-      
-      <div class="post-thumbnail">
-        <img src="/assets/img/thumbs/post-1.jpg" alt="De chao, ordo" class="post-thumbnail-img" loading="lazy" decoding="async">
-      </div>
-      
-      <div class="post-item-text">
-        
-        <a class="post-item-link" href="/2019/08/04/de-chao-ordo" data-date="08-04">
-          De chao, ordo
-        </a>
-        
-        <p class="post-description">What Vitruvius and the Pantheon taught me about building software that lasts.</p>
-        
-        <div class="post-item-meta">
-          August 4, 2019
-          /
-          
-          
-          
-          4 minute read
-          
-        </div>
-        
-        <div class="post-item-tags">
-          
-          <a class="post-item-tag" href="/tags#philosophy">philosophy</a>
-          
-          <a class="post-item-tag" href="/tags#engineering">engineering</a>
-          
-        </div>
-        
-      </div>
-    </div>
-  </li>
-  
-</ul>
-
-<!-- Add subscription form -->
+<section class="home-intro" aria-label="About Saoud Khalifah">
+  <p>
+    I am the Co-Founder, CEO and CTO of <a href="https://ciphero.ai">Ciphero</a>, an AI security company.
+  </p>
+  <p>
+    Before Ciphero, I founded Fakespot, a consumer AI company that detected fake reviews and scams on eCommerce platforms.
+  </p>
+  <p>
+    I write about software, security, AI, philosophy and startups. Outside of work, I <a href="/music">produce music/songwrite</a>, build AI models for everyday life, run and lift weights at the gym. I am also a big fan of ancient philosophy, from Plato to the Stoics.
+  </p>
+</section>
 
 
-<br><br>
+<section aria-labelledby="home-writing">
+  <h2 class="section-title" id="home-writing">Writing</h2>
+  <ul class="links home-writing-list">
+    
+    <li><a href="/2026/12/15/verified-is-not-the-same-as-safe">Verified Is Not the Same as Safe</a> <span class="links-meta">(Dec&nbsp;2026)</span><span class="links-note">A hijacked MCP server shipped malware with valid provenance. Ciphero&#39;s Cassandra detected it 22 seconds after it was published.</span></li>
+    
+    <li><a href="/2026/11/02/the-extension-was-replaced-the-backdoor-stayed">The Extension Was Replaced. The Backdoor Stayed.</a> <span class="links-meta">(Nov&nbsp;2026)</span><span class="links-note">What the backdoored Claude Code extension in Cursor&#39;s marketplace leaves behind, and a free way to check your machine.</span></li>
+    
+    <li><a href="/2026/10/26/a-3d-model-is-a-payload-too">A 3D Model Is a Payload Too</a> <span class="links-meta">(Oct&nbsp;2026)</span><span class="links-note">CVE-2026-112565: an integer overflow in Apple&#39;s Model I/O, fixed across iOS, macOS and visionOS.</span></li>
+    
+    <li><a href="/2026/08/10/the-model-is-the-payload">The Model Is the Payload</a> <span class="links-meta">(Aug&nbsp;2026)</span><span class="links-note">A crafted .tflite model corrupts memory before a single token is generated.</span></li>
+    
+    <li><a href="/2026/08/04/introducing-orpheus">Introducing Orpheus: Security for AI Coding Agents</a> <span class="links-meta">(Aug&nbsp;2026)</span><span class="links-note">Making the non-deterministic, deterministic.</span></li>
+    
+    <li><a href="/2026/02/02/the-new-botnet-powered-by-your-personal-ai-assistants">The New Botnet: Powered by Your Personal AI Assistants</a> <span class="links-meta">(Feb&nbsp;2026)</span><span class="links-note">The AI era is being built with an &quot;implement first, security last&quot; methodology.</span></li>
+    
+  </ul>
+  <p class="more"><a href="/writing">All 28 posts</a></p>
+</section>
+
+<section aria-labelledby="home-research">
+  <h2 class="section-title" id="home-research">Research</h2>
+  <ul class="links">
+    
+    <li><a href="https://support.apple.com/en-us/149526">CVE-2026-112565: integer overflow in Model I/O</a> <span class="links-meta">(Apple,&nbsp;2026)</span></li>
+    
+    <li><a href="https://github.com/tensorflow/tensorflow/issues/124982">TensorFlow Lite: heap buffer overflow at model load</a> <span class="links-meta">(Google,&nbsp;2026)</span></li>
+    
+    <li><a href="https://github.com/ossf/malicious-packages/pull/1939">zotero-mcp-server 0.18.1: a hijacked MCP server with valid provenance</a> <span class="links-meta">(OpenSSF,&nbsp;2026)</span></li>
+    
+    <li><a href="https://aclanthology.org/2025.findings-emnlp.1004/">SENTRA: Selected-Next-Token Transformer for LLM Text Detection</a> <span class="links-meta">(EMNLP,&nbsp;2025)</span></li>
+    
+  </ul>
+  <p class="more"><a href="/research">All research and disclosures</a></p>
+</section>
+
+<section aria-labelledby="home-press">
+  <h2 class="section-title" id="home-press">Press</h2>
+  <ul class="links">
+    
+    <li><a href="https://www.youtube.com/watch?v=MSz9acsaLN0&t=90s">Health officials warn of rise in fake vaccine cards</a> <span class="links-meta">(Good&nbsp;Morning&nbsp;America,&nbsp;2021)</span></li>
+    
+    <li><a href="https://www.nytimes.com/2021/04/08/technology/vaccine-card-scam.html">Online Scammers Have a New Offer for You: Vaccine Cards</a> <span class="links-meta">(The&nbsp;New&nbsp;York&nbsp;Times,&nbsp;2021)</span></li>
+    
+    <li><a href="https://www.ft.com/content/0280592d-0adf-4dcb-a831-4f8a85f414bc">Thousands of fraudsters are selling via Shopify, analysis finds</a> <span class="links-meta">(Financial&nbsp;Times,&nbsp;2020)</span></li>
+    
+    <li><a href="https://www.youtube.com/watch?v=Mq_Ksga9uHY&t=15s">Why Amazon has a fake review problem</a> <span class="links-meta">(CNBC,&nbsp;2020)</span></li>
+    
+    <li><a href="https://www.wsj.com/articles/black-friday-shoppers-beware-of-fake-five-star-reviews-11574937001">Black Friday Shoppers: Beware of Fake Five-Star Reviews</a> <span class="links-meta">(The&nbsp;Wall&nbsp;Street&nbsp;Journal,&nbsp;2019)</span></li>
+    
+    <li><a href="https://www.youtube.com/watch?v=Yg3f8cxrtkE&t=130s">Fake reviews on TripAdvisor</a> <span class="links-meta">(BBC&nbsp;One,&nbsp;2018)</span></li>
+    
+  </ul>
+  <p class="more"><a href="/press">All 137 interviews and articles</a></p>
+</section>
+
+
+
 
     </div>
     <script type="text/javascript">
@@ -1084,17 +181,13 @@
 
 </main>
 
+
 <footer class="site-footer">
     <div class="wrapper">
         <div class="footer-content">
-            <div class="footer-logo">
-                <img src="/assets/img/sklogo.png" alt="SK Logo" class="footer-logo-img" />
-            </div>
-            
             
             <div class="footer-subscribe">
-                <h4>Stay Updated</h4>
-                <p>Subscribe to get the latest posts and updates.</p>
+                <p>Get new posts by email.</p>
                 <form action="https://saoudkhalifah.substack.com/api/v1/free?nojs=true" method="post" target="_blank">
                     
                     <input type="hidden" name="first_url" value="https://saoudkhalifah.com">
@@ -1102,45 +195,23 @@
                     <input type="hidden" name="source" value="footer">
                     
                     <div class="form-group">
-                        <input type="email" name="email" placeholder="Your email address" required>
+                        <input type="email" name="email" placeholder="Your email address" aria-label="Email address" required>
                         <button type="submit">Subscribe</button>
                     </div>
                 </form>
             </div>
             
-            
-            <div class="social-links">
-                <a class="social-link" href="https://www.linkedin.com/in/saoud-khalifah/" aria-label="LinkedIn">
-                    <i class="icon-linkedin"></i>
-                </a>
-                <a class="social-link" href="https://www.twitter.com/SaoudKhalifah" aria-label="Twitter">
-                    <i class="icon-twitter"></i>
-                </a>
-                <a class="social-link social-rss" href="/feed.xml" target="_blank" aria-label="RSS Feed">
-                    <i class="icon-rss"></i>
-                </a>
-            </div>
-            
-            <div class="credits">
-                2026 © Saoud Khalifah
-            </div>
+
+            <ul class="footer-links">
+                <li class="credits">2026 &copy; Saoud Khalifah</li>
+                <li><a href="https://www.linkedin.com/in/saoud-khalifah/">LinkedIn</a></li>
+                <li><a href="https://www.twitter.com/SaoudKhalifah">X</a></li>
+                <li><a href="https://github.com/saouddk">GitHub</a></li>
+                <li><a href="/feed.xml">RSS</a></li>
+            </ul>
         </div>
     </div>
 </footer>
-
-
-<script>
-    (function(elements) {
-        var elements = Array.prototype.slice.call(document.getElementsByClassName('baseline-fix'));
-        for (var i = 0; i != elements.length; i++) {
-            var el = elements[i];
-            el.innerHTML = el.innerHTML.replace(/[\u2000-\u206e⸀-\u2e7e⺀-\u2efe⼀-\u2fde⿰-\u2ffe\u3000-〾\u3040-ゞ゠-ヾ\u3100-\u312e\u3130-ㆎ㆐-㆞ㆠ-\u31be㇀-\u31eeㇰ-ㇾ㈀-㋾㌀-㏾㐀-\u4dbe一-\u9ffe\ua960-\ua97e가-\ud7ae\ud7b0-\ud7fe豈-\ufafe︰-﹎\uff00-￮]|[\ud840-\ud868\ud86a-\ud86c][\udc00-\udfff]|\ud82c[\udc00-\udcfe]|\ud869[\udc00-\udede\udf00-\udfff]|\ud86d[\udc00-\udf3e\udf40-\udfff]|\ud86e[\udc00-\udc1e]|\ud87e[\udc00-\ude1e]/g, function (ch) {
-                return '<span class="baseline-fix-block">' + ch + '<' + '/span>';
-            });
-            el.classList.remove('baseline-fix');
-        }
-    })(Array.prototype.slice.call(document.getElementsByClassName('baseline-fix')));
-</script>
 
 
 <script src="/assets/js/main.js"></script>

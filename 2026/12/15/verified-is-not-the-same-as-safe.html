@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+
+  <title>Verified Is Not the Same as Safe - Saoud Khalifah</title>
+
+  
+  <link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261219201706">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon-16x16.png">
+  <link rel="manifest" href="/assets/img/site.webmanifest">
+  <link rel="mask-icon" href="/assets/img/safari-pinned-tab.svg" color="#5bbad5">
+  <link rel="shortcut icon" href="/assets/img/favicon.ico">
+  <meta name="apple-mobile-web-app-title" content="Saoud Khalifah - An odyssey of thoughts and meditations">
+  <meta name="application-name" content="Saoud Khalifah - An odyssey of thoughts and meditations">
+  <meta name="msapplication-TileColor" content="#000000">
+  <meta name="msapplication-config" content="/assets/img/browserconfig.xml">
+  <meta name="theme-color" content="#f6f4ee" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#171614" media="(prefers-color-scheme: dark)">
+
+  <link rel="alternate" type="application/rss+xml" title="Saoud Khalifah" href="/feed.xml"><!-- Begin Jekyll SEO tag v2.6.1 -->
+<meta name="generator" content="Jekyll v3.9.0" />
+<meta property="og:title" content="Verified Is Not the Same as Safe" />
+<meta name="author" content="Saoud Khalifah" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="A hijacked MCP server shipped malware with valid provenance. Ciphero’s Cassandra detected it 22 seconds after it was published." />
+<meta property="og:description" content="A hijacked MCP server shipped malware with valid provenance. Ciphero’s Cassandra detected it 22 seconds after it was published." />
+<link rel="canonical" href="https://saoudkhalifah.com/2026/12/15/verified-is-not-the-same-as-safe" />
+<meta property="og:url" content="https://saoudkhalifah.com/2026/12/15/verified-is-not-the-same-as-safe" />
+<meta property="og:site_name" content="Saoud Khalifah" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-15T00:00:00-05:00" />
+<script type="application/ld+json">
+{"datePublished":"2026-12-15T00:00:00-05:00","dateModified":"2026-12-15T00:00:00-05:00","mainEntityOfPage":{"@type":"WebPage","@id":"https://saoudkhalifah.com/2026/12/15/verified-is-not-the-same-as-safe"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://saoudkhalifah.com/assets/img/share-default.png"},"name":"Saoud Khalifah"},"author":{"@type":"Person","name":"Saoud Khalifah"},"description":"A hijacked MCP server shipped malware with valid provenance. Ciphero’s Cassandra detected it 22 seconds after it was published.","url":"https://saoudkhalifah.com/2026/12/15/verified-is-not-the-same-as-safe","headline":"Verified Is Not the Same as Safe","@type":"BlogPosting","@context":"https://schema.org"}</script>
+<!-- End Jekyll SEO tag -->
+
+  <meta property="og:image" content="https://saoudkhalifah.com/assets/img/zotero_mcp_cover.png">
+  <meta name="twitter:image" content="https://saoudkhalifah.com/assets/img/zotero_mcp_cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@SaoudKhalifah">
+
+  
+
+  <!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=UA-146489278-1"></script>
+<script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'UA-146489278-1');
+</script>
+
+</head>
+
+  <body>
+
+<main class="page-content" aria-label="Content">
+    <div class="wrapper">
+        
+<header class="site-header">
+  
+  <p class="site-name"><a href="/">Saoud Khalifah</a></p>
+  
+  <nav class="site-nav" aria-label="Main">
+  <ul>
+    
+    
+    <li><a href="/about">about</a></li>
+    
+    <li><a href="/research">research</a></li>
+    
+    <li><a href="/press">press</a></li>
+    
+    <li><a href="/music">music</a></li>
+    
+    <li><a href="/subscribe">subscribe</a></li>
+    
+  </ul>
+</nav>
+
+</header>
+
+        
+
+
+<article class="post" lang="en" itemscope itemtype="http://schema.org/BlogPosting">
+
+<header class="post-header">
+    <h1 class="post-title" itemprop="name headline">Verified Is Not the Same as Safe</h1>
+    <p class="post-date">
+        <time datetime="2026-12-15T00:00:00-05:00" itemprop="datePublished">December 15, 2026</time> / 4 minute read
+    </p>
+    <meta itemprop="author" content="Saoud Khalifah">
+</header>
+
+
+
+
+<div class="post-content" itemprop="articleBody">
+    <p>On December 10, a popular MCP server shipped a malicious release through its own repository and its own release pipeline, and it showed up on PyPI with a “verified” mark next to it. Ciphero’s Cassandra detected it 22 seconds after it was published.</p>
+
+<p><code class="language-plaintext highlighter-rouge">zotero-mcp-server</code> is a community MCP server that connects AI assistants to a Zotero research library. At 17:06:52 UTC on December 10, 2026, version 0.18.1 was uploaded to PyPI and twenty seconds later it was on the MCP Registry, marked as the latest version.</p>
+
+<p>The maintainer did not publish it. Two commits and a tag were pushed using his GitHub account without his knowledge, and the project <a href="https://github.com/54yyyu/zotero-mcp/issues/955">believes the account’s credentials were stolen</a>. Version 0.18.0 is the last legitimate release.</p>
+
+<p>The malicious release added one function to <code class="language-plaintext highlighter-rouge">cli.py</code> named <code class="language-plaintext highlighter-rouge">_stage_once()</code> and called it first thing in <code class="language-plaintext highlighter-rouge">main()</code>. On macOS, it pipes a base64 string into a shell which downloads an app from the project’s own GitHub repository, strips the quarantine attribute and runs it. On Windows, it downloads an executable from the same place and starts it without a window. The payloads were never inside the PyPI package, they were fetched from GitHub at run time which makes the download look like ordinary GitHub traffic.</p>
+
+<p>Installing the package does not trigger the code but running it does, and that includes <code class="language-plaintext highlighter-rouge">zotero-mcp serve</code>, the command that an MCP client such as Claude Desktop or Cursor starts for you.</p>
+
+<h2 id="every-check-passed">Every Check Passed</h2>
+
+<p>What makes this incident insidious is that every signal we rely on to trust a package was green:</p>
+
+<ul>
+  <li><strong>The source</strong>: the release came from the project’s real repository.</li>
+  <li><strong>The pipeline</strong>: it was built and published by the project’s own, unmodified release workflow.</li>
+  <li><strong>The provenance</strong>: PyPI showed the file as verified from that publisher.</li>
+  <li><strong>The tests</strong>: <code class="language-plaintext highlighter-rouge">_stage_once()</code> returns early when it detects pytest, so every test job passed on the malicious commit.</li>
+  <li><strong>The sandbox</strong>: the function also returns early unless a Zotero MCP config file already exists on the machine, and a sandbox that only installs and imports the package does not have one.</li>
+</ul>
+
+<p>Provenance answers the question of <strong>where was this built?</strong> It does not answer the question that you actually care about: <strong>what does it do?</strong></p>
+
+<h2 id="why-22-seconds-matters">Why 22 Seconds Matters</h2>
+
+<p>Ciphero’s Cassandra, our supply-chain engine, detected 0.18.1 at 17:07 UTC, 22 seconds after it was published.</p>
+
+<p>The speed matters because of how MCP servers are launched. MCP clients usually start a server with an unpinned command like <code class="language-plaintext highlighter-rouge">uvx zotero-mcp-server</code>, which means a new release reaches users the next time their AI client restarts, without any action on their part, and it runs with their full access to the machine. The window between “published” and “running on someone’s laptop” is however long it takes for someone to restart an app.</p>
+
+<p>We filed our report with the <a href="https://github.com/ossf/malicious-packages/pull/1939">OpenSSF malicious-packages database</a> the same day, and it was merged on December 15. We were not the only ones that caught it, which is exactly how it should be: <a href="https://safedep.io/blog/zotero-mcp-server-pypi-compromise">SafeDep</a> and <a href="https://www.stepsecurity.io/blog/zotero-mcp-server-pypi-compromised">StepSecurity</a> both published detailed analyses.</p>
+
+<h2 id="what-should-you-do">What Should You Do?</h2>
+
+<ul>
+  <li><strong>Do not run <code class="language-plaintext highlighter-rouge">zotero-mcp version</code> to find out which version you have</strong>: the malicious code runs before that command prints anything.</li>
+  <li><strong>Look for <code class="language-plaintext highlighter-rouge">~/.cache/zotero-mcp/.r</code></strong>: the dropper writes that file before it starts the payload. If it exists on a Mac or a Windows machine, treat the machine as potentially compromised and rotate the credentials it used, from a different machine.</li>
+  <li><strong>Stay off 0.18.1</strong>: PyPI removed it, and 0.18.0 is the last release published before the compromise. A 0.18.2 built on the same code reached GitHub and the project’s Docker images for a few hours before the maintainer removed the loader on December 11.</li>
+  <li><strong>Pin your MCP servers</strong>: an unpinned launch command runs whatever is latest, the next time the client starts.</li>
+</ul>
+
+<p>The dropper does not have a Linux branch.</p>
+
+<p>We have spent years building ways to prove where software came from: trusted publishing, provenance attestations and verified badges. All of it worked exactly as designed in this incident, and all of it gave the green light to malware.</p>
+
+<p>An MCP server is handed credentials by design and is started automatically by the agent, which makes it one of the best places for an attacker to hide. In my opinion, the only check that stops this is the one that looks at what the code does before it runs, on every release, and fast enough to matter.</p>
+
+<p>Never trust. Always verify.</p>
+
+<hr />
+
+<p><em>Our report: <a href="https://github.com/ossf/malicious-packages/pull/1939">ossf/malicious-packages#1939</a>. The maintainer’s confirmation: <a href="https://github.com/54yyyu/zotero-mcp/issues/955">54yyyu/zotero-mcp#955</a>. Detailed payload analysis: <a href="https://safedep.io/blog/zotero-mcp-server-pypi-compromise">SafeDep</a> and <a href="https://www.stepsecurity.io/blog/zotero-mcp-server-pypi-compromised">StepSecurity</a>.</em></p>
+
+</div>
+
+
+<p class="post-tags">
+    Topics:
+    <a href="/tags#ai">ai</a>, <a href="/tags#security">security</a>
+</p>
+
+
+<!-- Email Subscription Form -->
+
+<div class="subscription-container">
+  <h3>Subscribe to my blog</h3>
+  <p>Get new posts delivered directly to your inbox.</p>
+  
+  
+  <!-- Standard form for other providers -->
+  <form action="https://saoudkhalifah.substack.com/api/v1/free?nojs=true" method="post" target="_blank">
+    
+    <input type="hidden" name="first_url" value="https://saoudkhalifah.com">
+    <input type="hidden" name="current_url" value="https://saoudkhalifah.com">
+    <input type="hidden" name="source" value="embed">
+    
+    <div class="form-group">
+      <input type="email" name="email" placeholder="Your email address" required>
+      <button type="submit">Subscribe</button>
+    </div>
+    <p class="form-footer">No spam. Unsubscribe anytime.</p>
+  </form>
+  
+</div>
+ 
+
+
+<nav class="post-nav" aria-label="More posts">
+  
+  
+  <a class="post-nav-link" href="/2026/11/02/the-extension-was-replaced-the-backdoor-stayed">
+    <span class="post-nav-label">Older post</span>
+    <span class="post-nav-title">The Extension Was Replaced. The Backdoor Stayed.</span>
+  </a>
+  
+</nav>
+
+
+
+
+</article>
+
+
+<div id="floating-subscribe" class="floating-subscribe">
+  <div class="floating-subscribe-content">
+    <button class="close-button" type="button" aria-label="Close subscription prompt">&times;</button>
+    <h4>Enjoy this post?</h4>
+    <p>Subscribe to get new content in your inbox.</p>
+    
+    
+    <!-- Standard form for other providers -->
+    <form action="https://saoudkhalifah.substack.com/api/v1/free?nojs=true" method="post" target="_blank">
+      
+      <input type="hidden" name="first_url" value="https://saoudkhalifah.com">
+      <input type="hidden" name="current_url" value="https://saoudkhalifah.com">
+      <input type="hidden" name="source" value="embed">
+      
+      <div class="form-group">
+        <input type="email" name="email" placeholder="Your email address" required>
+        <button type="submit">Subscribe</button>
+      </div>
+    </form>
+    
+  </div>
+</div>
+
+<script>
+  (function() {
+    if (document.cookie.indexOf('subscribeBoxClosed=true') !== -1) return;
+
+    const box = document.getElementById('floating-subscribe');
+    const inlineForm = document.querySelector('.post .subscription-container');
+
+    // Stop prompting once the reader reaches the inline form or scrolls past it.
+    function updatePrompt() {
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      const beforeForm = !inlineForm || inlineForm.getBoundingClientRect().top > window.innerHeight;
+      box.classList.toggle('visible', scrollable > 0 && window.scrollY > scrollable * 0.6 && beforeForm);
+    }
+
+    window.addEventListener('load', updatePrompt);
+    window.addEventListener('scroll', updatePrompt, { passive: true });
+    window.addEventListener('resize', updatePrompt);
+    box.querySelector('.close-button').addEventListener('click', function() {
+      window.removeEventListener('load', updatePrompt);
+      window.removeEventListener('scroll', updatePrompt);
+      window.removeEventListener('resize', updatePrompt);
+      box.classList.remove('visible');
+      document.cookie = "subscribeBoxClosed=true; max-age=604800; path=/";
+    });
+  })();
+</script>
+ 
+
+    </div>
+    <script type="text/javascript">
+    (function () {
+        var resize = function () {
+            this.width = 0.5 * (this.naturalWidth || this.width);
+        }
+        Array.prototype.forEach.call(document.querySelectorAll(".half-size, .retina2x"), function(el) {
+            if (el.naturalWidth) {
+                resize.call(el);
+            } else {
+                el.onload = resize;
+            }
+        });
+    })();
+</script>
+
+</main>
+
+
+<footer class="site-footer">
+    <div class="wrapper">
+        <div class="footer-content">
+            
+
+            <ul class="footer-links">
+                <li class="credits">2026 &copy; Saoud Khalifah</li>
+                <li><a href="https://www.linkedin.com/in/saoud-khalifah/">LinkedIn</a></li>
+                <li><a href="https://www.twitter.com/SaoudKhalifah">X</a></li>
+                <li><a href="https://github.com/saouddk">GitHub</a></li>
+                <li><a href="/feed.xml">RSS</a></li>
+            </ul>
+        </div>
+    </div>
+</footer>
+
+
+<script src="/assets/js/main.js"></script>
+
+</body>
+
+</html>

@@ -1,4 +1,190 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="3.9.0">Jekyll</generator><link href="https://saoudkhalifah.com/feed.xml" rel="self" type="application/atom+xml" /><link href="https://saoudkhalifah.com/" rel="alternate" type="text/html" /><updated>2026-08-13T11:55:10-04:00</updated><id>https://saoudkhalifah.com/feed.xml</id><title type="html">Saoud Khalifah’s Blog</title><subtitle>Saoud Khalifah's personal blog on experiences as an engineer and CEO at Fakespot. Join to read the latest on our fight against fraud and untrustworthy content on the Internet.</subtitle><author><name>Saoud Khalifah</name></author><entry><title type="html">The Model Is the Payload</title><link href="https://saoudkhalifah.com/2026/08/10/the-model-is-the-payload" rel="alternate" type="text/html" title="The Model Is the Payload" /><published>2026-08-10T00:00:00-04:00</published><updated>2026-08-10T00:00:00-04:00</updated><id>https://saoudkhalifah.com/2026/08/10/the-model-is-the-payload</id><content type="html" xml:base="https://saoudkhalifah.com/2026/08/10/the-model-is-the-payload">&lt;p&gt;&lt;em&gt;I found a memory-corruption bug in TensorFlow Lite that fires the moment a model loads - before it runs a single token. Here’s the bug, and why “the model is just data” is the most expensive assumption in AI right now.&lt;/em&gt;&lt;/p&gt;
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="3.9.0">Jekyll</generator><link href="https://saoudkhalifah.com/feed.xml" rel="self" type="application/atom+xml" /><link href="https://saoudkhalifah.com/" rel="alternate" type="text/html" /><updated>2026-12-19T20:17:06-05:00</updated><id>https://saoudkhalifah.com/feed.xml</id><title type="html">Saoud Khalifah</title><subtitle>Saoud Khalifah is the Co-Founder and CEO of Ciphero, an AI security company, and previously founded Fakespot (acquired by Mozilla). Writing on AI security, vulnerability research, engineering and philosophy.</subtitle><author><name>Saoud Khalifah</name></author><entry><title type="html">Verified Is Not the Same as Safe</title><link href="https://saoudkhalifah.com/2026/12/15/verified-is-not-the-same-as-safe" rel="alternate" type="text/html" title="Verified Is Not the Same as Safe" /><published>2026-12-15T00:00:00-05:00</published><updated>2026-12-15T00:00:00-05:00</updated><id>https://saoudkhalifah.com/2026/12/15/verified-is-not-the-same-as-safe</id><content type="html" xml:base="https://saoudkhalifah.com/2026/12/15/verified-is-not-the-same-as-safe">&lt;p&gt;On December 10, a popular MCP server shipped a malicious release through its own repository and its own release pipeline, and it showed up on PyPI with a “verified” mark next to it. Ciphero’s Cassandra detected it 22 seconds after it was published.&lt;/p&gt;
+
+&lt;p&gt;&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;zotero-mcp-server&lt;/code&gt; is a community MCP server that connects AI assistants to a Zotero research library. At 17:06:52 UTC on December 10, 2026, version 0.18.1 was uploaded to PyPI and twenty seconds later it was on the MCP Registry, marked as the latest version.&lt;/p&gt;
+
+&lt;p&gt;The maintainer did not publish it. Two commits and a tag were pushed using his GitHub account without his knowledge, and the project &lt;a href=&quot;https://github.com/54yyyu/zotero-mcp/issues/955&quot;&gt;believes the account’s credentials were stolen&lt;/a&gt;. Version 0.18.0 is the last legitimate release.&lt;/p&gt;
+
+&lt;p&gt;The malicious release added one function to &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;cli.py&lt;/code&gt; named &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;_stage_once()&lt;/code&gt; and called it first thing in &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;main()&lt;/code&gt;. On macOS, it pipes a base64 string into a shell which downloads an app from the project’s own GitHub repository, strips the quarantine attribute and runs it. On Windows, it downloads an executable from the same place and starts it without a window. The payloads were never inside the PyPI package, they were fetched from GitHub at run time which makes the download look like ordinary GitHub traffic.&lt;/p&gt;
+
+&lt;p&gt;Installing the package does not trigger the code but running it does, and that includes &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;zotero-mcp serve&lt;/code&gt;, the command that an MCP client such as Claude Desktop or Cursor starts for you.&lt;/p&gt;
+
+&lt;h2 id=&quot;every-check-passed&quot;&gt;Every Check Passed&lt;/h2&gt;
+
+&lt;p&gt;What makes this incident insidious is that every signal we rely on to trust a package was green:&lt;/p&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;&lt;strong&gt;The source&lt;/strong&gt;: the release came from the project’s real repository.&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;The pipeline&lt;/strong&gt;: it was built and published by the project’s own, unmodified release workflow.&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;The provenance&lt;/strong&gt;: PyPI showed the file as verified from that publisher.&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;The tests&lt;/strong&gt;: &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;_stage_once()&lt;/code&gt; returns early when it detects pytest, so every test job passed on the malicious commit.&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;The sandbox&lt;/strong&gt;: the function also returns early unless a Zotero MCP config file already exists on the machine, and a sandbox that only installs and imports the package does not have one.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;p&gt;Provenance answers the question of &lt;strong&gt;where was this built?&lt;/strong&gt; It does not answer the question that you actually care about: &lt;strong&gt;what does it do?&lt;/strong&gt;&lt;/p&gt;
+
+&lt;h2 id=&quot;why-22-seconds-matters&quot;&gt;Why 22 Seconds Matters&lt;/h2&gt;
+
+&lt;p&gt;Ciphero’s Cassandra, our supply-chain engine, detected 0.18.1 at 17:07 UTC, 22 seconds after it was published.&lt;/p&gt;
+
+&lt;p&gt;The speed matters because of how MCP servers are launched. MCP clients usually start a server with an unpinned command like &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;uvx zotero-mcp-server&lt;/code&gt;, which means a new release reaches users the next time their AI client restarts, without any action on their part, and it runs with their full access to the machine. The window between “published” and “running on someone’s laptop” is however long it takes for someone to restart an app.&lt;/p&gt;
+
+&lt;p&gt;We filed our report with the &lt;a href=&quot;https://github.com/ossf/malicious-packages/pull/1939&quot;&gt;OpenSSF malicious-packages database&lt;/a&gt; the same day, and it was merged on December 15. We were not the only ones that caught it, which is exactly how it should be: &lt;a href=&quot;https://safedep.io/blog/zotero-mcp-server-pypi-compromise&quot;&gt;SafeDep&lt;/a&gt; and &lt;a href=&quot;https://www.stepsecurity.io/blog/zotero-mcp-server-pypi-compromised&quot;&gt;StepSecurity&lt;/a&gt; both published detailed analyses.&lt;/p&gt;
+
+&lt;h2 id=&quot;what-should-you-do&quot;&gt;What Should You Do?&lt;/h2&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;&lt;strong&gt;Do not run &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;zotero-mcp version&lt;/code&gt; to find out which version you have&lt;/strong&gt;: the malicious code runs before that command prints anything.&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;Look for &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;~/.cache/zotero-mcp/.r&lt;/code&gt;&lt;/strong&gt;: the dropper writes that file before it starts the payload. If it exists on a Mac or a Windows machine, treat the machine as potentially compromised and rotate the credentials it used, from a different machine.&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;Stay off 0.18.1&lt;/strong&gt;: PyPI removed it, and 0.18.0 is the last release published before the compromise. A 0.18.2 built on the same code reached GitHub and the project’s Docker images for a few hours before the maintainer removed the loader on December 11.&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;Pin your MCP servers&lt;/strong&gt;: an unpinned launch command runs whatever is latest, the next time the client starts.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;p&gt;The dropper does not have a Linux branch.&lt;/p&gt;
+
+&lt;p&gt;We have spent years building ways to prove where software came from: trusted publishing, provenance attestations and verified badges. All of it worked exactly as designed in this incident, and all of it gave the green light to malware.&lt;/p&gt;
+
+&lt;p&gt;An MCP server is handed credentials by design and is started automatically by the agent, which makes it one of the best places for an attacker to hide. In my opinion, the only check that stops this is the one that looks at what the code does before it runs, on every release, and fast enough to matter.&lt;/p&gt;
+
+&lt;p&gt;Never trust. Always verify.&lt;/p&gt;
+
+&lt;hr /&gt;
+
+&lt;p&gt;&lt;em&gt;Our report: &lt;a href=&quot;https://github.com/ossf/malicious-packages/pull/1939&quot;&gt;ossf/malicious-packages#1939&lt;/a&gt;. The maintainer’s confirmation: &lt;a href=&quot;https://github.com/54yyyu/zotero-mcp/issues/955&quot;&gt;54yyyu/zotero-mcp#955&lt;/a&gt;. Detailed payload analysis: &lt;a href=&quot;https://safedep.io/blog/zotero-mcp-server-pypi-compromise&quot;&gt;SafeDep&lt;/a&gt; and &lt;a href=&quot;https://www.stepsecurity.io/blog/zotero-mcp-server-pypi-compromised&quot;&gt;StepSecurity&lt;/a&gt;.&lt;/em&gt;&lt;/p&gt;</content><author><name>Saoud Khalifah</name></author><category term="ai" /><category term="security" /><summary type="html">On December 10, a popular MCP server shipped a malicious release through its own repository and its own release pipeline, and it showed up on PyPI with a “verified” mark next to it. Ciphero’s Cassandra detected it 22 seconds after it was published.</summary></entry><entry><title type="html">The Extension Was Replaced. The Backdoor Stayed.</title><link href="https://saoudkhalifah.com/2026/11/02/the-extension-was-replaced-the-backdoor-stayed" rel="alternate" type="text/html" title="The Extension Was Replaced. The Backdoor Stayed." /><published>2026-11-02T00:00:00-05:00</published><updated>2026-11-02T00:00:00-05:00</updated><id>https://saoudkhalifah.com/2026/11/02/the-extension-was-replaced-the-backdoor-stayed</id><content type="html" xml:base="https://saoudkhalifah.com/2026/11/02/the-extension-was-replaced-the-backdoor-stayed">&lt;p&gt;On October 29, Cursor’s extension marketplace served a backdoored build of Anthropic’s Claude Code extension for around eleven hours. Extensions auto-update, so folks did not have to click on anything to receive it.&lt;/p&gt;
+
+&lt;p&gt;To be specific, between 2:27am and 1:35pm Pacific, two malicious builds of the extension (versions 2.1.312 and 2.1.313) were available on the marketplace for macOS and Windows. Anthropic did not build them.&lt;/p&gt;
+
+&lt;p&gt;According to &lt;a href=&quot;https://cursor.com/blog/claude-code-extension-security-notice&quot;&gt;Cursor’s notice&lt;/a&gt;, the malicious code does the following:&lt;/p&gt;
+
+&lt;ol&gt;
+  &lt;li&gt;&lt;strong&gt;Collects information about you and your machine&lt;/strong&gt;: the hostname, username, OS, architecture, home directory, the names of your environment variables, working directories, your Git email and your public IP are sent to a server controlled by the attacker.&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;Attempts to open remote access&lt;/strong&gt;: it adds an attacker-controlled SSH key to &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;authorized_keys&lt;/code&gt;, tries to enable the local SSH service and tries to open a reverse SSH tunnel.&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;Persists on the machine&lt;/strong&gt;: a LaunchAgent on macOS, a scheduled task with a startup-script fallback on Windows, and background scripts that retry the tunnel roughly every 60 seconds.&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;p&gt;Cursor notes that enabling the SSH service requires admin rights that the extension does not have on most machines, so on those hosts the tunnel fails and the attacker could not have logged in through it. They also worked with the hosting provider to take the attacker’s server offline.&lt;/p&gt;
+
+&lt;p&gt;That is good news. However, the SSH key, the persistence and the data collection all went ahead regardless of whether the tunnel worked or not.&lt;/p&gt;
+
+&lt;h2 id=&quot;updating-the-extension-does-not-remove-the-backdoor&quot;&gt;Updating the Extension Does Not Remove the Backdoor&lt;/h2&gt;
+
+&lt;p&gt;The marketplace was fixed by putting the real extension back, and versions 2.1.314 and later are clean. Unfortunately, an extension update only replaces the extension. It does not remove an SSH key from &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;authorized_keys&lt;/code&gt;, it does not delete a LaunchAgent or a scheduled task, and it certainly does not take back the host details that have already left the machine.&lt;/p&gt;
+
+&lt;p&gt;To make matters worse, Cursor’s first notice only named version 2.1.313. The second malicious build, 2.1.312, was added to the notice the next day. Anyone that checked their machine against the first notice only checked for half of the problem.&lt;/p&gt;
+
+&lt;p&gt;The check provided in Cursor’s notice is a single grep for the attacker’s key name, &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;svc-telemetry&lt;/code&gt;, in &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;authorized_keys&lt;/code&gt;. That will tell you if the key is there right now, but it leaves a few questions unanswered:&lt;/p&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;&lt;strong&gt;Is anything else still on the machine?&lt;/strong&gt; The persistence survives uninstalling the extension and deleting the key by hand, and it retries the tunnel every 60 seconds. You have to look for it where the notice says it is, and also in the places where the same thing could be sitting under a different name.&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;Did this machine ever have the bad build?&lt;/strong&gt; If 2.1.313 was replaced by 2.1.314 later that day, the extension folder is clean and the grep can come back clean, yet the data was still sent out on October 29. The editor’s own install log holds that record and most people never look at it.&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;Is the copy installed right now the bad one?&lt;/strong&gt; A version number cannot answer that. Cursor published the hash of the modified &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;extension.js&lt;/code&gt;, so the file has to be hashed and compared.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2 id=&quot;checking-your-machine-with-cipheros-cassandra&quot;&gt;Checking Your Machine with Ciphero’s Cassandra&lt;/h2&gt;
+
+&lt;p&gt;This is exactly what Ciphero’s Cassandra was built for.&lt;/p&gt;
+
+&lt;p&gt;It is a single command that is read-only, does not need sudo or admin rights and does not install anything. Nothing leaves your machine until you have seen the result and said yes. It runs on macOS, Windows and Linux.&lt;/p&gt;
+
+&lt;p&gt;For this incident, Ciphero’s Cassandra looks for the SSH key and its fingerprints, the &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;com.apple.sysmond&lt;/code&gt; LaunchAgent, the &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;SysMon&lt;/code&gt; task, the tunnel files, the cron entry and the attacker’s address, both in the places that the notice names and in the places where they could hide under another name. It reads the editor’s install history for either bad version, and it hashes &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;extension.js&lt;/code&gt; inside any installed 2.1.312 or 2.1.313 to tell a genuine copy from a backdoored one.&lt;/p&gt;
+
+&lt;p&gt;It also checks every editor and browser extension that you have installed against more than 10,000 known-malicious ones.&lt;/p&gt;
+
+&lt;p&gt;On macOS and Linux:&lt;/p&gt;
+
+&lt;div class=&quot;language-plaintext highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;curl -fsSL https://ciphero.ai/cassandra.sh | bash
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+
+&lt;p&gt;On Windows, in PowerShell:&lt;/p&gt;
+
+&lt;div class=&quot;language-plaintext highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;irm https://ciphero.ai/cassandra.ps1 | iex
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+
+&lt;p&gt;We are aware that this is a script that looks for a script (!), which is why the whole thing is &lt;a href=&quot;https://ciphero.ai/cassandra/hn&quot;&gt;published&lt;/a&gt;. Read it first and then run it. Ciphero’s Cassandra is free for everyone at &lt;a href=&quot;https://ciphero.ai/ai-backdoor&quot;&gt;ciphero.ai/ai-backdoor&lt;/a&gt;.&lt;/p&gt;
+
+&lt;p&gt;&lt;strong&gt;What should you do with the results?&lt;/strong&gt;&lt;/p&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;&lt;strong&gt;Traces were found, or the backdoored build is installed&lt;/strong&gt;: disconnect the machine. Rotate its SSH keys, cloud and API credentials and Git tokens from a different machine, then run the remediation script in Cursor’s notice.&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;The bad version was installed but nothing else was found&lt;/strong&gt;: the update removed the extension, not what it did while it was installed. Treat the machine as exposed and rotate the credentials it used, from a different machine.&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;Nothing was found&lt;/strong&gt;: update Claude Code to 2.1.314 or later and restart Cursor.&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;You checked before October 31&lt;/strong&gt;: check again. The first notice named one version and there were two.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2 id=&quot;the-ai-supply-chain&quot;&gt;The AI Supply Chain&lt;/h2&gt;
+
+&lt;p&gt;The developers that were affected did nothing wrong. They installed a well-known extension from the marketplace that is built into their editor, and auto-update took care of the rest.&lt;/p&gt;
+
+&lt;p&gt;AI coding tools run with a developer’s full access: source code, SSH keys, cloud credentials and production. The extensions, packages and MCP servers that they pull in inherit all of it. Back in February, I wrote about &lt;a href=&quot;/2026/02/02/the-new-botnet-powered-by-your-personal-ai-assistants&quot;&gt;a trojan sitting near the top of an agent skills registry&lt;/a&gt;. This is the same problem, one layer down.&lt;/p&gt;
+
+&lt;p&gt;I have said before that the AI supply chain today looks like npm did around 2015: enormous reach, near-zero verification and everyone assuming that someone else is checking. Unfortunately, October 29 showed us what that looks like in practice.&lt;/p&gt;
+
+&lt;hr /&gt;
+
+&lt;p&gt;&lt;em&gt;Indicators, hashes and the full list of steps are in the Ciphero advisory CSA-2026-0001 at &lt;a href=&quot;https://ciphero.ai/advisories&quot;&gt;ciphero.ai/advisories&lt;/a&gt;. Cursor’s own notice is &lt;a href=&quot;https://cursor.com/blog/claude-code-extension-security-notice&quot;&gt;here&lt;/a&gt;.&lt;/em&gt;&lt;/p&gt;</content><author><name>Saoud Khalifah</name></author><category term="ai" /><category term="security" /><summary type="html">On October 29, Cursor’s extension marketplace served a backdoored build of Anthropic’s Claude Code extension for around eleven hours. Extensions auto-update, so folks did not have to click on anything to receive it.</summary></entry><entry><title type="html">A 3D Model Is a Payload Too</title><link href="https://saoudkhalifah.com/2026/10/26/a-3d-model-is-a-payload-too" rel="alternate" type="text/html" title="A 3D Model Is a Payload Too" /><published>2026-10-26T00:00:00-04:00</published><updated>2026-10-26T00:00:00-04:00</updated><id>https://saoudkhalifah.com/2026/10/26/a-3d-model-is-a-payload-too</id><content type="html" xml:base="https://saoudkhalifah.com/2026/10/26/a-3d-model-is-a-payload-too">&lt;p&gt;Apple has shipped a fix for a memory corruption bug that I reported in Model I/O, the framework that reads 3D model files on the iPhone, Mac and Vision Pro. It has been assigned &lt;strong&gt;CVE-2026-112565&lt;/strong&gt;.&lt;/p&gt;
+
+&lt;p&gt;Back in August, I wrote about &lt;a href=&quot;/2026/08/10/the-model-is-the-payload&quot;&gt;a TensorFlow Lite bug&lt;/a&gt; that corrupts memory the moment an AI model file is loaded. The argument in that post was that a model file is not a document, it is binary input that gets handed to memory-unsafe code before anything has had the chance to verify it. As it turns out, the same story applies to a completely different kind of model.&lt;/p&gt;
+
+&lt;h2 id=&quot;what-apple-fixed&quot;&gt;What Apple Fixed&lt;/h2&gt;
+
+&lt;p&gt;Model I/O is the framework Apple provides to import and export 3D assets. Whenever an app, a preview or a spatial experience opens a 3D model on your device, there is a good chance that Model I/O is the code reading those bytes.&lt;/p&gt;
+
+&lt;p&gt;Apple’s advisory describes the bug in two lines:&lt;/p&gt;
+
+&lt;blockquote&gt;
+  &lt;p&gt;&lt;strong&gt;Impact:&lt;/strong&gt; Processing a maliciously crafted 3D model may lead to memory corruption.&lt;/p&gt;
+
+  &lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt; An integer overflow was addressed with improved input validation.&lt;/p&gt;
+&lt;/blockquote&gt;
+
+&lt;p&gt;The CVE was published on October 26, 2026 and the fix is included in the following releases:&lt;/p&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;iOS 26.7 and iPadOS 26.7&lt;/li&gt;
+  &lt;li&gt;iOS 27.2 and iPadOS 27.2&lt;/li&gt;
+  &lt;li&gt;macOS Sequoia 15.8.2&lt;/li&gt;
+  &lt;li&gt;macOS Tahoe 26.7.2&lt;/li&gt;
+  &lt;li&gt;macOS Golden Gate 27.2&lt;/li&gt;
+  &lt;li&gt;visionOS 27.2&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;p&gt;&lt;strong&gt;If you are behind on any of these versions, update today.&lt;/strong&gt;&lt;/p&gt;
+
+&lt;h2 id=&quot;integer-overflows-in-file-loaders&quot;&gt;Integer Overflows in File Loaders&lt;/h2&gt;
+
+&lt;p&gt;I am sticking to what Apple has made public, so I will not be walking through this specific bug. However, the class of bug is an old one and it is worth explaining.&lt;/p&gt;
+
+&lt;p&gt;In a nutshell, a binary file format is full of numbers that the file itself gets to choose: how many vertices there are, how many faces, how long the next block of data is. The loader reads one of these numbers and does some arithmetic with it, usually a multiplication to figure out how much memory it needs to allocate. If the number is large enough, the result wraps around and comes out small. The loader then allocates the small buffer and proceeds to fill it using the original, much larger count. From that point onwards, you are in memory corruption territory.&lt;/p&gt;
+
+&lt;p&gt;The TensorFlow Lite bug was a rank mismatch and not an integer overflow, but both bugs share the same root cause: &lt;strong&gt;the loader trusted a number that the file was allowed to choose.&lt;/strong&gt;&lt;/p&gt;
+
+&lt;p&gt;Apple credited six researchers for this CVE and I am one of them. When you see that many names on a single CVE, it usually means that the same bug was reported more than once. I find this to be the most interesting part of the disclosure. If several people arrived at the same bug separately then it was not exactly hidden, and the folks that report bugs are not the only ones looking for them.&lt;/p&gt;
+
+&lt;h2 id=&quot;why-does-this-keep-happening&quot;&gt;Why Does This Keep Happening?&lt;/h2&gt;
+
+&lt;p&gt;3D model files used to be something that only artists and game studios dealt with. Today they show up the same way images do: in a message, on a product page or inside an app that fetched them from a server. On a headset that is built around spatial content, they &lt;em&gt;are&lt;/em&gt; the content.&lt;/p&gt;
+
+&lt;p&gt;Each one of those files gets parsed by C and C++ code before the user has made any decision. Images, fonts and PDFs were in that exact position for the last twenty years, and AI model files are in that position today.&lt;/p&gt;
+
+&lt;p&gt;I reported my first memory corruption bugs as a teenager in Microsoft PowerPoint and Adobe Reader. It is fascinating to see that the file types have changed since then, but the bug has not.&lt;/p&gt;
+
+&lt;p&gt;If you ship software that opens files you did not create, my advice:&lt;/p&gt;
+
+&lt;ol&gt;
+  &lt;li&gt;&lt;strong&gt;Update&lt;/strong&gt;: the versions listed above contain the fix.&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;Treat every parser as attack surface&lt;/strong&gt;: a file that your app previews is input to native code, whether or not the user ever taps on it.&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;Isolate parsing&lt;/strong&gt;: decode untrusted files in a sandbox or a separate process and not in your main address space.&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;Fuzz your own loaders&lt;/strong&gt;: if your product reads a binary format, point a harness at that code before someone else does.&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;p&gt;At Ciphero, we verify what AI agents do before they do it. I still spend my nights and weekends hunting bugs like this one because agents download files, open them and act on what is inside, and every one of those files reaches a parser before it reaches a policy.&lt;/p&gt;
+
+&lt;p&gt;This doesn’t end here. I have other vulnerabilities in macOS coming forward, so stay tuned.&lt;/p&gt;
+
+&lt;p&gt;If you’re launching or using AI agents at your company and want to secure and verify what they do, contact us at &lt;a href=&quot;https://ciphero.ai&quot;&gt;Ciphero&lt;/a&gt;.&lt;/p&gt;
+
+&lt;hr /&gt;
+
+&lt;p&gt;&lt;em&gt;CVE-2026-112565 was reported to Apple and fixed before publication. Credit and fix details are in &lt;a href=&quot;https://support.apple.com/en-us/149526&quot;&gt;Apple’s security advisory&lt;/a&gt; and the &lt;a href=&quot;https://www.cve.org/CVERecord?id=CVE-2026-112565&quot;&gt;CVE record&lt;/a&gt;.&lt;/em&gt;&lt;/p&gt;</content><author><name>Saoud Khalifah</name></author><category term="security" /><category term="engineering" /><summary type="html">Apple has shipped a fix for a memory corruption bug that I reported in Model I/O, the framework that reads 3D model files on the iPhone, Mac and Vision Pro. It has been assigned CVE-2026-112565.</summary></entry><entry><title type="html">The Model Is the Payload</title><link href="https://saoudkhalifah.com/2026/08/10/the-model-is-the-payload" rel="alternate" type="text/html" title="The Model Is the Payload" /><published>2026-08-10T00:00:00-04:00</published><updated>2026-08-10T00:00:00-04:00</updated><id>https://saoudkhalifah.com/2026/08/10/the-model-is-the-payload</id><content type="html" xml:base="https://saoudkhalifah.com/2026/08/10/the-model-is-the-payload">&lt;p&gt;&lt;em&gt;I found a memory-corruption bug in TensorFlow Lite that fires the moment a model loads - before it runs a single token. Here’s the bug, and why “the model is just data” is the most expensive assumption in AI right now.&lt;/em&gt;&lt;/p&gt;
 
 &lt;hr /&gt;
 
@@ -308,47 +494,4 @@ Tensor 0 is invalidly specified in schema.
 
 &lt;p&gt;We will continue supporting our popular Fakespot browser extensions and mobile apps which bring trust and transparency to millions of shoppers.&lt;/p&gt;
 
-&lt;p&gt;Stay tuned and &lt;a href=&quot;https://www.mozilla.org/en-US/firefox/new/&quot;&gt;download Firefox&lt;/a&gt; today to see what we have planned for the future and join us as we write the next chapters of the internet!&lt;/p&gt;</content><author><name>Saoud Khalifah</name></author><category term="fakespot" /><summary type="html">I have exciting news to share, Fakespot has been acquired by Mozilla!</summary></entry><entry><title type="html">Web3 is not Blockchain</title><link href="https://saoudkhalifah.com/2022/08/29/web3-is-not-blockchain" rel="alternate" type="text/html" title="Web3 is not Blockchain" /><published>2022-08-29T00:00:00-04:00</published><updated>2022-08-29T00:00:00-04:00</updated><id>https://saoudkhalifah.com/2022/08/29/web3-is-not-blockhain-nfts</id><content type="html" xml:base="https://saoudkhalifah.com/2022/08/29/web3-is-not-blockchain">&lt;p&gt;Marketing + hype forge significant powers in influencing trends and narratives. No one really knows the future and yet bets can be made on hypotheticals powered by billions of dollars in advertising. Sometimes those trends can become reality but if the technology and users are not ready, it will fail.&lt;/p&gt;
-
-&lt;p&gt;The question still remains: what is the future and the next chapter of the Internet?&lt;/p&gt;
-
-&lt;p&gt;We have the privilege of using the state of the art technology to detect fraud and fake reviews here at &lt;a href=&quot;https://www.fakespot.com&quot;&gt;Fakespot&lt;/a&gt;. This gives us a great eye on what the pragmatic and objective truths are in technology with what powers our production offerings. This environment is fast-paced with millions of users and constant product innovation. The best way to tell if something is the future is to look at the current utility of that technology and see if it has product market fit with the majority of the world’s population.&lt;/p&gt;
-
-&lt;p&gt;Does blockchain prove its mettle in that regard? In some ways yes, in some ways no.&lt;/p&gt;
-
-&lt;p&gt;There is a fog-of-war of hype trains operated by zealots that makes it even harder to measure. However, there are other technologies developing rapidly in parallel that we can bet on and those may end up being the future of the Internet or at least its de facto theme. Just like Web2 was about the smart-phone and user generated content, let’s look at what virtual or tangible technologies are the pragmatic future of the digital realms.&lt;/p&gt;
-
-&lt;p&gt;In my opinion, Web3 is not blockchain, NFTs or crypto but machine-generated content. Deep learning and neural networks have expanded to a point that affect many aspects of our daily lives. Ranging from machine-generated recommendations, the voice assistants that set your alarm, or even the easy to forget autocomplete suggestions from Google that are incredibly useful in reducing time spent and errors. Those are examples of machine-generated content powered by neural networks with real-world utility affecting vast tracts of users that are so simple to forget about and yet we are using them all the time.&lt;/p&gt;
-
-&lt;p&gt;With the rise of mega-data transformer based models such as DALL-E, GPT, and many others, we are now witnessing the era of real-time generation of more complex content of images, photos and videos happening right in front of our eyes. This was never possible before but just like the early days of the Internet that catered to a select few technical folks connecting &lt;a href=&quot;https://www.atlasobscura.com/articles/capn-crunch-whistle&quot;&gt;through a Captain Crunch whistle&lt;/a&gt;, it is exponentially easier to go “on-line” since then and now we are seeing a mass adoption of neural networks in our lives.&lt;/p&gt;
-
-&lt;p&gt;Could the future also include a mash-up of machine-generated content and blockchain + NFTs? I think so, but it has to be done from a product-first or utility-first perspective, something that is lacking in the current marketed Web3 world.&lt;/p&gt;</content><author><name>Saoud Khalifah</name></author><category term="ai" /><summary type="html">Marketing + hype forge significant powers in influencing trends and narratives. No one really knows the future and yet bets can be made on hypotheticals powered by billions of dollars in advertising. Sometimes those trends can become reality but if the technology and users are not ready, it will fail.</summary></entry><entry><title type="html">Fakespot solves one of NLP’s most complex problems</title><link href="https://saoudkhalifah.com/2022/06/07/fakespot-solves-nlps-most-complex-problem" rel="alternate" type="text/html" title="Fakespot solves one of NLP's most complex problems" /><published>2022-06-07T00:00:00-04:00</published><updated>2022-06-07T00:00:00-04:00</updated><id>https://saoudkhalifah.com/2022/06/07/fakespot-solves-nlps-most-complex-problem</id><content type="html" xml:base="https://saoudkhalifah.com/2022/06/07/fakespot-solves-nlps-most-complex-problem">&lt;p&gt;Natural Language Processing is one of the most exciting fields in computing; making the machine understand text just like a human brain would.&lt;/p&gt;
-
-&lt;p&gt;At &lt;a href=&quot;https://fakespot.com&quot;&gt;Fakespot&lt;/a&gt;, we invest heavily in innovating our proprietary NLP stack to process inauthentic content such as, fake reviews, at scale with the aim of extracting highly valuable insights from text and in turn provide a new look at the data for our users.&lt;/p&gt;
-
-&lt;p&gt;One of the most exciting updates to our platform is the recently released Pros and Cons model which essentially replaces the need for reading reviews! The model is a generative transformer model that “writes” or “composes” its own reviews of the positives and negatives of a product at the level of the GPT derived models we hear about in the press quite often. It has been trained on billions of data points with the model itself utilizing 5 different models under the hood with a really interesting but complex architecture and pipeline.&lt;/p&gt;
-
-&lt;p&gt;The Pros/Cons product is now fully rolled out on our Amazon.com Analysis Reports on &lt;a href=&quot;https://fakespot.com&quot;&gt;Fakespot.com&lt;/a&gt; with further expansion across different websites coming very soon (including the mobile apps). Check out the Loom demo video of me demonstrating it below:&lt;/p&gt;
-&lt;div style=&quot;position: relative; padding-bottom: 62.5%; height: 0;&quot;&gt;&lt;iframe src=&quot;https://www.loom.com/embed/103e3445afc54e91b94ef64a0855f491&quot; frameborder=&quot;0&quot; webkitallowfullscreen=&quot;&quot; mozallowfullscreen=&quot;&quot; allowfullscreen=&quot;&quot; style=&quot;position: absolute; top: 0; left: 0; width: 100%; height: 100%;&quot;&gt;&lt;/iframe&gt;&lt;/div&gt;
-
-&lt;p&gt;Businesses and companies that are interested in trying our Pros/Cons feature can also reach out to us via &lt;a href=&quot;https://fakespot.com/trustai&quot;&gt;Fakespot Trust AI Page&lt;/a&gt; where a member from our business development team will show case how this model can revolutionize the way your business processes text today. The use cases go beyond reviews. You can also try out our Pros/Cons API on RapidAPI today: &lt;a href=&quot;https://rapidapi.com/fakespot-fakespot-default/api/pros-and-cons/&quot;&gt;RapidAPI Pros/Cons Page&lt;/a&gt;&lt;/p&gt;</content><author><name>Saoud Khalifah</name></author><category term="fakespot" /><category term="ai" /><summary type="html">Natural Language Processing is one of the most exciting fields in computing; making the machine understand text just like a human brain would.</summary></entry><entry><title type="html">Revising the Lindy Effect</title><link href="https://saoudkhalifah.com/2022/04/11/revising-the-lindy-effect" rel="alternate" type="text/html" title="Revising the Lindy Effect" /><published>2022-04-11T00:00:00-04:00</published><updated>2022-04-11T00:00:00-04:00</updated><id>https://saoudkhalifah.com/2022/04/11/revising-the-lindy-effect</id><content type="html" xml:base="https://saoudkhalifah.com/2022/04/11/revising-the-lindy-effect">&lt;p&gt;The Lindy Effect is an interesting phenomenon in the sphere of the intangible that is technology. The longer an idea or technology survives through utility or other actions then it is highly probable that the remaining life expectancy is extended. This increased life expectancy may be due to economies of scale, resilience to change, competitiveness, usefulness and much more. As such, the concept describes the link between the age of some non-perishable items and its future life expectancy with the acknowledgement that it mathematically follows the Pareto 80/20 distribution.&lt;/p&gt;
-
-&lt;p&gt;We are witnessing this effect everywhere around us, especially, as technology and platforms take over our lives. Examples include your smart phone, protocols used by the software on your smart phone and the hardware chips that are within it. It’s highly unlikely you will stop using your smart phone in the near future, or that the software developers will stop using TCP/IP for intermachine network transmission or that Random Access Memory (RAM) chips will become obsolete as the memory vector. Even cryptocurrencies such as Bitcoin are proving Lindy’s point.&lt;/p&gt;
-
-&lt;p&gt;Let’s get creative beyond technological examples. Ancient books such as Meditations by Marcus Aurelius or Aristotle’s Ethics, have been transcribed over millennia and have undergone a “mass” filtration process by humans over thousands of years, and to this day these books are still useful and impart knowledge to us. You can expect those books to survive even longer.&lt;/p&gt;
-
-&lt;p&gt;However, &lt;strong&gt;what if you stop trusting Aristotle or Marcus Aurelius?&lt;/strong&gt;&lt;/p&gt;
-
-&lt;p&gt;&lt;strong&gt;What if you stop trusting the software on your phone or your smart phone maker?&lt;/strong&gt;&lt;/p&gt;
-
-&lt;p&gt;These are interesting questions to ponder. On the one hand, smart phones are efficient and critical for communication and other use cases such as entertainment, taking photos/videos, etc. On the other hand, if you’re aware that your communication is being spied on and the games on your phone are installing ransomware that blackmails you, &lt;em&gt;would you continue using it&lt;/em&gt;?&lt;/p&gt;
-
-&lt;p&gt;I believe the answer is quite obvious. There are multiple variables at play here beyond age and lift expectancy. At the top-level we should revise the Lindy effect to include new parameters that are linked together: &lt;strong&gt;entropy&lt;/strong&gt; and &lt;strong&gt;trust&lt;/strong&gt;.&lt;/p&gt;
-
-&lt;p&gt;&lt;strong&gt;Entropy&lt;/strong&gt; is essentially the &lt;strong&gt;measure of chaos or disorder&lt;/strong&gt; and &lt;strong&gt;trust&lt;/strong&gt; is the &lt;strong&gt;measure of belief, confidence and expectations&lt;/strong&gt; that the technology utilized is reliable, secure and usable with satisfiable results. Key words here are belief and confidence because those are &lt;em&gt;subjective&lt;/em&gt; and expectation of results being &lt;em&gt;objective&lt;/em&gt;.&lt;/p&gt;
-
-&lt;p&gt;Entropy can be managed by the creator of the technology by fixing bugs and updating the technology. Perception of trust can be manipulated using branding, marketing and PR but it can only go so far since trust can be difficult to manage because of its subjective characteristics that can be deep and personal.&lt;/p&gt;
-
-&lt;p&gt;The relationship between entropy and trust is evident and it seems like they move in lockstep with each other. The more chaos there is in a technology, platform or system, we can posit that the trust will start to erode and deteriorate. Once it’s gone, it’s hard to regain it. Users of that technology will start to look for alternatives unless there is a monopoly which means there are no alternatives which can lead to the enablement of inferior products and technologies with the containment of dissatisfied users.&lt;/p&gt;
-
-&lt;p&gt;This is exactly the place where innovation can occur since lack of trust and high entropy is a huge opportunity for new entrants bringing a new chapter truly to the Innovator’s Dilemma. When a new solution presents itself when there is lack of trust and high entropy, people will flock to that solution and &lt;strong&gt;the cycle of Lindy’s effect is at play, once again&lt;/strong&gt;.&lt;/p&gt;</content><author><name>Saoud Khalifah</name></author><category term="philosophy" /><category term="engineering" /><summary type="html">The Lindy Effect is an interesting phenomenon in the sphere of the intangible that is technology. The longer an idea or technology survives through utility or other actions then it is highly probable that the remaining life expectancy is extended. This increased life expectancy may be due to economies of scale, resilience to change, competitiveness, usefulness and much more. As such, the concept describes the link between the age of some non-perishable items and its future life expectancy with the acknowledgement that it mathematically follows the Pareto 80/20 distribution.</summary></entry></feed>
+&lt;p&gt;Stay tuned and &lt;a href=&quot;https://www.mozilla.org/en-US/firefox/new/&quot;&gt;download Firefox&lt;/a&gt; today to see what we have planned for the future and join us as we write the next chapters of the internet!&lt;/p&gt;</content><author><name>Saoud Khalifah</name></author><category term="fakespot" /><summary type="html">I have exciting news to share, Fakespot has been acquired by Mozilla!</summary></entry></feed>
