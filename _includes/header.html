@@ -1,28 +1,12 @@
+{% comment %}
+The name is the page's h1 only on the home page; everywhere else the page or
+post title is.
+{% endcomment %}
 <header class="site-header">
-  <div class="header-container">
-    <div class="header-content">
-      <div class="site-branding">
-        <a href="{{ "/" | relative_url }}">
-          <img src="/assets/img/sklogo.png" alt="SK Logo" class="site-logo" />
-        </a>
-      </div>
-      {% if page.title %}
-      <h1 class="post-title baseline-fix" itemprop="name headline">{{ page.title | escape | replace: "​", "<wbr>" }}</h1>
-      {% else %}
-      <p class="site-description">Thoughts on AI, security, philosophy, and more</p>
-      {% endif %}
-    </div>
-    <div class="profile-image">
-      <a href="/about">
-        <img src="/assets/img/sk.jpeg" alt="Saoud Khalifah" />
-      </a>
-    </div>
-
-    {% comment %}Mobile only; hidden on desktop, where the nav bar shows in full.{% endcomment %}
-    <button class="hamburger-menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-menu">
-      <span class="line"></span>
-      <span class="line"></span>
-      <span class="line"></span>
-    </button>
-  </div>
+  {% if page.url == "/" %}
+  <h1 class="site-name"><a href="{{ "/" | relative_url }}">{{ site.title | escape }}</a></h1>
+  {% else %}
+  <p class="site-name"><a href="{{ "/" | relative_url }}">{{ site.title | escape }}</a></p>
+  {% endif %}
+  {% include site-nav.html %}
 </header>

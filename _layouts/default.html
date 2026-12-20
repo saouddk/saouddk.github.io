@@ -5,15 +5,14 @@ layout: blank
 <body>
 
 <main class="page-content" aria-label="Content">
-    <div class="wrapper" style="max-width: 1150px">
+    <div class="wrapper">
+        {% include header.html %}
         {{ content }}
     </div>
     {% include retina-image.html %}
 </main>
 
 {% include footer.html %}
-
-{% include font-fix.html %}
 
 <script src="/assets/js/main.js"></script>
 

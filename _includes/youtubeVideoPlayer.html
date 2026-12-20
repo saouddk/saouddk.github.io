@@ -1,9 +1,25 @@
-<div class="resp-container">
-    <iframe class="resp-iframe"
-            src="https://www.youtube.com/embed/{{ include.id }}?start={{ include.t }}"
-            width="700"
-            height="480"
-            frameborder="0"
-            allowfullscreen="">
-    </iframe>
+{% comment %}
+Click-to-load YouTube player. The page ships only a poster image and a link; the
+iframe is created by assets/js/main.js when the reader presses play. Without
+JavaScript the link simply opens the video on YouTube.
+
+  include.id     YouTube video id (required)
+  include.t      start time in seconds (optional)
+  include.title  accessible label (optional)
+  include.poster path to our own poster image (optional; defaults to YouTube's)
+  include.alt    alt text for the poster (optional)
+  include.play   "right" puts the play button top right instead of top left,
+                 for posters with a channel logo in the top left (optional)
+{% endcomment %}
+{% assign yt_start = include.t | default: 0 %}
+{% assign yt_title = include.title | default: "video" %}
+<div class="resp-container video-facade{% if include.poster %} video-facade-own-poster{% if include.play == 'right' %} video-facade-play-right{% endif %}{% endif %}" data-youtube-id="{{ include.id }}" data-youtube-start="{{ yt_start }}">
+  <a class="video-facade-link" href="https://www.youtube.com/watch?v={{ include.id }}&t={{ yt_start }}s" aria-label="Play {{ yt_title | escape }}">
+    {% if include.poster %}
+    <img class="video-facade-poster" src="{{ include.poster | relative_url }}" alt="{{ include.alt | escape }}" width="960" height="540" loading="lazy" decoding="async">
+    {% else %}
+    <img class="video-facade-poster" src="https://i.ytimg.com/vi/{{ include.id }}/hqdefault.jpg" alt="" loading="lazy" decoding="async">
+    {% endif %}
+    <span class="video-facade-play" aria-hidden="true"></span>
+  </a>
 </div>

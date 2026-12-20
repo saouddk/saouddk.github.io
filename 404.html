@@ -6,27 +6,18 @@ description: That page could not be found.
 sitemap: false
 ---
 
-{% include header.html %}
-{% include site-nav.html %}
-
 <article class="page not-found">
   <p class="not-found-code">404</p>
-  <p class="not-found-lead">That page could not be found.</p>
+  <h1 class="page-title">That page could not be found.</h1>
   <p>It may have moved, or the link may be wrong. Here is what is worth reading instead.</p>
 
-  <ul class="not-found-list">
+  <ul class="links">
     {% for post in site.posts limit: 5 %}
-    <li>
-      <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
-      <span class="not-found-date">{{ post.date | date: "%b %Y" }}</span>
-      {% if post.description %}<span class="not-found-desc">{{ post.description | escape }}</span>{% endif %}
-    </li>
+    <li><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a> <span class="links-meta">({{ post.date | date: "%b&nbsp;%Y" }})</span></li>
     {% endfor %}
   </ul>
 
-  <p class="not-found-links">
-    <a href="{{ "/" | relative_url }}">All posts</a> &middot;
-    <a href="{{ "/tags" | relative_url }}">Browse by topic</a> &middot;
-    <a href="{{ "/about" | relative_url }}">About</a>
+  <p class="inline-nav">
+    <a href="{{ "/writing" | relative_url }}">All posts</a><a href="{{ "/tags" | relative_url }}">Browse by topic</a><a href="{{ "/about" | relative_url }}">About</a>
   </p>
 </article>

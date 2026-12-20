@@ -13,16 +13,17 @@
 # you will see them accessed via {{ site.title }}, {{ site.email }}, and so on.
 # You can create any custom variable you would like, and they will be accessible
 # in the templates via {{ site.myvariable }}.
-title: Saoud Khalifah's Blog
+title: Saoud Khalifah
+tagline: AI security, vulnerability research and writing
 email: saouddk@gmail.com
 description: >- # this means to ignore newlines until "baseurl:"
-  Saoud Khalifah's personal blog on experiences as an engineer and CEO at Fakespot. Join to read the latest on our fight against fraud and untrustworthy content on the Internet.
+  Saoud Khalifah is the Co-Founder and CEO of Ciphero, an AI security company, and previously founded Fakespot (acquired by Mozilla). Writing on AI security, vulnerability research, engineering and philosophy.
 baseurl: "" # the subpath of your site, e.g. /blog
 url: "https://saoudkhalifah.com" # the base hostname & protocol for your site, e.g. http://example.com
 twitter_username: SaoudKhalifah
 github_username: saouddk
 author: Saoud Khalifah
-logo: /assets/img/post-2.jpg
+logo: /assets/img/share-default.png # default social share image, used when a page has no cover_url
 google_analytics: UA-146489278-1
 
 # Newsletter settings
@@ -55,4 +56,5 @@ exclude:
   - .bundle
   - .idea
   - generate-thumbnails.sh
+  - generate-cards.sh
 

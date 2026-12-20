@@ -1,7 +1,7 @@
 {% if site.newsletter.enabled %}
 <div id="floating-subscribe" class="floating-subscribe">
   <div class="floating-subscribe-content">
-    <button class="close-button" onclick="closeSubscribeBox()">&times;</button>
+    <button class="close-button" type="button" aria-label="Close subscription prompt">&times;</button>
     <h4>Enjoy this post?</h4>
     <p>Subscribe to get new content in your inbox.</p>
     
@@ -26,38 +26,29 @@
 </div>
 
 <script>
-  // Check if the subscribe box has been closed before
-  function isSubscribeBoxClosed() {
-    return document.cookie.indexOf('subscribeBoxClosed=true') !== -1;
-  }
+  (function() {
+    if (document.cookie.indexOf('subscribeBoxClosed=true') !== -1) return;
 
-  // Show the floating subscribe box after scrolling 60% of the page
-  window.addEventListener('scroll', function() {
-    // Only proceed if the user hasn't closed the box before
-    if (!isSubscribeBoxClosed()) {
-      var scrollPosition = window.scrollY;
-      var pageHeight = document.body.scrollHeight;
-      var windowHeight = window.innerHeight;
-      var scrollPercentage = (scrollPosition / (pageHeight - windowHeight)) * 100;
-      
-      if (scrollPercentage > 60) {
-        document.getElementById('floating-subscribe').classList.add('visible');
-      }
+    const box = document.getElementById('floating-subscribe');
+    const inlineForm = document.querySelector('.post .subscription-container');
+
+    // Stop prompting once the reader reaches the inline form or scrolls past it.
+    function updatePrompt() {
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      const beforeForm = !inlineForm || inlineForm.getBoundingClientRect().top > window.innerHeight;
+      box.classList.toggle('visible', scrollable > 0 && window.scrollY > scrollable * 0.6 && beforeForm);
     }
-  });
-  
-  // Function to close the subscribe box
-  function closeSubscribeBox() {
-    document.getElementById('floating-subscribe').classList.remove('visible');
-    // Set a cookie to remember that the user closed the box
-    document.cookie = "subscribeBoxClosed=true; max-age=604800"; // 7 days
-  }
-  
-  // Check if the user has previously closed the box
-  window.addEventListener('load', function() {
-    if (isSubscribeBoxClosed()) {
-      document.getElementById('floating-subscribe').style.display = 'none';
-    }
-  });
+
+    window.addEventListener('load', updatePrompt);
+    window.addEventListener('scroll', updatePrompt, { passive: true });
+    window.addEventListener('resize', updatePrompt);
+    box.querySelector('.close-button').addEventListener('click', function() {
+      window.removeEventListener('load', updatePrompt);
+      window.removeEventListener('scroll', updatePrompt);
+      window.removeEventListener('resize', updatePrompt);
+      box.classList.remove('visible');
+      document.cookie = "subscribeBoxClosed=true; max-age=604800; path=/";
+    });
+  })();
 </script>
 {% endif %} 

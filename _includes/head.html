@@ -2,15 +2,13 @@
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="dark">
+  <meta name="color-scheme" content="light dark">
 
-  <title>{% if page.title %}{{ page.title | append: " - " | append: site.title | escape }}{% else %}{{ site.title | escape }}{% endif %}</title>
+  <title>{% if page.title %}{{ page.title | append: " - " | append: site.title | escape }}{% else %}{{ site.title | append: " - " | append: site.tagline | escape }}{% endif %}</title>
 
   {% assign v = site.time | date: "%Y%m%d%H%M%S" %}
-  <link rel="stylesheet" href="{{ "/assets/styles/core.css?v=" | append: v | relative_url }}">
-  <link rel="stylesheet" href="{{ "/assets/css/override.css?v=" | append: v | relative_url }}">
-  <link rel="stylesheet" href="{{ "/assets/styles/fontello.css?v=" | append: v | relative_url }}">
-  <link rel="stylesheet" href="{{ page.color_scheme | default: site.color_scheme | default: "default" | prepend: "/assets/styles/highlighting/" | append: ".css?v=" | append: v | relative_url }}">
+  <link rel="preload" href="{{ "/assets/fonts/newsreader-latin.woff2" | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ "/assets/css/site.css?v=" | append: v | relative_url }}">
 
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32x32.png">
@@ -22,7 +20,8 @@
   <meta name="application-name" content="Saoud Khalifah - An odyssey of thoughts and meditations">
   <meta name="msapplication-TileColor" content="#000000">
   <meta name="msapplication-config" content="/assets/img/browserconfig.xml">
-  <meta name="theme-color" content="#0f1115">
+  <meta name="theme-color" content="#f6f4ee" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#171614" media="(prefers-color-scheme: dark)">
 
   <link rel="alternate" type="application/rss+xml" title="{{ site.title | escape }}" href="{{ "/feed.xml" | relative_url }}">
 

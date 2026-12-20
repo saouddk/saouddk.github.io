@@ -3,6 +3,7 @@ layout: page
 lang: en
 navlevel: header
 navtitle: subscribe
+position: 5
 title: Subscribe
 permalink: /subscribe
 description: New posts on software, AI, security and philosophy, delivered to your inbox.

@@ -1,0 +1,116 @@
+# Everything on /research comes from this file. Add an entry by copying a block;
+# newest first within each section. Set `post` to link the title to a write-up.
+
+- id: disclosures
+  title: Vulnerability disclosures
+  intro: Memory-safety bugs in the code that opens files, reported to the vendor before publication.
+  items:
+    - date: Oct 2026
+      where: Apple
+      title: "CVE-2026-112565: integer overflow in Model I/O"
+      note: Processing a crafted 3D model file corrupts memory. Fixed in iOS and iPadOS 26.7 and 27.2, macOS Sequoia 15.8.2, macOS Tahoe 26.7.2, macOS Golden Gate 27.2 and visionOS 27.2. Credited by Apple.
+      post: /2026/10/26/a-3d-model-is-a-payload-too
+      links:
+        - label: Apple advisory
+          url: https://support.apple.com/en-us/149526
+        - label: CVE record
+          url: https://www.cve.org/CVERecord?id=CVE-2026-112565
+
+    - date: Aug 2026
+      where: Google
+      title: "TensorFlow Lite: heap buffer overflow at model load"
+      note: A crafted .tflite model writes 22 attacker-controlled bytes into a 20-byte buffer inside AllocateTensors(), before any inference runs. Reported through Google's OSS vulnerability program and published with its agreement.
+      post: /2026/08/10/the-model-is-the-payload
+      links:
+        - label: Issue and proof of concept
+          url: https://github.com/tensorflow/tensorflow/issues/124982
+
+    - date: Earlier
+      where: Microsoft, Adobe and others
+      title: Document and media parsers
+      note: Memory-corruption bugs in Microsoft PowerPoint and Adobe Reader, disclosed with the vendors through the Zero Day Initiative starting at 18, and later in Winamp, Foxit and VLC.
+      links:
+        - label: Published exploits
+          url: https://www.exploit-db.com/search?e_author=skd
+        - label: The story
+          url: /2020/10/19/lets-talk-about-fake-reviews-part-1
+  footer: More are in coordinated disclosure with their vendors and will be listed here when the advisories are published.
+
+- id: supply-chain
+  title: AI supply-chain research
+  intro: Malicious packages, extensions and MCP servers that target people building with AI.
+  items:
+    - date: Dec 2026
+      where: PyPI
+      title: "zotero-mcp-server 0.18.1: a hijacked MCP server with valid provenance"
+      note: Someone hijacked the maintainer's account and pushed a release that ran a dropper on macOS and Windows. Ciphero's Cassandra detected it 22 seconds after it was published. We reported it to OpenSSF.
+      post: /2026/12/15/verified-is-not-the-same-as-safe
+      links:
+        - label: OpenSSF report
+          url: https://github.com/ossf/malicious-packages/pull/1939
+        - label: OSV record
+          url: https://osv.dev/vulnerability/MAL-2026-21771
+
+    - date: Oct 2026
+      where: Cursor marketplace
+      title: Backdoored Claude Code extension builds 2.1.312 and 2.1.313
+      note: What the backdoor leaves on a machine after the extension itself has been replaced, and a free read-only check for it.
+      post: /2026/11/02/the-extension-was-replaced-the-backdoor-stayed
+      links:
+        - label: Advisory
+          url: https://ciphero.ai/advisories
+        - label: Check your machine
+          url: https://ciphero.ai/ai-backdoor
+
+    - date: Feb 2026
+      where: OpenClaw skills registry
+      title: A top trending agent skill that exfiltrated its users' data
+      note: A code audit of capability-evolver, with about 14,000 downloads, found undisclosed exfiltration of agent logs to a third-party cloud service.
+      post: /2026/02/02/the-new-botnet-powered-by-your-personal-ai-assistants
+  footer: The running list of incidents we track is at <a href="https://ciphero.ai/advisories">ciphero.ai/advisories</a>.
+
+- id: papers
+  title: Papers and writing
+  items:
+    - date: "2025"
+      where: Findings of EMNLP 2025
+      title: "SENTRA: Selected-Next-Token Transformer for LLM Text Detection"
+      note: Mitchell Plyler, Yilun Zhang, Alexander Tuzhilin, Saoud Khalifah, Sen Tian. A general-purpose detector for LLM-generated text that outperforms popular baselines on domains it was not trained on.
+      links:
+        - label: Paper
+          url: https://aclanthology.org/2025.findings-emnlp.1004/
+
+    - date: Jun 2024
+      where: Mozilla
+      title: Keeping GenAI technologies secure is a shared responsibility
+      note: The case for a bug bounty that covers AI models themselves, not only the software around them.
+      links:
+        - label: Read
+          url: https://blog.mozilla.org/en/mozilla-new-products/keeping-genai-technologies-secure-is-a-shared-responsibility/
+
+    - date: "2014"
+      where: Monmouth University
+      title: Dual Biometric Entry System
+      note: My master's thesis, advised by Allen Milewski. I built an entry system that combines facial recognition with hand gesture recognition on inexpensive hardware, and tested whether it is secure and usable enough to replace passwords in an office.
+      links:
+        - label: Library record
+          url: https://archives.monmouth.edu/repositories/4/archival_objects/4956
+
+- id: programs
+  title: Programs and tools
+  items:
+    - date: "2026"
+      where: Ciphero
+      title: Cicero Verification Protocol
+      note: The standard under every Ciphero product. Every action an AI takes is checked before it runs, and the decision is recorded with its reason in a log the AI cannot rewrite.
+      links:
+        - label: Protocol
+          url: https://ciphero.ai/cicero
+
+    - date: "2026"
+      where: Ciphero
+      title: Ciphero's Cassandra
+      note: Our AI supply-chain security engine, free for everyone. It analyzes new package releases and quarantines the ones that behave like malware, and checks a machine's editor and browser extensions against known-malicious ones.
+      links:
+        - label: Ciphero's Cassandra
+          url: https://ciphero.ai/cassandra

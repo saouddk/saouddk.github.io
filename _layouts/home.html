@@ -1,5 +1,44 @@
 ---
-layout: post-list
+layout: default
 ---
+
+{% comment %}
+Bio, then three short lists. Writing is the newest posts; Research and Press are
+picked by hand in _data/home.yml.
+{% endcomment %}
+{% assign press = site.data.press %}
+{% assign press_count = press.video.size | plus: press.tv.size | plus: press.print.size | plus: press.audio.size | plus: press.profiles.size %}
+
+{% include home-intro.html %}
+
+<section aria-labelledby="home-writing">
+  <h2 class="section-title" id="home-writing">Writing</h2>
+  <ul class="links home-writing-list">
+    {% for post in site.posts limit: 6 %}
+    <li><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a> <span class="links-meta">({{ post.date | date: "%b&nbsp;%Y" }})</span>{% if post.description %}<span class="links-note">{{ post.description | escape }}</span>{% endif %}</li>
+    {% endfor %}
+  </ul>
+  <p class="more"><a href="{{ "/writing" | relative_url }}">All {{ site.posts.size }} posts</a></p>
+</section>
+
+<section aria-labelledby="home-research">
+  <h2 class="section-title" id="home-research">Research</h2>
+  <ul class="links">
+    {% for item in site.data.home.research %}
+    <li><a href="{{ item.url }}">{{ item.title | escape }}</a> <span class="links-meta">({{ item.source | replace: " ", "&nbsp;" }})</span></li>
+    {% endfor %}
+  </ul>
+  <p class="more"><a href="{{ "/research" | relative_url }}">All research and disclosures</a></p>
+</section>
+
+<section aria-labelledby="home-press">
+  <h2 class="section-title" id="home-press">Press</h2>
+  <ul class="links">
+    {% for item in site.data.home.press %}
+    <li><a href="{{ item.url }}">{{ item.title | escape }}</a> <span class="links-meta">({{ item.source | replace: " ", "&nbsp;" }})</span></li>
+    {% endfor %}
+  </ul>
+  <p class="more"><a href="{{ "/press" | relative_url }}">All {{ press_count }} interviews and articles</a></p>
+</section>
 
 {{ content }}

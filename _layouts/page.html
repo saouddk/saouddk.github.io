@@ -2,9 +2,9 @@
 layout: default
 ---
 
-{% include header.html %}
-{% include site-nav.html %}
-
-<article class="page" lang="{{ page.lang | default: site.lang | default: "en" }}" itemscope itemtype="http://schema.org/BlogPosting">
+<article class="page" lang="{{ page.lang | default: site.lang | default: "en" }}">
+  <h1 class="page-title">{{ page.title | escape }}</h1>
+  <div class="page-body">
   {{ content }}
+  </div>
 </article>

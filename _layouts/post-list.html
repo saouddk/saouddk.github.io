@@ -2,19 +2,12 @@
 layout: default
 ---
 
-{% include site-nav.html %}
-
-{% include header.html %}
-
 {% comment %}
-Covers are full-size and some are multi-megabyte animated GIFs, so the list uses
-static thumbnails from assets/img/thumbs, produced by generate-thumbnails.sh. Any
-cover without a generated thumbnail falls back to the full image.
+A plain list of posts, newest first, grouped by year. With no `filter` in the
+page's front matter it lists every post; `filter` narrows it by tag, category
+or expression, and a post matching any rule is listed.
 {% endcomment %}
-{% assign static_paths = site.static_files | map: "path" | join: "," %}
-
-<ul class="post-list">
-  {% for rule in page.filter %}
+{% for rule in page.filter %}
   {% assign posts = site.posts %}
   {% if rule.by_tag %}
   {% assign posts = posts | where_exp: "post", "post.tags contains rule.by_tag" %}
@@ -26,62 +19,31 @@ cover without a generated thumbnail falls back to the full image.
   {% assign posts = posts | where_exp: "post", rule.by_expression %}
   {% endif %}
   {% for post in posts %}
-  {% assign posts = posts | append: " " | append: post.path %}
+  {% assign matched = matched | append: " " | append: post.path %}
   {% endfor %}
+{% endfor %}
+{% if matched %}
+{% assign matched = matched | split: " " | sort | uniq %}
+{% assign posts = site.posts | where_exp: "post", "matched contains post.path" %}
+{% else %}
+{% assign posts = site.posts %}
+{% endif %}
+{% assign years = posts | group_by_exp: "post", "post.date | date: '%Y'" %}
+
+<article class="page">
+  {% if page.title %}<h1 class="page-title">{{ page.title | escape }}</h1>{% endif %}
+  <div class="page-body">
+  {{ content }}
+  {% for year in years %}
+  <h2 class="year-title">{{ year.name }}</h2>
+  <ul class="links">
+    {% for post in year.items %}
+    <li>
+      <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a> <span class="links-meta">({{ post.date | date: "%b&nbsp;%-d" }})</span>
+      {% if post.description %}<span class="links-note">{{ post.description | escape }}</span>{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
   {% endfor %}
-  {% if posts %}
-  {% assign posts = posts | split: " " | sort | uniq %}
-  {% assign posts = site.posts | where_exp: "post", "posts contains post.path" %}
-  {% else %}
-  {% assign posts = site.posts %}
-  {% endif %}
-  {% for post in posts %}
-  <li class="post-list-item{% if forloop.first %} post-list-item--featured{% endif %}" data-tags="{{ post.tags | join: " " }}">
-    <div class="post-item-content">
-      {% if post.cover_url %}
-      {% assign thumb_path = post.cover_url | split: "." | first | prepend: "/assets/img/thumbs/" | append: ".jpg" %}
-      {% unless static_paths contains thumb_path %}
-      {% assign thumb_path = post.cover_url | prepend: "/assets/img/" %}
-      {% endunless %}
-      <div class="post-thumbnail">
-        <img src="{{ thumb_path }}" alt="{{ post.title | escape }}" class="post-thumbnail-img" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}" decoding="async">
-      </div>
-      {% endif %}
-      <div class="post-item-text">
-        {% if forloop.first %}<span class="post-badge">Latest</span>{% endif %}
-        <a class="post-item-link" href="{{ post.url | relative_url }}" data-date="{{ post.date | date: "%m-%d"  }}">
-          {{ post.title | escape }}
-        </a>
-        {% if post.description %}
-        <p class="post-description">{{ post.description }}</p>
-        {% endif %}
-        <div class="post-item-meta">
-          {{ post.date | date: "%B %-d, %Y" }}
-          /
-          {% capture lang %}{{ post.lang | default: site.lang | default: "en" }}{% endcapture %}
-          {% if lang == "en" %}
-          {% capture words %}{{ post.content | strip_html | number_of_words  }}{% endcapture %}
-          {% else %}
-          {% capture words %}{{ post.content | strip_html | size }}{% endcapture %}
-          {% endif %}
-          {% unless words contains "-" %}
-          {{ words | plus: 250 | divided_by: 250 | append: " minute read"  }}
-          {% endunless %}
-        </div>
-        {% if post.tags.size > 0 %}
-        <div class="post-item-tags">
-          {% for tag in post.tags %}
-          <a class="post-item-tag" href="{{ tag | slugify | prepend: "/tags#" | relative_url }}">{{ tag | escape }}</a>
-          {% endfor %}
-        </div>
-        {% endif %}
-      </div>
-    </div>
-  </li>
-  {% endfor %}
-</ul>
-
-<!-- Add subscription form -->
-
-
-<br><br>
+  </div>
+</article>
