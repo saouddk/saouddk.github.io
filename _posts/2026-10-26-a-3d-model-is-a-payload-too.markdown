@@ -1,8 +1,8 @@
 ---
 layout: post
-title: A 3D Model Is a Payload Too
+title: "CVE-2026-112565: Memory Corruption in Apple's Model I/O"
 date: 2026-10-26
-description: "CVE-2026-112565: an integer overflow in Apple's Model I/O, fixed across iOS, macOS and visionOS."
+description: "An integer overflow in the framework that reads 3D model files, fixed across iOS, macOS and visionOS."
 cover_url: cve_2026_112565_cover.png
 cover_hidden: true # share card only; not shown on the post
 published: true

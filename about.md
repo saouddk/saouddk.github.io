@@ -10,7 +10,7 @@ description: Saoud Khalifah is the Co-Founder, CEO and CTO of Ciphero. Previousl
 cover_url: sk.jpeg
 ---
 
-<img class="about-photo" src="/assets/img/sk.jpeg" alt="Saoud Khalifah" width="120" height="120">I am the Co-Founder, CEO and CTO of [Ciphero](https://ciphero.ai), where we're building the world's most powerful AI Verification Layer. AI agents now run commands, install packages and touch production on their own. We verify each action before it runs, and keep the record of why it was allowed.
+<img class="about-photo" src="/assets/img/sk.jpeg" alt="Saoud Khalifah" width="120" height="120">I am the Co-Founder, CEO and CTO of [Ciphero](https://ciphero.ai), where we're building the world's most powerful AI Verification Layer.
 
 Before Ciphero, I was the Founder & CEO/CTO of Fakespot, which Mozilla acquired in 2023, and then VP of AI Platform at Mozilla. Before all of that, I worked at Goldman Sachs and was a hacker in my teens.
 
@@ -30,8 +30,6 @@ My journey began at age 11 when my first love became programming and building so
 That passion for programming eventually evolved into security, where I spent years hacking and reverse-engineering software in Assembly to uncover vulnerabilities like buffer overflows and memory corruption. If you dig deep enough, you can still find some of my [disclosures](/research#disclosures) online from my teenage years.
 
 During those years, I also sold my first of multiple software licenses for applications I authored. That was the moment I officially caught the entrepreneur bug and the rest is history.
-
-I write on a range of topics, with my core interests being software, philosophy, artificial intelligence, and startups.
 
 ## Short bio
 {: #bio}

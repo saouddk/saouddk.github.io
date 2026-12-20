@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "The Extension Was Replaced. The Backdoor Stayed."
+title: "Cursor's Backdoored Extension: Check Your Machine"
 date: 2026-11-02
-description: What the backdoored Claude Code extension in Cursor's marketplace leaves behind, and a free way to check your machine.
+description: What the backdoored Claude Code extension in Cursor's marketplace leaves behind, and a free way to find it.
 cover_url: cursor_backdoor_cover.png
 cover_hidden: true # share card only; not shown on the post
 published: true
