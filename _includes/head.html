@@ -16,8 +16,8 @@
   <link rel="manifest" href="/assets/img/site.webmanifest">
   <link rel="mask-icon" href="/assets/img/safari-pinned-tab.svg" color="#5bbad5">
   <link rel="shortcut icon" href="/assets/img/favicon.ico">
-  <meta name="apple-mobile-web-app-title" content="Saoud Khalifah - An odyssey of thoughts and meditations">
-  <meta name="application-name" content="Saoud Khalifah - An odyssey of thoughts and meditations">
+  <meta name="apple-mobile-web-app-title" content="{{ site.title | escape }}">
+  <meta name="application-name" content="{{ site.title | escape }}">
   <meta name="msapplication-TileColor" content="#000000">
   <meta name="msapplication-config" content="/assets/img/browserconfig.xml">
   <meta name="theme-color" content="#f6f4ee" media="(prefers-color-scheme: light)">
@@ -30,6 +30,7 @@
   supplies the canonical link, so it is not repeated here either.
   {%- endcomment -%}
   {% seo title=false %}
+  {% if page.url == "/" or page.url == "/about" %}{% include person-schema.html %}{% endif %}
 
   {%- comment -%}
   jekyll-seo-tag only reads `image`, but posts declare their cover as `cover_url`.

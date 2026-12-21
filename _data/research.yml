@@ -3,8 +3,27 @@
 
 - id: disclosures
   title: Vulnerability disclosures
-  intro: Memory-safety bugs in the code that opens files, reported to the vendor before publication.
+  intro: Vulnerabilities in software from Apple, Google, Microsoft and Adobe, reported to the vendor before publication.
   items:
+    - date: Dec 2026
+      where: Apple
+      title: "CVE-2026-113999: out-of-bounds write in Model I/O"
+      note: Processing a crafted USD file, a common 3D format, may crash the app that opens it. Fixed in iOS and iPadOS 27.3, macOS Golden Gate 27.3 and visionOS 27.3. Credited by Apple.
+      post: /2026/12/21/cve-2026-113999-model-io
+      links:
+        - label: Apple advisory
+          url: https://support.apple.com/en-us/150143
+        - label: CVE record
+          url: https://www.cve.org/CVERecord?id=CVE-2026-113999
+
+    - date: Dec 2026
+      where: Apple
+      title: "libxml2: acknowledged by Apple"
+      note: Apple acknowledged my report on libxml2 under Additional recognition in the same releases.
+      links:
+        - label: Apple advisory
+          url: https://support.apple.com/en-us/150143
+
     - date: Oct 2026
       where: Apple
       title: "CVE-2026-112565: integer overflow in Model I/O"

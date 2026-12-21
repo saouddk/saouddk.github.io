@@ -3,13 +3,26 @@ layout: default
 ---
 
 {% comment %}
-Bio, then three short lists. Writing is the newest posts; Research and Press are
-picked by hand in _data/home.yml.
+Bio, two clips, then three short lists. Writing is the newest posts; Research
+and Press are picked by hand in _data/home.yml.
 {% endcomment %}
 {% assign press = site.data.press %}
 {% assign press_count = press.video.size | plus: press.tv.size | plus: press.print.size | plus: press.audio.size | plus: press.profiles.size %}
 
 {% include home-intro.html %}
+
+{% comment %}
+Two clips under the intro, so a first-time visitor sees me on camera. They are
+the `video` entries in _data/press.yml marked `home: true`.
+{% endcomment %}
+{% assign home_videos = press.video | where: "home", true %}
+{% if home_videos.size > 0 %}
+<section class="press-videos home-videos" aria-label="On camera">
+{% for item in home_videos %}
+{% include press-video.html item=item %}
+{% endfor %}
+</section>
+{% endif %}
 
 <section aria-labelledby="home-writing">
   <h2 class="section-title" id="home-writing">Writing</h2>

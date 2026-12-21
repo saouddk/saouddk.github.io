@@ -1,0 +1,11 @@
+{%- comment -%}
+One card in a video grid: a click-to-load player and its caption. Used by the
+Press page and by the two featured clips on the home page.
+
+  include.item  an entry from the `video` list in _data/press.yml
+{%- endcomment -%}
+<figure class="press-video">
+{% assign poster_alt = "Saoud Khalifah on " | append: include.item.outlet %}
+{% include youtubeVideoPlayer.html id=include.item.youtube t=include.item.start title=include.item.title poster=include.item.poster alt=poster_alt play=include.item.play %}
+<figcaption>{% if include.item.url %}<a href="{{ include.item.url }}">{{ include.item.title | escape }}</a>{% else %}{{ include.item.title | escape }}{% endif %} <span class="links-meta">{{ include.item.outlet }}, {{ include.item.date }}</span></figcaption>
+</figure>

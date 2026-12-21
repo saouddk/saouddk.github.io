@@ -1,11 +1,14 @@
 # Everything on /press comes from this file. Add a new appearance by copying a
-# block; newest first within each list, after the four featured videos.
+# block; newest first within each list, after the five featured videos.
 #
 # video:     the player grid. `youtube` is the video id, `start` the second to
 #            begin at. Players load only when clicked. `poster` is a frame of
 #            me on air, shown before the video is played; without it the page
 #            falls back to YouTube's own thumbnail. `play: right` moves the
 #            play button to the top right, away from a logo in the top left.
+#            `url` makes the caption title a link, for when the full piece
+#            lives somewhere other than YouTube. `home: true` also shows the
+#            clip under the intro on the home page; keep it to two.
 # tv:        other television segments, listed as links.
 # print:     articles. The page groups these by the year at the end of `date`,
 #            so keep dates in the form "Apr 2021".
@@ -22,6 +25,20 @@ video:
     youtube: MSz9acsaLN0
     poster: /assets/img/press/good-morning-america-2021.jpg
     start: 90
+    home: true
+
+  # The player shows Netflix's official trailer for the series; the caption
+  # links to the series on Netflix, where the full episode is. The poster is
+  # my still from the episode, as shown on IMDb (nm11176558). That still is
+  # upright, so its sides are filled with a blur to make it 16:9.
+  - outlet: Netflix
+    title: "Broken: Makeup Mayhem"
+    date: Nov 2019
+    youtube: sMPdsKvhCOo
+    poster: /assets/img/press/netflix-broken-2019.jpg
+    url: https://www.netflix.com/title/81002391
+    start: 0
+    home: true
 
   - outlet: CNBC
     title: "Amazon's expired food problem"
@@ -59,6 +76,13 @@ video:
     youtube: XxwqcaPrPTg
     poster: /assets/img/press/investigatetv-2022.jpg
     start: 355
+
+  - outlet: Fair Go (TVNZ, New Zealand)
+    title: "Auckland removals company offers customer cash to remove bad online review"
+    date: Sep 2021
+    youtube: W21GPi_2WPU
+    poster: /assets/img/press/fair-go-2021.jpg
+    start: 294
 
   - outlet: The Doctors
     title: "Are Fake Online Reviews Influencing What You Purchase?"
@@ -130,7 +154,6 @@ tv:
     date: Dec 2019
     note: Also carried by ABC7 Chicago, ABC13 Houston and ABC7 Los Angeles.
     url: https://abc11.com/post/how-to-spot-fake-reviews-while-shopping-online/5721419/
-
   - outlet: News4Jax (Jacksonville)
     title: "How to avoid falling for fake online product reviews"
     date: Apr 2019
@@ -514,6 +537,12 @@ print:
     title: "Smart holiday shopping: Avoiding fake reviews and tricky ads"
     date: Dec 2019
     url: https://apnews.com/article/358ba82d8dd4ac55e0ddae24b1463b28
+
+  - outlet: Essence
+    title: "The Scary Things I Learned About Counterfeit Makeup, And What You Should Know Too"
+    date: Dec 2019
+    note: Quotes my interview in the Netflix documentary Broken.
+    url: https://www.essence.com/beauty/what-you-need-to-know-about-counterfeit-cosmetics/
 
   - outlet: The New York Times
     title: "When Is a Star Not Always a Star? When It's an Online Review"

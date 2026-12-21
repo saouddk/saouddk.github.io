@@ -3,6 +3,10 @@
 # parentheses after the link.
 
 research:
+  - title: "CVE-2026-113999: out-of-bounds write in Model I/O"
+    source: Apple, 2026
+    url: https://support.apple.com/en-us/150143
+
   - title: "CVE-2026-112565: integer overflow in Model I/O"
     source: Apple, 2026
     url: https://support.apple.com/en-us/149526
@@ -39,6 +43,10 @@ press:
   - title: "Thousands of fraudsters are selling via Shopify, analysis finds"
     source: Financial Times, 2020
     url: https://www.ft.com/content/0280592d-0adf-4dcb-a831-4f8a85f414bc
+
+  - title: "Broken: Makeup Mayhem"
+    source: Netflix, 2019
+    url: https://www.netflix.com/title/81002391
 
   - title: "Black Friday Shoppers: Beware of Fake Five-Star Reviews"
     source: The Wall Street Journal, 2019

@@ -1,0 +1,43 @@
+{%- comment -%}
+Tells search engines who this site is about: name, role, employer and the
+profiles that belong to the same person. Included on the home and About pages.
+Update jobTitle and worksFor here when the role changes.
+{%- endcomment -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "{{ '/' | absolute_url }}#person",
+  "name": {{ site.author | jsonify }},
+  "url": "{{ '/' | absolute_url }}",
+  "image": "{{ '/assets/img/sk.jpeg' | absolute_url }}",
+  "description": {{ site.description | jsonify }},
+  "jobTitle": "Co-Founder, CEO and CTO",
+  "worksFor": {
+    "@type": "Organization",
+    "name": "Ciphero",
+    "url": "https://ciphero.ai"
+  },
+  "alumniOf": {
+    "@type": "CollegeOrUniversity",
+    "name": "Monmouth University"
+  },
+  "award": [
+    "Forbes 30 Under 30, 2020",
+    "Monmouth University Recent Alumni Award, 2022"
+  ],
+  "knowsAbout": [
+    "AI security",
+    "Vulnerability research",
+    "Software supply-chain security",
+    "Fake review detection"
+  ],
+  "sameAs": [
+    "https://www.linkedin.com/in/saoud-khalifah/",
+    "https://x.com/{{ site.twitter_username }}",
+    "https://github.com/{{ site.github_username }}",
+    "https://www.forbes.com/profile/saoud-khalifah/",
+    "https://www.imdb.com/name/nm11176558/"
+  ]
+}
+</script>
