@@ -15,7 +15,6 @@
 # in the templates via {{ site.myvariable }}.
 title: Saoud Khalifah
 tagline: AI security, vulnerability research and writing
-email: saouddk@gmail.com
 description: >- # this means to ignore newlines until "baseurl:"
   Saoud Khalifah is the Co-Founder, CEO and CTO of Ciphero, an AI security company, and previously founded Fakespot (acquired by Mozilla). Writing on AI security, vulnerability research, engineering and philosophy.
 baseurl: "" # the subpath of your site, e.g. /blog
