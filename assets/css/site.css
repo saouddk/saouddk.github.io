@@ -650,8 +650,10 @@ pre code {
   letter-spacing: -0.017em;
 }
 
+/* Page titles are one word (Press, About), so they sit smaller than a post headline. */
 .page-title {
   margin-bottom: 0.65em;
+  font-size: clamp(1.9rem, 6vw, 2.1rem);
 }
 
 .post-header {
@@ -804,6 +806,10 @@ figcaption {
   text-wrap: balance;
 }
 
+.press-facts {
+  margin: 1.4em 0 1.3em;
+}
+
 .entry-section {
   margin-top: 2.8em;
 }
@@ -860,6 +866,15 @@ figcaption {
 .page .press-video {
   margin: 0;
   text-align: left;
+}
+
+/* The two featured clips under the home intro. */
+.home-videos {
+  margin-top: 1.5em;
+}
+
+.home-videos .press-video {
+  margin: 0;
 }
 
 .press-video figcaption {
@@ -1040,6 +1055,12 @@ figcaption {
 
   .press-videos {
     grid-template-columns: 1fr;
+  }
+
+  /* Side by side even on a phone, so the writing list stays near the top. */
+  .home-videos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem 0.8rem;
   }
 
   .floating-subscribe {

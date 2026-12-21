@@ -1,4 +1,62 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="3.9.0">Jekyll</generator><link href="https://saoudkhalifah.com/feed.xml" rel="self" type="application/atom+xml" /><link href="https://saoudkhalifah.com/" rel="alternate" type="text/html" /><updated>2026-12-19T20:34:01-05:00</updated><id>https://saoudkhalifah.com/feed.xml</id><title type="html">Saoud Khalifah</title><subtitle>Saoud Khalifah is the Co-Founder and CEO of Ciphero, an AI security company, and previously founded Fakespot (acquired by Mozilla). Writing on AI security, vulnerability research, engineering and philosophy.</subtitle><author><name>Saoud Khalifah</name></author><entry><title type="html">Verified Is Not the Same as Safe</title><link href="https://saoudkhalifah.com/2026/12/15/verified-is-not-the-same-as-safe" rel="alternate" type="text/html" title="Verified Is Not the Same as Safe" /><published>2026-12-15T00:00:00-05:00</published><updated>2026-12-15T00:00:00-05:00</updated><id>https://saoudkhalifah.com/2026/12/15/verified-is-not-the-same-as-safe</id><content type="html" xml:base="https://saoudkhalifah.com/2026/12/15/verified-is-not-the-same-as-safe">&lt;p&gt;On December 10, a popular MCP server shipped a malicious release through its own repository and its own release pipeline, and it showed up on PyPI with a “verified” mark next to it. Ciphero’s Cassandra detected it 22 seconds after it was published.&lt;/p&gt;
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="3.9.0">Jekyll</generator><link href="https://saoudkhalifah.com/feed.xml" rel="self" type="application/atom+xml" /><link href="https://saoudkhalifah.com/" rel="alternate" type="text/html" /><updated>2026-12-21T15:07:54-05:00</updated><id>https://saoudkhalifah.com/feed.xml</id><title type="html">Saoud Khalifah</title><subtitle>Saoud Khalifah is the Co-Founder, CEO and CTO of Ciphero, an AI security company, and previously founded Fakespot (acquired by Mozilla). Writing on AI security, vulnerability research, engineering and philosophy.</subtitle><author><name>Saoud Khalifah</name></author><entry><title type="html">CVE-2026-113999: Out-of-Bounds Write in Apple’s Model I/O</title><link href="https://saoudkhalifah.com/2026/12/21/cve-2026-113999-model-io" rel="alternate" type="text/html" title="CVE-2026-113999: Out-of-Bounds Write in Apple's Model I/O" /><published>2026-12-21T00:00:00-05:00</published><updated>2026-12-21T00:00:00-05:00</updated><id>https://saoudkhalifah.com/2026/12/21/cve-2026-113999-model-io</id><content type="html" xml:base="https://saoudkhalifah.com/2026/12/21/cve-2026-113999-model-io">&lt;p&gt;Apple has shipped a fix for another bug that I reported, this time in how its platforms read USD files. Apple lists it under Model I/O, the same framework as my last disclosure, and has assigned it &lt;strong&gt;CVE-2026-113999&lt;/strong&gt;.&lt;/p&gt;
+
+&lt;p&gt;In October I wrote about &lt;a href=&quot;/2026/10/26/a-3d-model-is-a-payload-too&quot;&gt;CVE-2026-112565&lt;/a&gt;, an integer overflow in Model I/O, and ended that post by saying that I had other vulnerabilities in macOS coming forward. This is one of them.&lt;/p&gt;
+
+&lt;h2 id=&quot;what-apple-fixed&quot;&gt;What Apple Fixed&lt;/h2&gt;
+
+&lt;p&gt;USD is short for Universal Scene Description. It is a 3D format that Pixar created for its films and that Apple adopted for augmented reality and spatial content. If you have ever placed a piece of furniture in your living room from a shopping page on your iPhone, you have opened one.&lt;/p&gt;
+
+&lt;p&gt;Apple’s advisory describes the bug in two lines:&lt;/p&gt;
+
+&lt;blockquote&gt;
+  &lt;p&gt;&lt;strong&gt;Impact:&lt;/strong&gt; Processing a maliciously crafted USD file may lead to unexpected app termination.&lt;/p&gt;
+
+  &lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt; An out-of-bounds write issue was addressed with improved bounds checking.&lt;/p&gt;
+&lt;/blockquote&gt;
+
+&lt;p&gt;The CVE was published on December 14, 2026 and the fix is included in the following releases:&lt;/p&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;iOS 27.3 and iPadOS 27.3&lt;/li&gt;
+  &lt;li&gt;macOS Golden Gate 27.3&lt;/li&gt;
+  &lt;li&gt;visionOS 27.3&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;p&gt;&lt;strong&gt;If you are behind on any of these versions, update today.&lt;/strong&gt;&lt;/p&gt;
+
+&lt;h2 id=&quot;out-of-bounds-writes&quot;&gt;Out-of-Bounds Writes&lt;/h2&gt;
+
+&lt;p&gt;As with the last one, I am sticking to what Apple has made public, so I will not be walking through this specific bug. The class of bug is worth explaining though.&lt;/p&gt;
+
+&lt;p&gt;In a nutshell, a program asks for a block of memory of a certain size and then writes data into it. An out-of-bounds write is what happens when the program keeps writing past the end of that block and into whatever sits next to it. In a file loader, the data being written comes from the file. The fix that Apple describes, improved bounds checking, is the loader confirming that the data fits before it writes it.&lt;/p&gt;
+
+&lt;p&gt;Apple lists the impact of this one as an unexpected app termination, which is a crash, and I am not going to claim more than that. It is still worth your attention: a file that you did not create was able to stop an app that you were using.&lt;/p&gt;
+
+&lt;p&gt;The same entry in Apple’s notes carries a second out-of-bounds write, CVE-2026-113893, credited to another researcher, Musaab Khan. Two people reported two bugs of the same class in the same framework in one release, which tells me that I am not the only one looking at 3D file loaders.&lt;/p&gt;
+
+&lt;h2 id=&quot;three-file-loaders-since-august&quot;&gt;Three File Loaders Since August&lt;/h2&gt;
+
+&lt;p&gt;This is the third file loader bug that I have disclosed since August:&lt;/p&gt;
+
+&lt;ol&gt;
+  &lt;li&gt;&lt;strong&gt;TensorFlow Lite&lt;/strong&gt; (August): &lt;a href=&quot;/2026/08/10/the-model-is-the-payload&quot;&gt;a crafted AI model file&lt;/a&gt; corrupts memory when it is loaded.&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;Model I/O&lt;/strong&gt; (October): &lt;a href=&quot;/2026/10/26/a-3d-model-is-a-payload-too&quot;&gt;a crafted 3D model&lt;/a&gt; corrupts memory through an integer overflow.&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;Model I/O&lt;/strong&gt; (December): a crafted USD file writes out of bounds.&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;p&gt;In all three, &lt;strong&gt;native code read a file that it did not create and trusted what it found inside.&lt;/strong&gt;&lt;/p&gt;
+
+&lt;p&gt;The advice from the last post still applies. Treat every parser as attack surface, decode untrusted files in a sandbox or a separate process, and fuzz your own loaders before someone else does.&lt;/p&gt;
+
+&lt;p&gt;Apple also acknowledged me in the same releases for a report on libxml2, the XML parsing library that ships with its operating systems. That one is listed under Additional recognition and has no CVE.&lt;/p&gt;
+
+&lt;p&gt;At Ciphero, we verify what AI agents do before they do it. Agents download files, open them and act on what is inside, far more often than a person does and with nobody looking at each file first. That is why I keep spending my nights and weekends on file loaders.&lt;/p&gt;
+
+&lt;p&gt;If you’re launching or using AI agents at your company and want to secure and verify what they do, contact us at &lt;a href=&quot;https://ciphero.ai&quot;&gt;Ciphero&lt;/a&gt;.&lt;/p&gt;
+
+&lt;hr /&gt;
+
+&lt;p&gt;&lt;em&gt;CVE-2026-113999 was reported to Apple and fixed before publication. Credit and fix details are in Apple’s security advisories for &lt;a href=&quot;https://support.apple.com/en-us/150141&quot;&gt;iOS and iPadOS 27.3&lt;/a&gt;, &lt;a href=&quot;https://support.apple.com/en-us/150143&quot;&gt;macOS Golden Gate 27.3&lt;/a&gt; and &lt;a href=&quot;https://support.apple.com/en-us/150148&quot;&gt;visionOS 27.3&lt;/a&gt;, and in the &lt;a href=&quot;https://www.cve.org/CVERecord?id=CVE-2026-113999&quot;&gt;CVE record&lt;/a&gt;.&lt;/em&gt;&lt;/p&gt;</content><author><name>Saoud Khalifah</name></author><category term="security" /><category term="engineering" /><summary type="html">Apple has shipped a fix for another bug that I reported, this time in how its platforms read USD files. Apple lists it under Model I/O, the same framework as my last disclosure, and has assigned it CVE-2026-113999.</summary></entry><entry><title type="html">Verified Is Not the Same as Safe</title><link href="https://saoudkhalifah.com/2026/12/15/verified-is-not-the-same-as-safe" rel="alternate" type="text/html" title="Verified Is Not the Same as Safe" /><published>2026-12-15T00:00:00-05:00</published><updated>2026-12-15T00:00:00-05:00</updated><id>https://saoudkhalifah.com/2026/12/15/verified-is-not-the-same-as-safe</id><content type="html" xml:base="https://saoudkhalifah.com/2026/12/15/verified-is-not-the-same-as-safe">&lt;p&gt;On December 10, a popular MCP server shipped a malicious release through its own repository and its own release pipeline, and it showed up on PyPI with a “verified” mark next to it. Ciphero’s Cassandra detected it 22 seconds after it was published.&lt;/p&gt;
 
 &lt;p&gt;&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;zotero-mcp-server&lt;/code&gt; is a community MCP server that connects AI assistants to a Zotero research library. At 17:06:52 UTC on December 10, 2026, version 0.18.1 was uploaded to PyPI and twenty seconds later it was on the MCP Registry, marked as the latest version.&lt;/p&gt;
 
@@ -484,14 +542,4 @@ Tensor 0 is invalidly specified in schema.
 
 &lt;p&gt;We must wake up to this revolution, this &lt;strong&gt;Enlightenment v2&lt;/strong&gt; of our times. It will require ingenuity, novel approaches and risk calculations with a pioneering spirit. We will need to work together on new protocols, foundational elements and beyond; innovations and standards that that will be used for generations to come. Let’s meet these challenges head-on, together, ensuring that the future of AI benefits all of humanity.&lt;/p&gt;
 
-&lt;p&gt;&lt;strong&gt;If you’re interested in working on revolutionary AI and the future, reach out and &lt;a href=&quot;https://linkedin.com/in/saoud-khalifah&quot;&gt;connect&lt;/a&gt;!&lt;/strong&gt;&lt;/p&gt;</content><author><name>Saoud Khalifah</name></author><category term="ai" /><category term="philosophy" /><summary type="html">Electricity (generation/distribution), telephone, vacuum tubes, integrated circuits, personal computer, software, internet, smartphones and artificial intelligence.</summary></entry><entry><title type="html">Fakespot is acquired by Mozilla!</title><link href="https://saoudkhalifah.com/2023/05/02/fakespot-is-acquired-by-mozilla" rel="alternate" type="text/html" title="Fakespot is acquired by Mozilla!" /><published>2023-05-02T00:00:00-04:00</published><updated>2023-05-02T00:00:00-04:00</updated><id>https://saoudkhalifah.com/2023/05/02/fakespot-is-acquired-by-mozilla</id><content type="html" xml:base="https://saoudkhalifah.com/2023/05/02/fakespot-is-acquired-by-mozilla">&lt;p&gt;I have exciting news to share, Fakespot has been acquired by Mozilla!&lt;/p&gt;
-
-&lt;p&gt;We are joining a company that develops one of the most popular browsers in the world in Firefox with a lineage that dates back to the origins of the internet.&lt;/p&gt;
-
-&lt;p&gt;In Mozilla, we have found a partner that shares a similar mission as to what the future of the internet should look like, where the convergence of trust, privacy and security play an imperative part of our digital experiences.&lt;/p&gt;
-
-&lt;p&gt;In a time where it’s simpler than ever before to generate fake content, the browser is the first entry point to consuming that content. As such, browsers have the most potential for true innovations where actions, like shopping, become better than ever before.&lt;/p&gt;
-
-&lt;p&gt;We will continue supporting our popular Fakespot browser extensions and mobile apps which bring trust and transparency to millions of shoppers.&lt;/p&gt;
-
-&lt;p&gt;Stay tuned and &lt;a href=&quot;https://www.mozilla.org/en-US/firefox/new/&quot;&gt;download Firefox&lt;/a&gt; today to see what we have planned for the future and join us as we write the next chapters of the internet!&lt;/p&gt;</content><author><name>Saoud Khalifah</name></author><category term="fakespot" /><summary type="html">I have exciting news to share, Fakespot has been acquired by Mozilla!</summary></entry></feed>
+&lt;p&gt;&lt;strong&gt;If you’re interested in working on revolutionary AI and the future, reach out and &lt;a href=&quot;https://linkedin.com/in/saoud-khalifah&quot;&gt;connect&lt;/a&gt;!&lt;/strong&gt;&lt;/p&gt;</content><author><name>Saoud Khalifah</name></author><category term="ai" /><category term="philosophy" /><summary type="html">Electricity (generation/distribution), telephone, vacuum tubes, integrated circuits, personal computer, software, internet, smartphones and artificial intelligence.</summary></entry></feed>

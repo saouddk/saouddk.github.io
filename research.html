@@ -10,7 +10,7 @@
 
   
   <link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/site.css?v=20261219203401">
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261221150754">
 
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32x32.png">
@@ -18,8 +18,8 @@
   <link rel="manifest" href="/assets/img/site.webmanifest">
   <link rel="mask-icon" href="/assets/img/safari-pinned-tab.svg" color="#5bbad5">
   <link rel="shortcut icon" href="/assets/img/favicon.ico">
-  <meta name="apple-mobile-web-app-title" content="Saoud Khalifah - An odyssey of thoughts and meditations">
-  <meta name="application-name" content="Saoud Khalifah - An odyssey of thoughts and meditations">
+  <meta name="apple-mobile-web-app-title" content="Saoud Khalifah">
+  <meta name="application-name" content="Saoud Khalifah">
   <meta name="msapplication-TileColor" content="#000000">
   <meta name="msapplication-config" content="/assets/img/browserconfig.xml">
   <meta name="theme-color" content="#f6f4ee" media="(prefers-color-scheme: light)">
@@ -39,6 +39,7 @@
 {"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://saoudkhalifah.com/assets/img/share-default.png"},"name":"Saoud Khalifah"},"author":{"@type":"Person","name":"Saoud Khalifah"},"description":"Vulnerability disclosures, AI supply-chain research, papers and programs by Saoud Khalifah, including CVE-2026-112565 in Apple Model I/O and a TensorFlow Lite heap overflow.","url":"https://saoudkhalifah.com/research","headline":"Research","@type":"WebPage","@context":"https://schema.org"}</script>
 <!-- End Jekyll SEO tag -->
 
+  
   <meta property="og:image" content="https://saoudkhalifah.com/assets/img/share-default.png">
   <meta name="twitter:image" content="https://saoudkhalifah.com/assets/img/share-default.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -96,8 +97,20 @@
 
 <section class="entry-section">
 <h2 id="disclosures">Vulnerability disclosures</h2>
-<p class="entry-section-intro">Memory-safety bugs in the code that opens files, reported to the vendor before publication.</p>
+<p class="entry-section-intro">Vulnerabilities in software from Apple, Google, Microsoft and Adobe, reported to the vendor before publication.</p>
 <ul class="entry-list">
+
+<li class="entry">
+<span class="entry-title"><a href="/2026/12/21/cve-2026-113999-model-io">CVE-2026-113999: out-of-bounds write in Model I/O</a></span> <span class="links-meta">(Apple, Dec&nbsp;2026)</span>
+<span class="entry-note">Processing a crafted USD file, a common 3D format, may crash the app that opens it. Fixed in iOS and iPadOS 27.3, macOS Golden Gate 27.3 and visionOS 27.3. Credited by Apple.</span>
+<span class="entry-links"><a href="https://support.apple.com/en-us/150143">Apple advisory</a><a href="https://www.cve.org/CVERecord?id=CVE-2026-113999">CVE record</a></span>
+</li>
+
+<li class="entry">
+<span class="entry-title">libxml2: acknowledged by Apple</span> <span class="links-meta">(Apple, Dec&nbsp;2026)</span>
+<span class="entry-note">Apple acknowledged my report on libxml2 under Additional recognition in the same releases.</span>
+<span class="entry-links"><a href="https://support.apple.com/en-us/150143">Apple advisory</a></span>
+</li>
 
 <li class="entry">
 <span class="entry-title"><a href="/2026/10/26/a-3d-model-is-a-payload-too">CVE-2026-112565: integer overflow in Model I/O</a></span> <span class="links-meta">(Apple, Oct&nbsp;2026)</span>
