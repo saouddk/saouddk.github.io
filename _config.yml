@@ -22,7 +22,7 @@ url: "https://saoudkhalifah.com" # the base hostname & protocol for your site, e
 twitter_username: SaoudKhalifah
 github_username: saouddk
 author: Saoud Khalifah
-logo: /assets/img/share-default.png # default social share image, used when a page has no cover_url
+logo: /assets/img/share-default.png?v=2 # default social share image, used when a page has no cover_url. Raise v when the image changes, so Slack and others fetch the new one.
 google_analytics: UA-146489278-1
 
 # Newsletter settings
