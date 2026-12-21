@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="3.9.0">Jekyll</generator><link href="https://saoudkhalifah.com/feed.xml" rel="self" type="application/atom+xml" /><link href="https://saoudkhalifah.com/" rel="alternate" type="text/html" /><updated>2026-12-21T15:07:54-05:00</updated><id>https://saoudkhalifah.com/feed.xml</id><title type="html">Saoud Khalifah</title><subtitle>Saoud Khalifah is the Co-Founder, CEO and CTO of Ciphero, an AI security company, and previously founded Fakespot (acquired by Mozilla). Writing on AI security, vulnerability research, engineering and philosophy.</subtitle><author><name>Saoud Khalifah</name></author><entry><title type="html">CVE-2026-113999: Out-of-Bounds Write in Apple’s Model I/O</title><link href="https://saoudkhalifah.com/2026/12/21/cve-2026-113999-model-io" rel="alternate" type="text/html" title="CVE-2026-113999: Out-of-Bounds Write in Apple's Model I/O" /><published>2026-12-21T00:00:00-05:00</published><updated>2026-12-21T00:00:00-05:00</updated><id>https://saoudkhalifah.com/2026/12/21/cve-2026-113999-model-io</id><content type="html" xml:base="https://saoudkhalifah.com/2026/12/21/cve-2026-113999-model-io">&lt;p&gt;Apple has shipped a fix for another bug that I reported, this time in how its platforms read USD files. Apple lists it under Model I/O, the same framework as my last disclosure, and has assigned it &lt;strong&gt;CVE-2026-113999&lt;/strong&gt;.&lt;/p&gt;
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="3.9.0">Jekyll</generator><link href="https://saoudkhalifah.com/feed.xml" rel="self" type="application/atom+xml" /><link href="https://saoudkhalifah.com/" rel="alternate" type="text/html" /><updated>2026-12-21T15:20:21-05:00</updated><id>https://saoudkhalifah.com/feed.xml</id><title type="html">Saoud Khalifah</title><subtitle>Saoud Khalifah is the Co-Founder, CEO and CTO of Ciphero, an AI security company, and previously founded Fakespot (acquired by Mozilla). Writing on AI security, vulnerability research, engineering and philosophy.</subtitle><author><name>Saoud Khalifah</name></author><entry><title type="html">CVE-2026-113999: Out-of-Bounds Write in Apple’s Model I/O</title><link href="https://saoudkhalifah.com/2026/12/21/cve-2026-113999-model-io" rel="alternate" type="text/html" title="CVE-2026-113999: Out-of-Bounds Write in Apple's Model I/O" /><published>2026-12-21T00:00:00-05:00</published><updated>2026-12-21T00:00:00-05:00</updated><id>https://saoudkhalifah.com/2026/12/21/cve-2026-113999-model-io</id><content type="html" xml:base="https://saoudkhalifah.com/2026/12/21/cve-2026-113999-model-io">&lt;p&gt;Apple has shipped a fix for another bug that I reported, this time in how its platforms read USD files. Apple lists it under Model I/O, the same framework as my last disclosure, and has assigned it &lt;strong&gt;CVE-2026-113999&lt;/strong&gt;.&lt;/p&gt;
 
 &lt;p&gt;In October I wrote about &lt;a href=&quot;/2026/10/26/a-3d-model-is-a-payload-too&quot;&gt;CVE-2026-112565&lt;/a&gt;, an integer overflow in Model I/O, and ended that post by saying that I had other vulnerabilities in macOS coming forward. This is one of them.&lt;/p&gt;
 
@@ -30,10 +30,6 @@
 
 &lt;p&gt;In a nutshell, a program asks for a block of memory of a certain size and then writes data into it. An out-of-bounds write is what happens when the program keeps writing past the end of that block and into whatever sits next to it. In a file loader, the data being written comes from the file. The fix that Apple describes, improved bounds checking, is the loader confirming that the data fits before it writes it.&lt;/p&gt;
 
-&lt;p&gt;Apple lists the impact of this one as an unexpected app termination, which is a crash, and I am not going to claim more than that. It is still worth your attention: a file that you did not create was able to stop an app that you were using.&lt;/p&gt;
-
-&lt;p&gt;The same entry in Apple’s notes carries a second out-of-bounds write, CVE-2026-113893, credited to another researcher, Musaab Khan. Two people reported two bugs of the same class in the same framework in one release, which tells me that I am not the only one looking at 3D file loaders.&lt;/p&gt;
-
 &lt;h2 id=&quot;three-file-loaders-since-august&quot;&gt;Three File Loaders Since August&lt;/h2&gt;
 
 &lt;p&gt;This is the third file loader bug that I have disclosed since August:&lt;/p&gt;
@@ -50,9 +46,7 @@
 
 &lt;p&gt;Apple also acknowledged me in the same releases for a report on libxml2, the XML parsing library that ships with its operating systems. That one is listed under Additional recognition and has no CVE.&lt;/p&gt;
 
-&lt;p&gt;At Ciphero, we verify what AI agents do before they do it. Agents download files, open them and act on what is inside, far more often than a person does and with nobody looking at each file first. That is why I keep spending my nights and weekends on file loaders.&lt;/p&gt;
-
-&lt;p&gt;If you’re launching or using AI agents at your company and want to secure and verify what they do, contact us at &lt;a href=&quot;https://ciphero.ai&quot;&gt;Ciphero&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;At Ciphero, we verify and secure AI agents. If you’re launching or using them at your company, contact us at &lt;a href=&quot;https://ciphero.ai&quot;&gt;Ciphero&lt;/a&gt;.&lt;/p&gt;
 
 &lt;hr /&gt;
 
