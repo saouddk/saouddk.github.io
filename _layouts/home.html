@@ -19,7 +19,7 @@ the `video` entries in _data/press.yml marked `home: true`.
 {% if home_videos.size > 0 %}
 <section class="press-videos home-videos" aria-label="On camera">
 {% for item in home_videos %}
-{% include press-video.html item=item %}
+{% include press-video.html item=item title=item.home_title %}
 {% endfor %}
 </section>
 {% endif %}

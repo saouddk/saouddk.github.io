@@ -21,6 +21,7 @@
 video:
   - outlet: Good Morning America (ABC)
     title: "Health officials warn of rise in fake vaccine cards"
+    home_title: "Hackers blackmail users for vaccine cards"
     date: Aug 2021
     youtube: MSz9acsaLN0
     poster: /assets/img/press/good-morning-america-2021.jpg
