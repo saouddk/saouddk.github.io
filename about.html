@@ -10,7 +10,7 @@
 
   
   <link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/site.css?v=20261223115541">
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261223121733">
 
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32x32.png">
@@ -42,38 +42,62 @@
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Person",
-  "@id": "https://saoudkhalifah.com/#person",
-  "name": "Saoud Khalifah",
-  "url": "https://saoudkhalifah.com/",
-  "image": "https://saoudkhalifah.com/assets/img/sk.jpeg",
-  "description": "Saoud Khalifah is the Co-Founder, CEO and CTO of Ciphero, an AI security company, and previously founded Fakespot (acquired by Mozilla). Writing on AI security, vulnerability research, engineering and philosophy.",
-  "jobTitle": "Co-Founder, CEO and CTO",
-  "worksFor": {
-    "@type": "Organization",
-    "name": "Ciphero",
-    "url": "https://ciphero.ai"
-  },
-  "alumniOf": {
-    "@type": "CollegeOrUniversity",
-    "name": "Monmouth University"
-  },
-  "award": [
-    "Forbes 30 Under 30, 2020",
-    "Monmouth University Recent Alumni Award, 2022"
-  ],
-  "knowsAbout": [
-    "AI security",
-    "Vulnerability research",
-    "Software supply-chain security",
-    "Fake review detection"
-  ],
-  "sameAs": [
-    "https://www.linkedin.com/in/saoud-khalifah/",
-    "https://x.com/SaoudKhalifah",
-    "https://github.com/saouddk",
-    "https://www.forbes.com/profile/saoud-khalifah/",
-    "https://www.imdb.com/name/nm11176558/"
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://saoudkhalifah.com/#person",
+      "name": "Saoud Khalifah",
+      "url": "https://saoudkhalifah.com/",
+      "image": "https://saoudkhalifah.com/assets/img/sk.jpeg",
+      "description": "Saoud Khalifah is the Co-Founder, CEO and CTO of Ciphero, an AI security company, and previously founded Fakespot (acquired by Mozilla). Writing on AI security, vulnerability research, engineering and philosophy.",
+      "jobTitle": "Co-Founder, CEO and CTO",
+      "worksFor": {
+        "@id": "https://ciphero.ai/#organization"
+      },
+      "alumniOf": {
+        "@type": "CollegeOrUniversity",
+        "name": "Monmouth University"
+      },
+      "award": [
+        "Forbes 30 Under 30, 2020",
+        "Monmouth University Recent Alumni Award, 2022"
+      ],
+      "knowsAbout": [
+        "AI security",
+        "AI agent security",
+        "Vulnerability research",
+        "Software supply-chain security",
+        "Fake review detection"
+      ],
+      "sameAs": [
+        "https://www.linkedin.com/in/saoud-khalifah/",
+        "https://x.com/SaoudKhalifah",
+        "https://github.com/saouddk",
+        "https://saoudkhalifah.substack.com",
+        "https://www.forbes.com/profile/saoud-khalifah/",
+        "https://www.imdb.com/name/nm11176558/"
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://ciphero.ai/#organization",
+      "name": "Ciphero",
+      "alternateName": "Ciphero AI",
+      "url": "https://ciphero.ai",
+      "description": "AI security company building the Verification Layer for enterprise AI.",
+      "founder": {
+        "@id": "https://saoudkhalifah.com/#person"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://saoudkhalifah.com/#fakespot",
+      "name": "Fakespot",
+      "description": "Consumer AI company that detected fake reviews and eCommerce scams, acquired by Mozilla in 2023.",
+      "founder": {
+        "@id": "https://saoudkhalifah.com/#person"
+      }
+    }
   ]
 }
 </script>
@@ -206,6 +230,7 @@
 
             <ul class="footer-links">
                 <li class="credits">2026 &copy; Saoud Khalifah</li>
+                <li><a href="https://ciphero.ai">Ciphero</a></li>
                 <li><a href="https://www.linkedin.com/in/saoud-khalifah/">LinkedIn</a></li>
                 <li><a href="https://x.com/SaoudKhalifah">X</a></li>
                 <li><a href="https://github.com/saouddk">GitHub</a></li>
