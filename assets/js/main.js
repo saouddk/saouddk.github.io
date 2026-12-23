@@ -21,29 +21,3 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   });
 });
-
-// Registered separately so a failure above cannot stop the tracking below.
-document.addEventListener('DOMContentLoaded', function() {
-  const forms = document.querySelectorAll(
-    '.subscription-container form, .floating-subscribe form, .site-footer .footer-subscribe form'
-  );
-
-  forms.forEach(function(form) {
-    form.addEventListener('submit', function() {
-      if (typeof gtag !== 'function') return;
-
-      let placement = 'inline';
-      if (form.closest('.site-footer')) {
-        placement = 'footer';
-      } else if (form.closest('.floating-subscribe')) {
-        placement = 'floating';
-      }
-
-      // The form targets a new tab, so this page stays alive long enough to send.
-      gtag('event', 'newsletter_subscribe', {
-        placement: placement,
-        page_location: window.location.pathname
-      });
-    });
-  });
-});
