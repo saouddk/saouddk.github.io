@@ -120,6 +120,15 @@
   items:
     - date: "2026"
       where: Ciphero
+      title: Orpheus
+      note: Runtime security platform for AI coding agents across Claude Code, Codex and Cursor. Verifies every input, output, command and tool call against policy before it runs.
+      post: /2026/08/04/introducing-orpheus
+      links:
+        - label: Orpheus
+          url: https://ciphero.ai/platform/orpheus
+
+    - date: "2026"
+      where: Ciphero
       title: Cicero Verification Protocol
       note: The standard under every Ciphero product. Every action an AI takes is checked before it runs, and the decision is recorded with its reason in a log the AI cannot rewrite.
       links:

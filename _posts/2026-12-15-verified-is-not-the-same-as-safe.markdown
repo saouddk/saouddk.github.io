@@ -10,7 +10,7 @@ permalink: /:year/:month/:day/verified-is-not-the-same-as-safe
 author: Saoud Khalifah # Add name author (optional)
 tags: [ai, security]
 ---
-On December 10, a popular MCP server shipped a malicious release through its own repository and its own release pipeline, and it showed up on PyPI with a "verified" mark next to it. Ciphero's Cassandra detected it 22 seconds after it was published.
+On December 10, a popular MCP server shipped a malicious release through its own repository and its own release pipeline, and it showed up on PyPI with a "verified" mark next to it. [Ciphero's Cassandra](https://ciphero.ai/cassandra) detected it 22 seconds after it was published.
 
 `zotero-mcp-server` is a community MCP server that connects AI assistants to a Zotero research library. At 17:06:52 UTC on December 10, 2026, version 0.18.1 was uploaded to PyPI and twenty seconds later it was on the MCP Registry, marked as the latest version.
 
@@ -54,6 +54,8 @@ We have spent years building ways to prove where software came from: trusted pub
 An MCP server is handed credentials by design and is started automatically by the agent, which makes it one of the best places for an attacker to hide. In my opinion, the only check that stops this is the one that looks at what the code does before it runs, on every release, and fast enough to matter.
 
 Never trust. Always verify.
+
+At Ciphero, we verify and secure AI agents. If you're launching or using them at your company, contact us at [Ciphero](https://ciphero.ai).
 
 ---
 

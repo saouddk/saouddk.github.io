@@ -1,43 +1,67 @@
 {%- comment -%}
-Tells search engines who this site is about: name, role, employer and the
-profiles that belong to the same person. Included on the home and About pages.
-Update jobTitle and worksFor here when the role changes.
+Tells search engines and AI systems who this site is about: name, role,
+companies founded/led, and verified profiles. Included on the core identity
+pages and posts. Update jobTitle and worksFor here when the role changes.
 {%- endcomment -%}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Person",
-  "@id": "{{ '/' | absolute_url }}#person",
-  "name": {{ site.author | jsonify }},
-  "url": "{{ '/' | absolute_url }}",
-  "image": "{{ '/assets/img/sk.jpeg' | absolute_url }}",
-  "description": {{ site.description | jsonify }},
-  "jobTitle": "Co-Founder, CEO and CTO",
-  "worksFor": {
-    "@type": "Organization",
-    "name": "Ciphero",
-    "url": "https://ciphero.ai"
-  },
-  "alumniOf": {
-    "@type": "CollegeOrUniversity",
-    "name": "Monmouth University"
-  },
-  "award": [
-    "Forbes 30 Under 30, 2020",
-    "Monmouth University Recent Alumni Award, 2022"
-  ],
-  "knowsAbout": [
-    "AI security",
-    "Vulnerability research",
-    "Software supply-chain security",
-    "Fake review detection"
-  ],
-  "sameAs": [
-    "https://www.linkedin.com/in/saoud-khalifah/",
-    "https://x.com/{{ site.twitter_username }}",
-    "https://github.com/{{ site.github_username }}",
-    "https://www.forbes.com/profile/saoud-khalifah/",
-    "https://www.imdb.com/name/nm11176558/"
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "{{ '/' | absolute_url }}#person",
+      "name": {{ site.author | jsonify }},
+      "url": "{{ '/' | absolute_url }}",
+      "image": "{{ '/assets/img/sk.jpeg' | absolute_url }}",
+      "description": {{ site.description | jsonify }},
+      "jobTitle": "Co-Founder, CEO and CTO",
+      "worksFor": {
+        "@id": "https://ciphero.ai/#organization"
+      },
+      "alumniOf": {
+        "@type": "CollegeOrUniversity",
+        "name": "Monmouth University"
+      },
+      "award": [
+        "Forbes 30 Under 30, 2020",
+        "Monmouth University Recent Alumni Award, 2022"
+      ],
+      "knowsAbout": [
+        "AI security",
+        "AI agent security",
+        "Vulnerability research",
+        "Software supply-chain security",
+        "Fake review detection"
+      ],
+      "sameAs": [
+        "https://www.linkedin.com/in/saoud-khalifah/",
+        "https://x.com/{{ site.twitter_username }}",
+        "https://github.com/{{ site.github_username }}",
+        "https://saoudkhalifah.substack.com",
+        "https://www.forbes.com/profile/saoud-khalifah/",
+        "https://www.imdb.com/name/nm11176558/"
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://ciphero.ai/#organization",
+      "name": "Ciphero",
+      "alternateName": "Ciphero AI",
+      "url": "https://ciphero.ai",
+      "description": "AI security company building the Verification Layer for enterprise AI.",
+      "founder": {
+        "@id": "{{ '/' | absolute_url }}#person"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "{{ '/' | absolute_url }}#fakespot",
+      "name": "Fakespot",
+      "description": "Consumer AI company that detected fake reviews and eCommerce scams, acquired by Mozilla in 2023.",
+      "founder": {
+        "@id": "{{ '/' | absolute_url }}#person"
+      }
+    }
   ]
 }
 </script>

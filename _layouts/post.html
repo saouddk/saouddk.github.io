@@ -16,7 +16,10 @@ layout: default
     <p class="post-date">
         {% if page.date %}<time datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">{{ page.date | date: "%B %-d, %Y" }}</time> / {% endif %}{{ words | plus: 250 | divided_by: 250 }} minute read
     </p>
-    {% if page.author %}<meta itemprop="author" content="{{ page.author | escape }}">{% endif %}
+    <span itemprop="author" itemscope itemtype="https://schema.org/Person" itemid="{{ '/' | absolute_url }}#person">
+        <meta itemprop="name" content="{{ page.author | default: site.author | escape }}">
+        <link itemprop="url" href="{{ '/' | absolute_url }}">
+    </span>
 </header>
 
 {% comment %}
@@ -40,6 +43,8 @@ is only a share card sets `cover_hidden: true` to keep it off the page.
     {% for tag in page.tags %}<a href="{{ tag | slugify | prepend: "/tags#" | relative_url }}">{{ tag | escape }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}
 </p>
 {% endif %}
+
+{% include author-bio.html %}
 
 {% include subscribe.html %}
 

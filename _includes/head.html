@@ -30,7 +30,7 @@
   supplies the canonical link, so it is not repeated here either.
   {%- endcomment -%}
   {% seo title=false %}
-  {% if page.url == "/" or page.url == "/about" %}{% include person-schema.html %}{% endif %}
+  {% if page.url == "/" or page.url == "/about" or page.url == "/research" or page.url == "/press" or page.layout == "post" %}{% include person-schema.html %}{% endif %}
 
   {%- comment -%}
   jekyll-seo-tag only reads `image`, but posts declare their cover as `cover_url`.
