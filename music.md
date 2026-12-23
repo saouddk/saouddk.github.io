@@ -33,12 +33,12 @@ Album of acoustic guitar and vocals, released in October 2021.
 
 ## Mazani
 
-Produced music under the alias, <strong>Mazani</strong>, during college and post-college years. Songs were released on the Monstercat Silk record label. More are on the [Mazani YouTube channel](https://www.youtube.com/@itsmazani).
+Produced music under the alias **Mazani** during college and post-college years. Songs were released on the Monstercat Silk record label. More are on the [Mazani YouTube channel](https://www.youtube.com/@itsmazani).
 
 ### All Good Things
 
 {% include youtubeVideoPlayer.html id="70dbDIdxIFs" t="0" title="Mazani - All Good Things" %}
-Progressive house song I wrote in 2015 where a acoustic guitar was recorded in combination with vintage synthesizers.
+Progressive house song I wrote in 2015 where an acoustic guitar was recorded in combination with vintage synthesizers.
 
 ### Nairobi
 

@@ -6,7 +6,7 @@ navtitle: research
 position: 2
 title: Research
 permalink: /research
-description: Vulnerability disclosures, AI supply-chain research, papers and programs by Saoud Khalifah, including CVE-2026-112565 in Apple Model I/O and a TensorFlow Lite heap overflow.
+description: Vulnerability disclosures, AI supply-chain research, papers and programs by Saoud Khalifah, including CVE-2026-113999 and CVE-2026-112565 in Apple Model I/O and a TensorFlow Lite heap overflow.
 ---
 
 <p>I have been finding and reporting vulnerabilities since my teens, and I still do. You cannot defend what you have never taken apart. This page indexes the disclosures, supply-chain research, papers and programs I have worked on.</p>

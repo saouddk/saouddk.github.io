@@ -23,7 +23,6 @@ twitter_username: SaoudKhalifah
 github_username: saouddk
 author: Saoud Khalifah
 logo: /assets/img/share-default.png?v=2 # default social share image, used when a page has no cover_url. Raise v when the image changes, so Slack and others fetch the new one.
-google_analytics: UA-146489278-1
 
 # Newsletter settings
 newsletter:
@@ -56,4 +55,8 @@ exclude:
   - .idea
   - generate-thumbnails.sh
   - generate-cards.sh
+  - jekyll-theme-kagami-0.1.12
+  - assets/css/override.css
+  - assets/styles
+  - assets/img/thumbs
 
